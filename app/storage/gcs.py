@@ -8,7 +8,7 @@ import threading
 from typing import Dict, Any, Optional
 from app.storage.base import StorageBackend, StorageUnavailableError, build_storage_record
 from app.config import Config
-from app.security import validate_game_id
+from app.security import sanitize_log_text, validate_game_id
 
 try:
     from google.api_core.exceptions import NotFound as GcsNotFound, PreconditionFailed as GcsPreconditionFailed
@@ -180,11 +180,11 @@ class GoogleCloudStorage(StorageBackend):
             return True
         except Exception as e:
             if self._is_precondition_failed(e):
-                logger.warning("GCS precondition failed for %s: %s", safe_id, e)
+                logger.warning("GCS precondition failed for %s: %s", sanitize_log_text(safe_id), sanitize_log_text(e))
                 self._thread_local.last_conflict = True
                 self._cache_invalidate(safe_id)
                 return False
-            logger.warning("Error saving to GCS: %s", e)
+            logger.warning("Error saving to GCS: %s", sanitize_log_text(e))
             raise StorageUnavailableError("Storage backend write failed.") from e
 
     def get_game(self, game_id: str, bypass_cache: bool = False) -> Optional[Dict[str, Any]]:

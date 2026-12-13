@@ -14,7 +14,7 @@ Thank you for your interest in **Cutover: The SaaS Migration Threat Game**!
 
 ## Code of Conduct
 
-We are committed to providing a welcoming, inclusive, and harassment-free environment for everyone. Please be respectful and constructive in all discussions, issues, and pull requests.
+We are committed to providing a welcoming, inclusive, and harassment-free environment for everyone. Please be respectful and constructive in all discussions, issues, and pull requests, and follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ---
 

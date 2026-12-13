@@ -67,7 +67,7 @@ Key architectural security, privacy, and cost-efficiency trade-offs are document
 If you discover a security vulnerability in this reference implementation, please report it responsibly:
 
 1. **Do not open a public GitHub issue.**
-2. Use [GitHub Private Vulnerability Reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately) on this repository.
+2. Use [GitHub Private Vulnerability Reporting](https://github.com/Stude/Cutover/security/advisories/new) on this repository.
 3. Please include:
    - A description of the vulnerability.
    - Step-by-step reproduction instructions or a minimal proof of concept.

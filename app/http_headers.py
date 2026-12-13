@@ -21,6 +21,7 @@ from typing import Any, Dict, Optional
 from urllib.parse import urlparse
 
 from app.config import Config
+from app.security import sanitize_log_text
 from app.storage.base import StorageUnavailableError
 
 logger = logging.getLogger(__name__)
@@ -42,12 +43,6 @@ PREFIX_STATIC = "/static/"
 
 
 _PLAYER_PATH_REDACT_RE = re.compile(r"(/player/)(?!triage(?:\b|/|$)|avatar(?:\b|/|$))[^/\s?]+")
-_CONTROL_CHARS_RE = re.compile(r"[\x00-\x1f\x7f-\x9f]")
-
-
-def sanitize_log_text(text: Any) -> str:
-    """Replaces control characters (including CRLF and ANSI escapes) to prevent log forging."""
-    return _CONTROL_CHARS_RE.sub(" ", str(text or ""))
 
 
 def hash_ip_for_log(raw_ip: Any) -> str:
@@ -57,9 +52,14 @@ def hash_ip_for_log(raw_ip: Any) -> str:
 
 def log_security_event(event: str, client_ip: str, **fields: Any) -> None:
     """Logs a structured WARNING security event with salted client_ip_hash and zero secrets."""
-    extras = " ".join(f"{k}={sanitize_log_text(v)}" for k, v in fields.items() if v is not None)
-    suffix = f" {extras}" if extras else ""
-    logger.warning("security_event=%s client_ip_hash=%s%s", event, hash_ip_for_log(client_ip), suffix)
+    safe_event = sanitize_log_text(event)
+    extras = " ".join(
+        f"{sanitize_log_text(k)}={sanitize_log_text(v)}"
+        for k, v in fields.items()
+        if v is not None
+    )
+    suffix = sanitize_log_text(f" {extras}") if extras else ""
+    logger.warning("security_event=%s client_ip_hash=%s%s", safe_event, hash_ip_for_log(client_ip), suffix)
 
 
 class JsonLogFormatter(logging.Formatter):
@@ -136,7 +136,7 @@ def extract_request_origin(handler: BaseHTTPRequestHandler) -> Optional[str]:
         if ref_p.scheme and ref_p.netloc:
             return f"{ref_p.scheme}://{ref_p.netloc}"
     except ValueError as err:
-        logger.debug("Invalid Referer URL %s: %s", sanitize_log_text(referer), err)
+        logger.debug("Invalid Referer URL %s: %s", sanitize_log_text(referer), sanitize_log_text(err))
     return None
 
 
@@ -167,7 +167,7 @@ def _origin_matches_host(parsed: Any, host_header: str, is_https: Optional[bool]
             and origin_port == host_port
         )
     except ValueError as err:
-        logger.debug("Invalid Host header %s: %s", sanitize_log_text(host_header), err)
+        logger.debug("Invalid Host header %s: %s", sanitize_log_text(host_header), sanitize_log_text(err))
         return False
 
 
@@ -179,7 +179,7 @@ def _is_local_dev_origin(origin_host: str, host_header: str) -> bool:
         host_parsed = urlparse("//" + host_header) if host_header else None
         host_name = host_parsed.hostname.lower() if (host_parsed and host_parsed.hostname) else ""
     except ValueError as err:
-        logger.debug("Invalid Host header %s: %s", sanitize_log_text(host_header), err)
+        logger.debug("Invalid Host header %s: %s", sanitize_log_text(host_header), sanitize_log_text(err))
         host_name = ""
     local_hosts = ("localhost", "127.0.0.1", "::1")
     is_local_host = host_name in local_hosts or not host_header
@@ -193,7 +193,7 @@ def is_origin_allowed(req_origin: str, host_header: str, is_https: Optional[bool
     try:
         parsed = urlparse(req_origin)
     except ValueError as err:
-        logger.debug("Invalid Origin URL %s: %s", sanitize_log_text(req_origin), err)
+        logger.debug("Invalid Origin URL %s: %s", sanitize_log_text(req_origin), sanitize_log_text(err))
         return False
 
     if (
@@ -225,10 +225,14 @@ def _apply_cors_headers(handler: BaseHTTPRequestHandler, vary_parts: list) -> No
         handler.send_header("Access-Control-Allow-Origin", "*")
     else:
         vary_parts.append("Origin")
-        if req_origin in Config.CORS_ALLOWED_ORIGINS:
-            handler.send_header("Access-Control-Allow-Origin", req_origin)
-        else:
+        allowed_origin = next(
+            (origin for origin in Config.CORS_ALLOWED_ORIGINS if origin == req_origin),
+            None,
+        )
+        if allowed_origin is None:
             return
+        safe_origin = allowed_origin.replace("\r", "").replace("\n", "")
+        handler.send_header("Access-Control-Allow-Origin", safe_origin)
     handler.send_header("Access-Control-Allow-Methods", "GET, POST, HEAD, OPTIONS")
     handler.send_header(
         "Access-Control-Allow-Headers",

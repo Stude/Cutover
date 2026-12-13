@@ -8,7 +8,7 @@ import threading
 from typing import Dict, Any, Optional
 from app.storage.base import StorageBackend, StorageUnavailableError, build_storage_record
 from app.config import Config
-from app.security import validate_game_id
+from app.security import sanitize_log_text, validate_game_id
 
 logger = logging.getLogger(__name__)
 
@@ -27,8 +27,9 @@ class LocalFileStorage(StorageBackend):
 
     def _file_path(self, game_id: str) -> str:
         safe_id = validate_game_id(game_id)
-        path = os.path.realpath(os.path.join(self.storage_dir, f"{safe_id}.json"))
-        if os.path.commonpath([self.storage_dir, path]) != self.storage_dir:
+        base_prefix = self.storage_dir.rstrip(os.sep) + os.sep
+        path = os.path.normpath(os.path.realpath(os.path.join(self.storage_dir, f"{safe_id}.json")))
+        if not path.startswith(base_prefix):
             raise ValueError("Path traversal attempt detected.")
         return path
 
@@ -52,7 +53,7 @@ class LocalFileStorage(StorageBackend):
                 encoding="utf-8",
                 dir=self.storage_dir,
                 delete=False,
-                prefix=f".tmp_{safe_id}_",
+                prefix=".tmp_game_",
                 suffix=".json"
             ) as f:
                 temp_path = f.name
@@ -62,7 +63,7 @@ class LocalFileStorage(StorageBackend):
             os.replace(temp_path, path)
             return True
         except (OSError, TypeError, ValueError) as err:
-            logger.debug("Failed saving game %s: %s", safe_id, err)
+            logger.debug("Failed saving game %s: %s", sanitize_log_text(safe_id), sanitize_log_text(err))
             if temp_path and os.path.exists(temp_path):
                 try:
                     os.remove(temp_path)
@@ -83,10 +84,10 @@ class LocalFileStorage(StorageBackend):
                 return None
             return record.get("payload")
         except (json.JSONDecodeError, UnicodeDecodeError) as err:
-            logger.debug("Failed decoding game %s: %s", game_id, err)
+            logger.debug("Failed decoding game %s: %s", sanitize_log_text(game_id), sanitize_log_text(err))
             return None
         except OSError as err:
-            logger.warning("Failed reading local game %s: %s", game_id, err)
+            logger.warning("Failed reading local game %s: %s", sanitize_log_text(game_id), sanitize_log_text(err))
             raise StorageUnavailableError("Local storage read failed.") from err
 
     def delete_game(self, game_id: str) -> bool:
