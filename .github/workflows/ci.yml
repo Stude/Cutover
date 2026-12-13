@@ -103,6 +103,9 @@ jobs:
     name: IaC, Secret & Container Security (Trivy + Checkov)
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write
 
     steps:
       - name: Checkout Code
@@ -138,6 +141,27 @@ jobs:
           severity: "CRITICAL,HIGH"
           exit-code: "1"
 
+      - name: Generate Trivy FS SARIF Report
+        if: ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        env:
+          TRIVY_FILE_PATTERNS: 'pip:requirements.*\.txt'
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          scanners: "vuln,secret,misconfig"
+          format: "sarif"
+          output: "trivy-fs.sarif"
+          severity: "CRITICAL,HIGH"
+          exit-code: "0"
+
+      - name: Upload Trivy FS SARIF to GitHub Code Scanning
+        if: ${{ !cancelled() && hashFiles('trivy-fs.sarif') != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+        uses: github/codeql-action/upload-sarif@38112626f97ac1fd7acf3df7ebca51f4677c1b38  # codeql-bundle-v2.27.6
+        with:
+          sarif_file: "trivy-fs.sarif"
+          category: "trivy-fs"
+
       - name: Run Checkov IaC Security Scan
         run: |
           python -m pip install --upgrade pip
@@ -148,6 +172,9 @@ jobs:
     name: Docker Build, Smoke Test & Trivy Scan
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write
 
     steps:
       - name: Checkout Code
@@ -188,3 +215,20 @@ jobs:
           format: "table"
           severity: "CRITICAL,HIGH"
           exit-code: "1"
+
+      - name: Generate Trivy Image SARIF Report
+        if: ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          image-ref: "cutover:test"
+          format: "sarif"
+          output: "trivy-image.sarif"
+          severity: "CRITICAL,HIGH"
+          exit-code: "0"
+
+      - name: Upload Trivy Image SARIF to GitHub Code Scanning
+        if: ${{ !cancelled() && hashFiles('trivy-image.sarif') != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+        uses: github/codeql-action/upload-sarif@38112626f97ac1fd7acf3df7ebca51f4677c1b38  # codeql-bundle-v2.27.6
+        with:
+          sarif_file: "trivy-image.sarif"
+          category: "trivy-image"

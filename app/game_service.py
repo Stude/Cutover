@@ -57,6 +57,7 @@ from app.security import (
     generate_secure_id,
     hash_token,
     make_envelope_aad,
+    sanitize_log_text,
     validate_game_id,
 )
 from app.storage import get_storage
@@ -749,7 +750,11 @@ class GameServiceMixin(FacilitatorServiceMixin):
                 if isinstance(deck_cards, list):
                     apply_preferred_webp_urls(deck_cards)
             except (ValueError, TypeError, KeyError) as err:
-                logger.debug("Failed to decrypt custom deck for game %s: %s", game_id, err)
+                logger.debug(
+                    "Failed to decrypt custom deck for game %s: %s",
+                    sanitize_log_text(game_id),
+                    sanitize_log_text(err),
+                )
                 deck_cards = None
         res["deck_cards"] = deck_cards or get_cards_catalog_response()[0]["cards"]
         res.pop("deck_key", None)

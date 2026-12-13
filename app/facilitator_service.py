@@ -37,6 +37,7 @@ from app.security import (
     encrypt_with_token,
     hash_token,
     make_envelope_aad,
+    sanitize_log_text,
     validate_game_id,
 )
 from app.storage import get_storage
@@ -542,7 +543,7 @@ class FacilitatorServiceMixin:
         if attempt < max_retries:
             logger.info(
                 "Optimistic lock conflict saving game %s (attempt %d/%d); retrying.",
-                game_id,
+                sanitize_log_text(game_id),
                 attempt + 1,
                 max_retries + 1,
             )

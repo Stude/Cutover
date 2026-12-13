@@ -267,6 +267,10 @@ class TestStaticFiles(unittest.TestCase):
         serve_safe_path(h_dot, ".", "a/" + "x" * 300)
         self.assertGreaterEqual(h_dot.send_response.call_count, 2)
 
+        h_trav = _make_mock_handler()
+        serve_safe_path(h_trav, "app/static", "../README.md")
+        h_trav.send_response.assert_called_with(404)
+
         h_rp = _make_mock_handler()
         with patch("os.path.realpath", side_effect=OSError("rp err")):
             serve_safe_path(h_rp, ".", "app/static/i18n/en.json")

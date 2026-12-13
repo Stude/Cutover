@@ -217,11 +217,11 @@ class TestSecurity(unittest.TestCase):
             self.assertTrue(os.path.isfile(cert_path))
             self.assertTrue(os.path.isfile(key_path))
 
-            # Permissions: key 0o600, cert 0o644
+            # Permissions: key 0o600, cert 0o600
             key_stat = os.stat(key_path).st_mode & 0o777
             cert_stat = os.stat(cert_path).st_mode & 0o777
             self.assertEqual(key_stat, 0o600)
-            self.assertEqual(cert_stat, 0o644)
+            self.assertEqual(cert_stat, 0o600)
 
             # Build TLS context
             ctx = build_tls_context(cert_path, key_path)
@@ -232,6 +232,14 @@ class TestSecurity(unittest.TestCase):
             cert_path2, key_path2 = ensure_local_tls_cert(tmpdir, lan_ip="192.168.1.100")
             self.assertEqual(cert_path, cert_path2)
             self.assertEqual(key_path, key_path2)
+
+    def test_sanitize_log_text_strips_crlf_and_control_chars(self):
+        """Verifies sanitize_log_text neutralizes CRLF, ANSI escapes, and None."""
+        from app.security import sanitize_log_text
+
+        self.assertEqual(sanitize_log_text(None), "")
+        self.assertEqual(sanitize_log_text("ok\r\nFAKE_LOG"), "ok  FAKE_LOG")
+        self.assertEqual(sanitize_log_text("bad\x1b[31mred\x7f"), "bad [31mred ")
 
     def test_rate_limiter_is_limited_memory_cleanup(self):
         """Verifies that is_limited() cleans up expired client buckets without unbounded growth."""

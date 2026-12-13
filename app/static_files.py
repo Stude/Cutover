@@ -166,7 +166,7 @@ def load_and_cache_file(
         with open(file_path, "rb") as f:
             raw_content = f.read()
     except OSError as err:
-        logger.warning("Error reading file %s: %s", file_path, err)
+        logger.warning("Error reading file %s: %s", sanitize_log_text(file_path), sanitize_log_text(err))
         send_error_json(handler, 500, "Internal server error.")
         return None
 
@@ -214,7 +214,8 @@ def _send_200_static_response(
 ) -> None:
     """Sends a 200 OK response with headers and optional body for a static asset."""
     handler.send_response(200)
-    handler.send_header("Content-Type", resolved_type)
+    safe_type = resolved_type.replace("\r", "").replace("\n", "")
+    handler.send_header("Content-Type", safe_type)
     send_cache_headers(handler, cache_max_age, etag)
     if use_gzip:
         handler.send_header("Content-Encoding", "gzip")
@@ -279,12 +280,12 @@ def serve_safe_path(
                 send_error_json(handler, 404, ERR_FILE_NOT_FOUND)
                 return
         real_base = os.path.realpath(base_dir)
-        target = os.path.realpath(os.path.join(real_base, rel_path.lstrip("/")))
-        if (
-            os.path.commonpath([real_base, target]) != real_base
-            or not os.path.exists(target)
-            or os.path.isdir(target)
-        ):
+        base_prefix = real_base.rstrip(os.sep) + os.sep
+        target = os.path.normpath(os.path.realpath(os.path.join(real_base, rel_path.lstrip("/"))))
+        if not target.startswith(base_prefix):
+            send_error_json(handler, 404, ERR_FILE_NOT_FOUND)
+            return
+        if not os.path.exists(target) or os.path.isdir(target):
             send_error_json(handler, 404, ERR_FILE_NOT_FOUND)
             return
         serve_file(handler, target, content_type=content_type, cache_max_age=cache_max_age)
@@ -292,7 +293,7 @@ def serve_safe_path(
         if getattr(e, "errno", None) == errno.ENAMETOOLONG:
             send_error_json(handler, 404, ERR_FILE_NOT_FOUND)
             return
-        logger.warning("Error serving safe path %s: %s", sanitize_log_text(rel_path), e)
+        logger.warning("Error serving safe path %s: %s", sanitize_log_text(rel_path), sanitize_log_text(e))
         send_error_json(handler, 500, "Internal server error.")
 
 

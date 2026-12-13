@@ -37,6 +37,13 @@ def get_pbkdf2_iterations() -> int:
 
 
 _VALID_ID_RE = re.compile(r"^[a-zA-Z0-9_-]{1,64}$")
+_CONTROL_CHARS_RE = re.compile(r"[\x00-\x1f\x7f-\x9f]")
+
+
+def sanitize_log_text(text: Any) -> str:
+    """Replaces control characters (including CRLF and ANSI escapes) to prevent log forging."""
+    cleaned = str(text or "").replace("\r", " ").replace("\n", " ")
+    return _CONTROL_CHARS_RE.sub(" ", cleaned)
 
 
 def validate_game_id(game_id: str) -> str:
@@ -262,7 +269,7 @@ def ensure_local_tls_cert(cert_dir: str, lan_ip: Optional[str] = None) -> Tuple[
     """Generates and persists a self-signed ECDSA (SECP256R1) TLS certificate for local zero-dependency HTTPS.
 
     Includes Subject Alternative Names (SAN) for 'localhost', 127.0.0.1, ::1, and LAN IP if available.
-    Ensures restrictive permissions (0o600 for private key, 0o644 for certificate).
+    Ensures restrictive permissions (0o600 for private key and certificate).
     """
     os.makedirs(cert_dir, mode=0o700, exist_ok=True)
     cert_path = os.path.join(cert_dir, "cert.pem")
@@ -320,10 +327,11 @@ def ensure_local_tls_cert(cert_dir: str, lan_ip: Optional[str] = None) -> Tuple[
         f.write(key_bytes)
     os.chmod(key_path, 0o600)
 
-    # Write cert with 0o644 permissions
-    fd_cert = os.open(cert_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)
+    # Write cert with 0o600 permissions (matching cert_dir 0o700)
+    fd_cert = os.open(cert_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with open(fd_cert, "wb") as f:
         f.write(cert_bytes)
+    os.chmod(cert_path, 0o600)
 
     return cert_path, key_path
 

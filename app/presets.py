@@ -17,6 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from app.cards import apply_preferred_webp_urls, get_all_cards, get_cards_catalog_response
 from app.config import Config
+from app.security import sanitize_log_text
 from app.localization import (
     compute_etag,
     fallback_category_name,
@@ -144,7 +145,12 @@ def get_preset_deck_cards(preset_id: str) -> Optional[List[Dict[str, Any]]]:
             _PRESETS_CACHE[preset_id] = cards
         return copy.deepcopy(cards)
     except (OSError, json.JSONDecodeError, UnicodeDecodeError) as exc:
-        logger.debug("Failed to load preset deck '%s' from %s: %s", preset_id, filepath, exc)
+        logger.debug(
+            "Failed to load preset deck '%s' from %s: %s",
+            sanitize_log_text(preset_id),
+            sanitize_log_text(filepath),
+            sanitize_log_text(exc),
+        )
         return None
 
 
