@@ -1,0 +1,338 @@
+{
+  "Migration & Cutover Chaos": {
+    "symbol": "◆",
+    "color": "#0072B2",
+    "border": "#00507D",
+    "bg": "rgba(0, 114, 178, 0.15)",
+    "textDark": "#38bdf8",
+    "textLight": "#00507d"
+  },
+  "Deep AI & Autonomy": {
+    "symbol": "▲",
+    "color": "#a855f7",
+    "border": "#7e22ce",
+    "bg": "rgba(168, 85, 247, 0.15)",
+    "textDark": "#c084fc",
+    "textLight": "#6b21a8"
+  },
+  "AI Governance & IP": {
+    "symbol": "●",
+    "color": "#CC79A7",
+    "border": "#A84B7E",
+    "bg": "rgba(204, 121, 167, 0.15)",
+    "textDark": "#f472b6",
+    "textLight": "#831843"
+  },
+  "EU Regulation & Sovereignty": {
+    "symbol": "■",
+    "color": "#E69F00",
+    "border": "#B37B00",
+    "bg": "rgba(230, 159, 0, 0.15)",
+    "textDark": "#fcd34d",
+    "textLight": "#92400e"
+  },
+  "Security, Identity & IAM": {
+    "symbol": "★",
+    "color": "#D55E00",
+    "border": "#9E4500",
+    "bg": "rgba(213, 94, 0, 0.15)",
+    "textDark": "#fb923c",
+    "textLight": "#9e4500"
+  },
+  "Ecosystem & Integrations": {
+    "symbol": "⬢",
+    "color": "#009E73",
+    "border": "#007354",
+    "bg": "rgba(0, 158, 115, 0.15)",
+    "textDark": "#34d399",
+    "textLight": "#065f46"
+  },
+  "Finance, Scale & Lock-in": {
+    "symbol": "✦",
+    "color": "#56B4E9",
+    "border": "#0284C7",
+    "bg": "rgba(86, 180, 233, 0.15)",
+    "textDark": "#7dd3fc",
+    "textLight": "#0369a1"
+  },
+  "Change Management & Adoption": {
+    "symbol": "✚",
+    "color": "#6366F1",
+    "border": "#4338CA",
+    "bg": "rgba(99, 102, 241, 0.15)",
+    "textDark": "#a5b4fc",
+    "textLight": "#3730a3"
+  },
+  "Operations & 24/7 Resilience": {
+    "symbol": "▼",
+    "color": "#E11D48",
+    "border": "#9F1239",
+    "bg": "rgba(225, 29, 72, 0.15)",
+    "textDark": "#fda4af",
+    "textLight": "#9f1239"
+  },
+  "Vendor Governance & Lifecycle": {
+    "symbol": "◈",
+    "color": "#0D9488",
+    "border": "#0F766E",
+    "bg": "rgba(13, 148, 136, 0.15)",
+    "textDark": "#5eead4",
+    "textLight": "#115e59"
+  },
+  "Prompt, Context & Guardrail Attacks": {
+    "symbol": "▲",
+    "color": "#a855f7",
+    "border": "#7e22ce",
+    "bg": "rgba(168, 85, 247, 0.15)",
+    "textDark": "#c084fc",
+    "textLight": "#6b21a8"
+  },
+  "Data Privacy, RAG & Knowledge Security": {
+    "symbol": "◆",
+    "color": "#0072B2",
+    "border": "#00507D",
+    "bg": "rgba(0, 114, 178, 0.15)",
+    "textDark": "#38bdf8",
+    "textLight": "#00507d"
+  },
+  "AI Supply Chain & Model Integrity": {
+    "symbol": "■",
+    "color": "#E69F00",
+    "border": "#B37B00",
+    "bg": "rgba(230, 159, 0, 0.15)",
+    "textDark": "#fcd34d",
+    "textLight": "#92400e"
+  },
+  "Agentic Execution, Tools & Output Safety": {
+    "symbol": "★",
+    "color": "#D55E00",
+    "border": "#9E4500",
+    "bg": "rgba(213, 94, 0, 0.15)",
+    "textDark": "#fb923c",
+    "textLight": "#9e4500"
+  },
+  "Reliability, Misinformation & Resource Abuse": {
+    "symbol": "▼",
+    "color": "#E11D48",
+    "border": "#9F1239",
+    "bg": "rgba(225, 29, 72, 0.15)",
+    "textDark": "#fda4af",
+    "textLight": "#9f1239"
+  },
+  "AI Governance, Compliance & Observability": {
+    "symbol": "●",
+    "color": "#0D9488",
+    "border": "#0F766E",
+    "bg": "rgba(13, 148, 136, 0.15)",
+    "textDark": "#5eead4",
+    "textLight": "#115e59"
+  },
+  "DORA ICT Governance & Risk Framework": {
+    "symbol": "■",
+    "color": "#E69F00",
+    "border": "#B37B00",
+    "bg": "rgba(230, 159, 0, 0.15)",
+    "textDark": "#fcd34d",
+    "textLight": "#92400e"
+  },
+  "DORA Protection, Continuity & Recovery": {
+    "symbol": "▼",
+    "color": "#0D9488",
+    "border": "#0F766E",
+    "bg": "rgba(13, 148, 136, 0.15)",
+    "textDark": "#5eead4",
+    "textLight": "#115e59"
+  },
+  "DORA Incident Management & Reporting": {
+    "symbol": "▲",
+    "color": "#D55E00",
+    "border": "#9E4500",
+    "bg": "rgba(213, 94, 0, 0.15)",
+    "textDark": "#fb923c",
+    "textLight": "#9e4500"
+  },
+  "DORA Resilience Testing & TLPT": {
+    "symbol": "●",
+    "color": "#009E73",
+    "border": "#007354",
+    "bg": "rgba(0, 158, 115, 0.15)",
+    "textDark": "#34d399",
+    "textLight": "#065f46"
+  },
+  "DORA Third-Party ICT Risk & Contracts": {
+    "symbol": "◆",
+    "color": "#0072B2",
+    "border": "#00507D",
+    "bg": "rgba(0, 114, 178, 0.15)",
+    "textDark": "#38bdf8",
+    "textLight": "#00507d"
+  },
+  "DORA Threat Intelligence & Information Sharing": {
+    "symbol": "✦",
+    "color": "#6366F1",
+    "border": "#4338CA",
+    "bg": "rgba(99, 102, 241, 0.15)",
+    "textDark": "#a5b4fc",
+    "textLight": "#3730a3"
+  },
+  "NIS2 Governance, Scope & Accountability": {
+    "symbol": "⬢",
+    "color": "#6366F1",
+    "border": "#4338CA",
+    "bg": "rgba(99, 102, 241, 0.15)",
+    "textDark": "#a5b4fc",
+    "textLight": "#3730a3"
+  },
+  "NIS2 Risk Analysis, Assets & Secure Lifecycle": {
+    "symbol": "◆",
+    "color": "#0072B2",
+    "border": "#00507D",
+    "bg": "rgba(0, 114, 178, 0.15)",
+    "textDark": "#38bdf8",
+    "textLight": "#00507d"
+  },
+  "NIS2 Supply Chain & Third-Party Security": {
+    "symbol": "■",
+    "color": "#E69F00",
+    "border": "#B37B00",
+    "bg": "rgba(230, 159, 0, 0.15)",
+    "textDark": "#fcd34d",
+    "textLight": "#92400e"
+  },
+  "NIS2 Access, Cryptography & Network/OT Defense": {
+    "symbol": "★",
+    "color": "#D55E00",
+    "border": "#9E4500",
+    "bg": "rgba(213, 94, 0, 0.15)",
+    "textDark": "#fb923c",
+    "textLight": "#9e4500"
+  },
+  "NIS2 Incident Detection, Handling & Reporting": {
+    "symbol": "✦",
+    "color": "#E11D48",
+    "border": "#9F1239",
+    "bg": "rgba(225, 29, 72, 0.15)",
+    "textDark": "#fda4af",
+    "textLight": "#9f1239"
+  },
+  "NIS2 Business Continuity, Physical & Crisis Resilience": {
+    "symbol": "▼",
+    "color": "#0D9488",
+    "border": "#0F766E",
+    "bg": "rgba(13, 148, 136, 0.15)",
+    "textDark": "#5eead4",
+    "textLight": "#115e59"
+  },
+  "A01:2025 Broken Access Control": {
+    "symbol": "★",
+    "color": "#D55E00",
+    "border": "#9E4500",
+    "bg": "rgba(213, 94, 0, 0.15)",
+    "textDark": "#fb923c",
+    "textLight": "#9e4500"
+  },
+  "A02:2025 Security Misconfiguration": {
+    "symbol": "■",
+    "color": "#E69F00",
+    "border": "#B37B00",
+    "bg": "rgba(230, 159, 0, 0.15)",
+    "textDark": "#fcd34d",
+    "textLight": "#92400e"
+  },
+  "A03:2025 Software Supply Chain Failures": {
+    "symbol": "◈",
+    "color": "#0D9488",
+    "border": "#0F766E",
+    "bg": "rgba(13, 148, 136, 0.15)",
+    "textDark": "#5eead4",
+    "textLight": "#115e59"
+  },
+  "A04:2025 Cryptographic Failures": {
+    "symbol": "◆",
+    "color": "#0072B2",
+    "border": "#00507D",
+    "bg": "rgba(0, 114, 178, 0.15)",
+    "textDark": "#38bdf8",
+    "textLight": "#00507d"
+  },
+  "A05:2025 Injection": {
+    "symbol": "▼",
+    "color": "#E11D48",
+    "border": "#9F1239",
+    "bg": "rgba(225, 29, 72, 0.15)",
+    "textDark": "#fda4af",
+    "textLight": "#9f1239"
+  },
+  "A06:2025 Insecure Design": {
+    "symbol": "▲",
+    "color": "#a855f7",
+    "border": "#7e22ce",
+    "bg": "rgba(168, 85, 247, 0.15)",
+    "textDark": "#c084fc",
+    "textLight": "#6b21a8"
+  },
+  "A07:2025 Authentication Failures": {
+    "symbol": "●",
+    "color": "#CC79A7",
+    "border": "#A84B7E",
+    "bg": "rgba(204, 121, 167, 0.15)",
+    "textDark": "#f472b6",
+    "textLight": "#831843"
+  },
+  "A08:2025 Software or Data Integrity Failures": {
+    "symbol": "⬢",
+    "color": "#009E73",
+    "border": "#007354",
+    "bg": "rgba(0, 158, 115, 0.15)",
+    "textDark": "#34d399",
+    "textLight": "#065f46"
+  },
+  "A09:2025 Security Logging and Alerting Failures": {
+    "symbol": "✦",
+    "color": "#56B4E9",
+    "border": "#0284C7",
+    "bg": "rgba(86, 180, 233, 0.15)",
+    "textDark": "#7dd3fc",
+    "textLight": "#0369a1"
+  },
+  "A10:2025 Mishandling of Exceptional Conditions": {
+    "symbol": "✚",
+    "color": "#6366F1",
+    "border": "#4338CA",
+    "bg": "rgba(99, 102, 241, 0.15)",
+    "textDark": "#a5b4fc",
+    "textLight": "#3730a3"
+  },
+  "AI & Automation": {
+    "symbol": "▲",
+    "color": "#a855f7",
+    "border": "#7e22ce",
+    "bg": "rgba(168, 85, 247, 0.15)",
+    "textDark": "#c084fc",
+    "textLight": "#6b21a8"
+  },
+  "Identity & Access": {
+    "symbol": "★",
+    "color": "#D55E00",
+    "border": "#9E4500",
+    "bg": "rgba(213, 94, 0, 0.15)",
+    "textDark": "#fb923c",
+    "textLight": "#9e4500"
+  },
+  "Compliance & Supply Chain": {
+    "symbol": "■",
+    "color": "#E69F00",
+    "border": "#B37B00",
+    "bg": "rgba(230, 159, 0, 0.15)",
+    "textDark": "#fcd34d",
+    "textLight": "#92400e"
+  },
+  "Data & Resilience": {
+    "symbol": "▼",
+    "color": "#0D9488",
+    "border": "#0F766E",
+    "bg": "rgba(13, 148, 136, 0.15)",
+    "textDark": "#5eead4",
+    "textLight": "#115e59"
+  }
+}

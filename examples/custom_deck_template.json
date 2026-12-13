@@ -1,0 +1,206 @@
+[
+  {
+    "id": 1,
+    "category": "AI & Automation",
+    "category_name": {
+      "fi": "Tekoäly ja automaatio",
+      "en": "AI & Automation"
+    },
+    "title": {
+      "fi": "Rajoittamaton agenttitoiminta",
+      "en": "Unbounded Agentic Execution"
+    },
+    "description": {
+      "fi": "Autonomiset tekoälyagentit suorittavat tuhoavia kirjoitustoimintoja tai aiheuttavat kalliita virheketjuja pilvipalveluissa ilman pakollista ihmisvahvistusta.",
+      "en": "Autonomous LLM agents perform destructive writes or trigger expensive error cascades across cloud integrations without human-in-the-loop gates."
+    },
+    "image_url": "/card_assets/images/card_back.webp"
+  },
+  {
+    "id": 2,
+    "category": "AI & Automation",
+    "category_name": {
+      "fi": "Tekoäly ja automaatio",
+      "en": "AI & Automation"
+    },
+    "title": {
+      "fi": "Kehoteinjektio kolmannen osapuolen sisällössä",
+      "en": "Indirect Prompt Injection"
+    },
+    "description": {
+      "fi": "SaaS-integraation lukema ulkoinen sähköposti tai tiketti sisältää piilotetun kehotteen, joka ohjaa tekoälyä vuotamaan arkaluontoista asiakasdataa.",
+      "en": "External untrusted inputs (emails, tickets) ingested by SaaS workflows hijack LLM control flow to exfiltrate confidential customer data."
+    },
+    "image_url": "/card_assets/images/card_back.webp"
+  },
+  {
+    "id": 3,
+    "category": "AI & Automation",
+    "category_name": {
+      "fi": "Tekoäly ja automaatio",
+      "en": "AI & Automation"
+    },
+    "title": {
+      "fi": "Mallin opetusdatan myrkytys",
+      "en": "Model Data Poisoning"
+    },
+    "description": {
+      "fi": "Hienosäädössä käytetty historiadata sisältää peukaloituja tietueita, jotka heikentävät automaattisen petostunnistuksen tai luokittelun luotettavuutta.",
+      "en": "Training or fine-tuning datasets are compromised with poisoned records that degrade classifier accuracy and evade fraud detection."
+    },
+    "image_url": "/card_assets/images/card_back.webp"
+  },
+  {
+    "id": 4,
+    "category": "Identity & Access",
+    "category_name": {
+      "fi": "Identiteetti ja pääsynhallinta",
+      "en": "Identity & Access"
+    },
+    "title": {
+      "fi": "Vanhentumattomat API-avaimet",
+      "en": "Non-Expiring Service API Keys"
+    },
+    "description": {
+      "fi": "SaaS-palvelun palvelutunnuksille on luotu elinikäiset API-avaimet ilman automaattista kierrätystä tai käyttämättömyyden valvontaa.",
+      "en": "Service credentials lack automated key rotation, allowing leaked long-lived API keys to remain valid and undetected indefinitely."
+    },
+    "image_url": "/card_assets/images/card_back.webp"
+  },
+  {
+    "id": 5,
+    "category": "Identity & Access",
+    "category_name": {
+      "fi": "Identiteetti ja pääsynhallinta",
+      "en": "Identity & Access"
+    },
+    "title": {
+      "fi": "SSO-vikatilanteen ohitusreitti",
+      "en": "SSO Fallback Bypass"
+    },
+    "description": {
+      "fi": "Pääsynhallinnan häiriötilanteessa sallittu paikallinen salasanakirjautuminen mahdollistaa monivaiheisen todennuksen (MFA) ohittamisen vanhoilla tunnuksilla.",
+      "en": "Local emergency credential fallback bypasses corporate IdP conditional access policies and MFA enforcement."
+    },
+    "image_url": "/card_assets/images/card_back.webp"
+  },
+  {
+    "id": 6,
+    "category": "Identity & Access",
+    "category_name": {
+      "fi": "Identiteetti ja pääsynhallinta",
+      "en": "Identity & Access"
+    },
+    "title": {
+      "fi": "Liialliset OAuth-valtuudet",
+      "en": "Over-Privileged OAuth Consents"
+    },
+    "description": {
+      "fi": "Työntekijät hyväksyvät kolmansien osapuolten markkinapaikkasovelluksia laajoin luku- ja kirjoitusoikeuksin koko organisaation sähköposteihin tai tiedostoihin.",
+      "en": "Users grant broad tenant-wide permissions to marketplace add-ons, exposing organizational emails and document drives."
+    },
+    "image_url": "/card_assets/images/card_back.webp"
+  },
+  {
+    "id": 7,
+    "category": "Compliance & Supply Chain",
+    "category_name": {
+      "fi": "Vaatimustenmukaisuus ja toimitusketju",
+      "en": "Compliance & Supply Chain"
+    },
+    "title": {
+      "fi": "Alitoimittajan ilmoittamaton vaihto",
+      "en": "Silent Sub-processor Substitution"
+    },
+    "description": {
+      "fi": "SaaS-toimittaja siirtää datankäsittelyn uudelle alihankkijalle EU:n ulkopuolelle ilman GDPR 28 artiklan ja sopimuksen mukaista ennakkoilmoitusta.",
+      "en": "Vendor shifts underlying processing infrastructure to an unvetted offshore provider without prior contractual notification."
+    },
+    "image_url": "/card_assets/images/card_back.webp"
+  },
+  {
+    "id": 8,
+    "category": "Compliance & Supply Chain",
+    "category_name": {
+      "fi": "Vaatimustenmukaisuus ja toimitusketju",
+      "en": "Compliance & Supply Chain"
+    },
+    "title": {
+      "fi": "DORA-palautumisaikatavoitteen laiminlyönti",
+      "en": "DORA RTO SLA Disconnect"
+    },
+    "description": {
+      "fi": "Toimittajan tarjoama 48 tunnin toipumisaika (RTO) rikkoo finanssialan kriittiselle toiminnolle asetettua 2 tunnin toipumisvaatimusta.",
+      "en": "Vendor's 48-hour disaster recovery SLA violates regulatory 2-hour maximum tolerable downtime for critical financial functions."
+    },
+    "image_url": "/card_assets/images/card_back.webp"
+  },
+  {
+    "id": 9,
+    "category": "Compliance & Supply Chain",
+    "category_name": {
+      "fi": "Vaatimustenmukaisuus ja toimitusketju",
+      "en": "Compliance & Supply Chain"
+    },
+    "title": {
+      "fi": "Auditointioikeuden puuttuminen sopimuksesta",
+      "en": "Omitted Right to Audit Clause"
+    },
+    "description": {
+      "fi": "Vakiosopimus ei takaa asiakkaalle tai viranomaiselle oikeutta suorittaa riippumattomia tietoturva- ja häiriönsietotarkastuksia toimittajan konesaleissa.",
+      "en": "Standard click-through SaaS agreement lacks mandatory regulatory clauses permitting customer and authority security audits."
+    },
+    "image_url": "/card_assets/images/card_back.webp"
+  },
+  {
+    "id": 10,
+    "category": "Data & Resilience",
+    "category_name": {
+      "fi": "Data ja häiriönsietokyky",
+      "en": "Data & Resilience"
+    },
+    "title": {
+      "fi": "Varmuuskopioiden puuttuva eristys",
+      "en": "Unisolated SaaS Backups"
+    },
+    "description": {
+      "fi": "SaaS-palvelun varmuuskopiot säilytetään samassa hallintaympäristössä, jolloin ylläpitotunnuksen vaarantuminen tuhoaa myös palautuspisteet.",
+      "en": "Cloud backups reside within the same tenant management plane, leaving recovery points vulnerable to admin account takeover."
+    },
+    "image_url": "/card_assets/images/card_back.webp"
+  },
+  {
+    "id": 11,
+    "category": "Data & Resilience",
+    "category_name": {
+      "fi": "Data ja häiriönsietokyky",
+      "en": "Data & Resilience"
+    },
+    "title": {
+      "fi": "Moniasiakasympäristön eristysvuoto",
+      "en": "Multi-Tenant Data Bleed"
+    },
+    "description": {
+      "fi": "SaaS-toimittajan tietokantapäivityksen bugi ohittaa asiakaskohtaisen loogisen eristyksen ja paljastaa muiden asiakasorganisaatioiden luottamuksellista dataa haussa.",
+      "en": "A query optimization bug in the vendor's multi-tenant database layer leaks cross-customer records during aggregated searches."
+    },
+    "image_url": "/card_assets/images/card_back.webp"
+  },
+  {
+    "id": 12,
+    "category": "Data & Resilience",
+    "category_name": {
+      "fi": "Data ja häiriönsietokyky",
+      "en": "Data & Resilience"
+    },
+    "title": {
+      "fi": "Tietojen palautuskokeen puute",
+      "en": "Unverified Restore Pipeline"
+    },
+    "description": {
+      "fi": "Varmuuskopioita otetaan päivittäin, mutta palautusprosessia tyhjään testiympäristöön ei ole koskaan todennettu käytännössä aikataulupaineen vuoksi.",
+      "en": "Daily snapshot backups are executed without recurring automated sandbox restore tests to prove data integrity and completeness."
+    },
+    "image_url": "/card_assets/images/card_back.webp"
+  }
+]

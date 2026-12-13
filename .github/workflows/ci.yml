@@ -1,0 +1,190 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test & Lint (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.14", "3.15"]
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+
+      - name: Validate Core Decks and Presets
+        run: |
+          python3 -B scripts/validate_deck.py cards.csv
+          python3 -B scripts/validate_deck.py app/data/cards.json
+          python3 -B scripts/validate_deck.py app/data/presets/owasp_top10.json
+          python3 -B scripts/validate_deck.py app/data/presets/owasp_llm_top10.json
+          python3 -B scripts/validate_deck.py app/data/presets/dora_resilience.json
+          python3 -B scripts/validate_deck.py app/data/presets/nis2_infrastructure.json
+          python3 -B scripts/validate_deck.py examples/custom_deck_template.json
+          python3 -B scripts/validate_deck.py examples/custom_deck_template.csv
+
+      - name: Validate Translations & i18n Hygiene
+        run: python3 -B scripts/validate_i18n.py
+
+      - name: Run Flake8 Linter
+        run: |
+          flake8 app tests scripts --max-line-length=120 --exclude=.venv,venv,__pycache__
+
+      - name: Run Bandit SAST Security Scan
+        run: |
+          bandit -r app scripts -ll
+
+      - name: Execute Unit & Integration Test Suite with Coverage
+        run: |
+          python3 -B -m coverage run --branch --source=app,scripts -m unittest discover -s tests -v
+          python3 -B -m coverage report --include="app/*" --fail-under=95
+          python3 -B -m coverage report --fail-under=95
+
+  frontend-test:
+    name: Frontend Unit Tests (Vitest + JSDOM)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install Frontend Test Dependencies
+        run: npm ci
+
+      - name: Run Frontend Linter
+        run: npm run lint:js
+
+      - name: Run Frontend Unit Tests with Coverage
+        run: npm run test:coverage
+
+      - name: Audit Dev Dependencies
+        run: npm audit --audit-level=high
+
+  iac-security:
+    name: IaC, Secret & Container Security (Trivy + Checkov)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.15
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.15"
+
+      - name: Set up OpenTofu
+        uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4  # v2.0.2
+        with:
+          tofu_version: 1.13.10
+
+      - name: OpenTofu Format Check & Validation
+        run: |
+          tofu -chdir=infra fmt -check
+          tofu -chdir=infra init -backend=false
+          tofu -chdir=infra validate
+
+      - name: Run Trivy Vulnerability, Secret & Misconfiguration Scan
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        env:
+          TRIVY_FILE_PATTERNS: 'pip:requirements.*\.txt'
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          scanners: "vuln,secret,misconfig"
+          format: "table"
+          severity: "CRITICAL,HIGH"
+          exit-code: "1"
+
+      - name: Run Checkov IaC Security Scan
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-ci.txt
+          checkov -d infra --framework terraform --quiet --compact
+
+  docker-smoke-and-scan:
+    name: Docker Build, Smoke Test & Trivy Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build Docker Image
+        run: |
+          docker build -t cutover:test .
+
+      - name: Launch Container Smoke Test
+        run: |
+          docker run -d --name cutover-smoke \
+            -p 8080:8080 \
+            -e PORT=8080 \
+            --read-only \
+            --tmpfs /tmp:rw,noexec,nosuid,size=64m \
+            --tmpfs /app/data:rw,noexec,nosuid,mode=1777,size=64m \
+            --security-opt=no-new-privileges:true \
+            --cap-drop=ALL \
+            cutover:test
+          for i in $(seq 1 15); do
+            if curl -fsS http://localhost:8080/api/health >/dev/null 2>&1; then
+              echo "Smoke test passed! /api/health returned 200."
+              break
+            fi
+            sleep 1
+          done
+          curl -fsS http://localhost:8080/api/health | grep -E '"status"[[:space:]]*:[[:space:]]*"healthy"' || (docker logs cutover-smoke && exit 1)
+          docker stop cutover-smoke
+          docker rm cutover-smoke
+
+      - name: Run Trivy Container Image Scan
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          image-ref: "cutover:test"
+          format: "table"
+          severity: "CRITICAL,HIGH"
+          exit-code: "1"

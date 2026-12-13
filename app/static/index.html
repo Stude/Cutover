@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="Cutover - Real-time gamified SaaS &amp; AI threat modeling facilitation tool">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0c10" id="meta-theme-color">
+  <title>Cutover – SaaS &amp; AI Threat Modeling Card Game</title>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/layout.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+  <link rel="stylesheet" href="/static/css/cards.css">
+  <link rel="stylesheet" href="/static/css/views.css">
+  <link rel="stylesheet" href="/static/css/modals.css">
+  <link rel="stylesheet" href="/static/css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script src="/static/js/utils.js"></script>
+  <script src="/static/js/theme_init.js"></script>
+</head>
+<body data-active-view="home">
+  <!-- Accessible Live Region for Screen Readers -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Accessible Skip Link -->
+  <a href="#main-content" class="skip-link" data-i18n="nav_skip_to_content"></a>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <a href="/" class="brand" data-action="navigate" data-arg="#home">
+      <img src="/static/logos/logo_icon.svg" alt="Cutover" class="brand-logo-img" width="32" height="32">
+      <div>
+        <div data-i18n="nav_app_title" class="brand-title-text"></div>
+      </div>
+    </a>
+    <nav class="nav-actions" data-i18n-aria-label="nav_main_aria">
+      <!-- Workshop Timer in Top Navbar -->
+      <div class="nav-timer" id="nav-workshop-timer">
+        <button type="button" class="timer-display cursor-pointer" id="timer-display" data-action="toggle-timer-controls" data-i18n-aria-label="timer_aria_label" aria-expanded="false" aria-controls="timer-controls-panel" data-i18n-title="timer_click_to_edit_title"><span class="icon-slot" data-icon="clock"></span> <span id="timer-display-text">15:00</span></button>
+        <div id="timer-controls-panel" class="timer-controls" data-stop-propagation="true">
+          <output id="timer-sync-indicator" class="timer-sync-indicator is-hidden">
+            <span class="timer-pulse-dot"></span>
+            <span id="timer-sync-text" data-i18n="timer_lan_sync_active_title"></span>
+          </output>
+          <div id="timer-controls-buttons" class="timer-controls-buttons">
+            <button type="button" class="btn btn-secondary btn-xs" id="btn-timer-toggle" data-action="toggle-workshop-timer" data-i18n-title="timer_start_stop_title" data-i18n-aria-label="timer_start_stop_title"><span class="icon-slot" data-icon="play" data-icon-size="13"></span></button>
+            <button type="button" class="btn btn-secondary btn-xs" data-action="reset-workshop-timer" data-arg="10">10m</button>
+            <button type="button" class="btn btn-secondary btn-xs" data-action="reset-workshop-timer" data-arg="15">15m</button>
+            <button type="button" class="btn btn-secondary btn-xs" data-action="reset-workshop-timer" data-arg="30">30m</button>
+            <button type="button" class="btn btn-secondary btn-xs" data-action="open-custom-timer-modal" data-i18n-title="timer_custom_set_title" id="btn-custom-timer" data-i18n-aria-label="timer_custom_set_title"><span class="icon-slot" data-icon="edit" data-icon-size="13"></span></button>
+          </div>
+          <div id="timer-player-notice" class="timer-player-notice is-hidden" data-i18n="timer_player_synced_notice"></div>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-secondary btn-sm btn-nav-icon" id="nav-btn-merge" data-action="navigate" data-arg="#merge">
+        <span class="icon-slot" data-icon="folder"></span> <span data-i18n="nav_merge_results_btn"></span>
+      </button>
+
+      <button type="button" class="btn btn-secondary btn-sm btn-nav-icon" id="nav-btn-showcase" data-action="open-showcase-mode">
+        <span class="icon-slot" data-icon="target"></span> <span data-i18n="nav_showcase_mode_btn"></span>
+      </button>
+
+      <button type="button" class="btn btn-secondary btn-sm btn-nav-icon" id="nav-btn-guide" data-action="open-guide-modal">
+        <span class="icon-slot" data-icon="help"></span> <span data-i18n="nav_how_to_play_btn"></span>
+      </button>
+
+      <fieldset id="lang-switch" class="lang-switch" data-i18n-aria-label="nav_lang_switch_aria"></fieldset>
+
+      <fieldset class="theme-switch" data-i18n-aria-label="nav_theme_switch_aria">
+        <button type="button" class="theme-btn active" id="theme-btn-auto" data-action="set-theme" data-arg="auto" data-theme="auto" data-i18n="nav_theme_auto_label" data-i18n-title="nav_theme_auto_title" data-i18n-aria-label="nav_theme_auto_title" aria-pressed="true"></button>
+        <button type="button" class="theme-btn" id="theme-btn-dark" data-action="set-theme" data-arg="dark" data-theme="dark" data-i18n-title="nav_theme_dark_title" data-i18n-aria-label="nav_theme_dark_title" aria-pressed="false"><span class="icon-slot" data-icon="moon" data-icon-size="14"></span></button>
+        <button type="button" class="theme-btn" id="theme-btn-light" data-action="set-theme" data-arg="light" data-theme="light" data-i18n-title="nav_theme_light_title" data-i18n-aria-label="nav_theme_light_title" aria-pressed="false"><span class="icon-slot" data-icon="sun" data-icon-size="14"></span></button>
+      </fieldset>
+    </nav>
+  </header>
+
+  <main class="container" id="main-content">
+
+    <!-- VIEW: Home / Landing -->
+    <section id="view-home" class="view-section">
+      <div class="hero">
+        <div class="hero-brand-emblem">
+          <img src="/static/logos/logo_icon.svg" alt="Cutover" class="hero-logo-img" width="72" height="72">
+        </div>
+        <h1 class="hero-title" data-i18n="home_hero_title"></h1>
+        <p class="hero-tagline" data-i18n="home_hero_tagline"></p>
+        <p class="hero-subtitle" data-i18n="home_hero_subtitle"></p>
+
+        <!-- Hero Resume Active Session Banner -->
+        <div id="hero-resume-container" class="hero-resume-container is-hidden">
+          <button type="button" id="hero-resume-btn" class="hero-resume-pill" data-action="resume-active-session">
+            <span class="resume-pill-dot" aria-hidden="true"></span>
+            <span class="resume-pill-text" data-i18n="home_hero_resume_session_btn"></span>
+          </button>
+        </div>
+
+        <!-- Hero 2-Tier Actions -->
+        <div class="hero-actions">
+          <div class="hero-primary-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-action="navigate" data-arg="#create" id="btn-hero-create">
+              <span class="icon-slot" data-icon="sparkles" aria-hidden="true"></span> <span data-i18n="home_start_new_workshop_btn"></span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg" data-action="start-sandbox-demo" id="btn-sandbox-demo" data-i18n-title="home_sandbox_demo_tooltip">
+              <span class="icon-slot" data-icon="play" aria-hidden="true"></span> <span data-i18n="home_start_sandbox_demo_btn"></span>
+            </button>
+          </div>
+          <div class="hero-secondary-links">
+            <button type="button" class="btn-link-subtle" data-action="open-unlock-modal" data-i18n-title="home_unlock_tooltip">
+              <span class="icon-slot" data-icon="key" data-icon-size="14" aria-hidden="true"></span> <span data-i18n="home_unlock_btn"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3-Card Fan Visual Preview -->
+        <div class="hero-preview-wrapper" aria-hidden="true">
+          <div class="hero-fan-preview">
+            <div class="hero-fan-card hero-fan-card-left">
+              <div class="fan-card-cat">IAM</div>
+              <div class="fan-card-num">#07</div>
+              <div class="fan-card-title" data-i18n="home_fan_card_1_title"></div>
+              <div class="fan-card-desc" data-i18n="home_fan_card_1_desc"></div>
+            </div>
+            <div class="hero-fan-card hero-fan-card-center">
+              <div class="fan-card-cat">ARCH</div>
+              <div class="fan-card-num">#12</div>
+              <div class="fan-card-title" data-i18n="home_fan_card_2_title"></div>
+              <div class="fan-card-desc" data-i18n="home_fan_card_2_desc"></div>
+            </div>
+            <div class="hero-fan-card hero-fan-card-right">
+              <div class="fan-card-cat">DATA</div>
+              <div class="fan-card-num">#24</div>
+              <div class="fan-card-title" data-i18n="home_fan_card_3_title"></div>
+              <div class="fan-card-desc" data-i18n="home_fan_card_3_desc"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Step Workshop Hint -->
+        <div class="hero-steps-hint">
+          <div class="hero-step-item">
+            <span class="hero-step-num">1</span>
+            <span class="hero-step-text" data-i18n="home_step_share"></span>
+          </div>
+          <div class="hero-step-item">
+            <span class="hero-step-num">2</span>
+            <span class="hero-step-text" data-i18n="home_step_classify"></span>
+          </div>
+          <div class="hero-step-item">
+            <span class="hero-step-num">3</span>
+            <span class="hero-step-text" data-i18n="home_step_export"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: Create Game Wizard -->
+    <section id="view-create" class="view-section is-hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <h1 class="panel-title" data-i18n="wizard_title"></h1>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="navigate" data-arg="#home" data-i18n="common_cancel_btn"></button>
+        </div>
+
+        <form id="create-game-form" data-submit-action="submitCreateGame" novalidate>
+          <!-- Card 1: Workshop & Deck -->
+          <section class="wizard-step-card" aria-labelledby="wizard-step1-heading">
+            <div class="wizard-step-header">
+              <h2 id="wizard-step1-heading" class="wizard-step-title" data-i18n="wizard_step1_title"></h2>
+              <p class="wizard-step-subtitle" data-i18n="wizard_step1_subtitle"></p>
+            </div>
+
+            <!-- Workshop Quick Profiles -->
+            <div class="form-group wizard-profiles-box">
+              <div class="wizard-profiles-row">
+                <div class="form-label wizard-profiles-title mb-0">
+                  <span class="icon-slot" data-icon="zap" data-icon-size="15"></span>
+                  <span data-i18n="wizard_profiles_title"></span>
+                </div>
+                <div class="workshop-profile-pills">
+                  <button type="button" class="btn btn-secondary btn-sm btn-inline-icon" data-action="apply-workshop-profile" data-profile="quick_45">
+                    <span class="icon-slot" data-icon="clock" data-icon-size="14"></span> <span data-i18n="wizard_profile_quick_45_title"></span>
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm btn-inline-icon" data-action="apply-workshop-profile" data-profile="standard_90">
+                    <span class="icon-slot" data-icon="target" data-icon-size="14"></span> <span data-i18n="wizard_profile_standard_90_title"></span>
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm btn-inline-icon" data-action="apply-workshop-profile" data-profile="owasp_top10">
+                    <span class="icon-slot" data-icon="shield" data-icon-size="14"></span> <span data-i18n="wizard_profile_owasp_top10_title"></span>
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm btn-inline-icon" data-action="apply-workshop-profile" data-profile="owasp_llm">
+                    <span class="icon-slot" data-icon="cpu" data-icon-size="14"></span> <span data-i18n="wizard_profile_owasp_llm_title"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Workshop & Facilitator Identity -->
+            <div class="wizard-fields-grid">
+              <div class="form-group">
+                <label for="wizard-game-name" class="form-label" data-i18n="wizard_game_name_label"></label>
+                <input type="text" id="wizard-game-name" class="form-control" data-i18n-placeholder="wizard_game_name_placeholder" data-input-action="wizard-name-input" data-blur-action="wizard-validate-field" data-error="wizard-game-name-error" aria-invalid="false" required>
+                <div id="wizard-game-name-error" class="wizard-field-error is-hidden"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="wizard-facilitator-name" class="form-label" data-i18n="wizard_facilitator_name_label"></label>
+                <input type="text" id="wizard-facilitator-name" class="form-control" data-i18n-placeholder="wizard_facilitator_name_placeholder">
+                <div class="form-hint" data-i18n="wizard_facilitator_name_hint"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="wizard-game-password" class="form-label" data-i18n="wizard_password_label"></label>
+              <div class="password-input-wrapper">
+                <input type="password" id="wizard-game-password" class="form-control password-input-field" data-i18n-placeholder="wizard_password_placeholder" data-input-action="wizard-password-input" data-blur-action="wizard-validate-field" data-error="wizard-game-password-error" aria-invalid="false" aria-describedby="wizard-game-password-hint" autocomplete="new-password" required minlength="8" maxlength="128">
+                <div class="password-inline-actions">
+                  <button type="button" class="btn-password-action" data-action="generate-strong-password" data-i18n-aria-label="wizard_regenerate_password_title" data-i18n-title="wizard_regenerate_password_title"><span class="icon-slot" data-icon="reset" data-icon-size="15"></span></button>
+                  <button type="button" class="btn-password-action" data-action="copy-wizard-password" data-i18n-aria-label="wizard_copy_password_title" data-i18n-title="wizard_copy_password_title"><span class="icon-slot" data-icon="copy" data-icon-size="15"></span></button>
+                  <button type="button" class="btn-toggle-password btn-password-action" data-action="toggle-password" data-target="wizard-game-password" aria-pressed="false" data-i18n-aria-label="common_show_password" data-i18n-title="common_show_password"><span class="icon-slot" data-icon="eye" data-icon-size="15"></span></button>
+                </div>
+              </div>
+              <div id="password-strength-container" class="password-strength-container">
+                <div class="progress-track password-strength-track">
+                  <div id="password-strength-bar" class="password-strength-bar"></div>
+                </div>
+                <span id="password-strength-label" class="password-strength-label"></span>
+              </div>
+              <div id="wizard-game-password-error" class="wizard-field-error is-hidden"></div>
+              <div id="wizard-game-password-hint" class="form-hint" data-i18n="wizard_password_hint"></div>
+            </div>
+
+            <!-- Preset Deck Selection -->
+            <div class="form-group mt-md">
+              <div class="form-label" data-i18n="deck_preset_label"></div>
+              <div id="wizard-preset-deck-selector" class="wizard-preset-grid"></div>
+              <output id="wizard-deck-lang-banner" class="wizard-deck-lang-banner is-hidden" aria-live="polite"></output>
+            </div>
+
+            <!-- Deck Size -->
+            <div id="wizard-deck-size-group" class="form-group mt-md mb-0">
+              <div class="form-label" data-i18n="deck_size_label"></div>
+              <div class="deck-size-options">
+                <button type="button" class="deck-size-option" data-deck-size="24" aria-pressed="false">
+                  <span class="deck-size-val">24</span>
+                  <span class="deck-size-desc" data-i18n="deck_size_24_desc"></span>
+                </button>
+                <button type="button" class="deck-size-option selected" data-deck-size="54" aria-pressed="true">
+                  <span class="deck-size-val">54</span>
+                  <span class="deck-size-desc" data-i18n="deck_size_54_desc"></span>
+                </button>
+                <button type="button" class="deck-size-option" data-deck-size="108" data-full-deck="true" aria-pressed="false">
+                  <span class="deck-size-val">108</span>
+                  <span class="deck-size-desc" data-i18n="deck_size_108_desc"></span>
+                </button>
+                <button type="button" class="deck-size-option" data-deck-size="custom" aria-pressed="false">
+                  <span class="deck-size-val" data-i18n="deck_size_custom_label"></span>
+                  <span class="deck-size-desc" data-i18n="deck_size_custom_desc"></span>
+                </button>
+              </div>
+              <div id="custom-deck-size-input-wrapper" class="is-hidden mt-xs">
+                <input type="number" id="custom-deck-size-val" class="form-control custom-deck-size-input" value="36" min="1" max="200" data-i18n-placeholder="deck_custom_size_placeholder" data-i18n-aria-label="deck_custom_size_placeholder">
+              </div>
+
+              <!-- Custom Deck File Upload -->
+              <div id="wizard-custom-deck-box" class="wizard-custom-deck-box">
+                <label for="custom-deck-file-input" class="form-label wizard-custom-upload-label" data-i18n="deck_custom_upload_label"></label>
+                <p class="form-hint mb-xs" data-i18n="deck_custom_upload_hint"></p>
+                <input type="file" id="custom-deck-file-input" accept=".json,.csv" class="form-control wizard-file-input" data-change-action="custom-deck-file" data-error="custom-deck-upload-error" aria-invalid="false">
+                <div id="custom-deck-upload-error" class="wizard-field-error is-hidden"></div>
+                <div id="custom-deck-upload-status" class="wizard-upload-status is-hidden"></div>
+              </div>
+            </div>
+
+            <!-- Advanced Customization Accordion: Buckets & Categories -->
+            <details class="wizard-advanced-details">
+              <summary class="wizard-advanced-summary">
+                <span class="flex-row-gap-sm">
+                  <span class="icon-slot" data-icon="sliders" data-icon-size="15"></span> <span data-i18n="wizard_advanced_customization_btn"></span>
+                </span>
+                <span id="wizard-advanced-summary-badge" class="badge wizard-advanced-badge"></span>
+              </summary>
+              <!-- Buckets (Triage Columns) -->
+              <div class="form-group mt-md">
+                <div class="form-label" data-i18n="wizard_buckets_title"></div>
+                <p class="form-hint mb-sm" data-i18n="wizard_buckets_desc"></p>
+                <div id="wizard-buckets-list"></div>
+                <button type="button" class="btn btn-secondary btn-sm mt-xs" data-action="add-bucket" data-i18n="wizard_add_bucket_btn"></button>
+              </div>
+
+              <!-- Categories (Dynamic Customization) -->
+              <div class="form-group mt-lg">
+                <div class="form-label" data-i18n="wizard_categories_title"></div>
+                <p class="form-hint mb-sm" data-i18n="wizard_categories_desc"></p>
+                <div id="wizard-categories-list"></div>
+                <button type="button" class="btn btn-secondary btn-sm mt-xs" data-action="add-category" data-i18n="wizard_add_category_btn"></button>
+              </div>
+            </details>
+          </section>
+
+          <!-- Card 2: Teams & Privacy -->
+          <section class="wizard-step-card" aria-labelledby="wizard-step2-heading">
+            <div class="wizard-step-header">
+              <h2 id="wizard-step2-heading" class="wizard-step-title" data-i18n="wizard_step2_title"></h2>
+              <p class="wizard-step-subtitle" data-i18n="wizard_step2_subtitle"></p>
+            </div>
+
+            <!-- Groups & Categories -->
+            <div class="form-group">
+              <div class="form-label" data-i18n="wizard_groups_title"></div>
+              <p class="form-hint mb-sm" data-i18n="wizard_groups_desc"></p>
+              <div id="wizard-groups-container"></div>
+              <button type="button" class="btn btn-secondary btn-sm mt-xs" data-action="add-group" data-i18n="wizard_add_group_btn"></button>
+            </div>
+
+            <!-- Privacy & Server Storage Option -->
+            <div class="form-group wizard-privacy-box mb-0">
+              <div id="wizard-server-sync-enabled-box">
+                <label class="form-label wizard-sync-checkbox-label">
+                  <input type="checkbox" id="wizard-allow-server-sync" name="allow_server_sync" class="wizard-sync-checkbox">
+                  <div>
+                    <span class="font-semibold" data-i18n="wizard_allow_sync_label"></span>
+                    <p class="form-hint wizard-sync-hint-text" id="wizard-sync-hint-text" data-i18n="wizard_allow_sync_hint"></p>
+                  </div>
+                </label>
+              </div>
+              <div id="wizard-server-sync-disabled-pill" class="wizard-sync-disabled-pill is-hidden">
+                <span class="wizard-sync-shield-icon icon-slot" data-icon="shield" data-icon-size="18"></span>
+                <div>
+                  <strong class="text-info" data-i18n="wizard_zk_enforced_title"></strong>
+                  <p class="wizard-sync-disabled-desc" data-i18n="wizard_zk_enforced_desc"></p>
+                </div>
+              </div>
+              <div class="wizard-privacy-footer">
+                <button type="button" class="btn-link-subtle btn-link-info" data-action="open-privacy-modal"><span class="icon-slot" data-icon="shield" data-icon-size="14"></span> <span data-i18n="privacy_footer_link"></span></button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Sticky Live Summary & Primary CTA -->
+          <div id="wizard-sticky-summary" class="wizard-sticky-summary">
+            <span id="wizard-sticky-summary-text" class="wizard-sticky-summary-text"></span>
+            <button type="submit" id="submit-create-btn" class="btn btn-primary btn-inline-icon wizard-submit-btn">
+              <span class="icon-slot" data-icon="dice" data-icon-size="18"></span> <span data-i18n="wizard_create_submit_btn"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW: Facilitator Standalone Merge & Consolidation Tool -->
+    <section id="view-merge" class="view-section is-hidden">
+      <div class="panel">
+        <div class="panel-header panel-header-wrap-lg">
+          <div>
+            <h1 class="panel-title" data-i18n="merge_title"></h1>
+            <div class="panel-subtitle" data-i18n="merge_subtitle"></div>
+          </div>
+          <div class="flex-row-gap-sm flex-wrap">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-merge-back" data-action="return-from-merge" data-i18n="nav_back_to_game_btn"></button>
+          </div>
+        </div>
+
+        <!-- Standalone Dropzone Area -->
+        <div id="standalone-merge-dropzone-container" class="mb-lg"></div>
+
+        <!-- Standalone Merged Content & Master Threat Register -->
+        <div id="standalone-merged-results" class="is-hidden">
+          <!-- Summary statistics and export buttons -->
+          <div id="standalone-merge-summary"></div>
+
+          <!-- Executive Risk Summary Chart & Top Contested Threats -->
+          <div id="merge-risk-summary-container" class="mb-lg"></div>
+
+          <!-- Master Threat Register with player placements & combined comments -->
+          <div id="standalone-merge-matrix"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: Facilitator Dashboard -->
+    <section id="view-facilitator" class="view-section is-hidden">
+      <div class="panel">
+        <div class="panel-header panel-header-wrap-md">
+          <div>
+            <h1 class="panel-title" id="fac-game-name" data-i18n="common_facilitator_label"></h1>
+            <div id="fac-total-dealt" class="panel-subtitle"></div>
+          </div>
+          <div class="flex-row-gap-sm flex-wrap">
+            <button type="button" id="fac-game-id-badge" class="badge badge-gray fac-game-id-badge" data-action="copy-game-id" data-i18n-title="fac_copy_game_id_title">
+              <span id="fac-game-id-text">game_...</span> <span class="icon-slot" data-icon="copy" data-icon-size="13"></span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-xs btn-inline-icon" id="btn-add-custom-threat-fac" data-action="open-custom-threat-modal" data-arg="facilitator" data-i18n-title="card_add_custom_threat_short_btn">
+              <span class="icon-slot" data-icon="plus" data-icon-size="14"></span> <span data-i18n="card_add_custom_threat_short_btn"></span>
+            </button>
+            <div class="dropdown-wrapper">
+              <button type="button" class="btn btn-secondary btn-xs btn-inline-icon" id="btn-fac-export-menu" data-action="dropdown-toggle" data-dropdown-target="fac-export-dropdown-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="fac-export-dropdown-menu">
+                <span class="icon-slot" data-icon="download" data-icon-size="14"></span> <span data-i18n="export_menu_label"></span> <span class="icon-slot" data-icon="chevron-down" data-icon-size="12"></span>
+              </button>
+              <div id="fac-export-dropdown-menu" class="dropdown-menu is-hidden" role="menu" aria-labelledby="btn-fac-export-menu">
+                <button type="button" class="dropdown-item" role="menuitem" tabindex="-1" data-action="export-facilitator-markdown">
+                  <span class="icon-slot" data-icon="edit" data-icon-size="14"></span> <span>Markdown (.md)</span>
+                </button>
+                <button type="button" class="dropdown-item" role="menuitem" tabindex="-1" data-action="export-facilitator-json">
+                  <span class="icon-slot" data-icon="layers" data-icon-size="14"></span> <span>JSON (.json)</span>
+                </button>
+                <button type="button" class="dropdown-item" role="menuitem" tabindex="-1" id="btn-print-facilitator" data-action="print-facilitator-report" data-i18n-title="export_print_report_tooltip">
+                  <span class="icon-slot" data-icon="printer" data-icon-size="14"></span> <span data-i18n="export_print_report_btn"></span>
+                </button>
+              </div>
+            </div>
+            <div class="dropdown-wrapper">
+              <button type="button" class="btn btn-secondary btn-xs" id="btn-fac-more-menu" data-action="dropdown-toggle" data-dropdown-target="fac-more-dropdown-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="fac-more-dropdown-menu" data-i18n-aria-label="common_more_actions_aria">
+                <span class="icon-slot" data-icon="more" data-icon-size="14"></span>
+              </button>
+              <div id="fac-more-dropdown-menu" class="dropdown-menu is-hidden" role="menu" aria-labelledby="btn-fac-more-menu">
+                <div class="dropdown-item dropdown-item-static" role="presentation">
+                  <span class="badge badge-emerald" id="fac-game-expires-badge" data-i18n-title="fac_game_expires_tooltip"></span>
+                </div>
+                <button type="button" class="dropdown-item" role="menuitem" tabindex="-1" id="btn-copy-fac-recovery-link" data-action="copy-facilitator-recovery-link" data-i18n-title="fac_copy_recovery_link_tooltip">
+                  <span class="icon-slot" data-icon="key" data-icon-size="14"></span> <span data-i18n="fac_copy_recovery_link_btn"></span>
+                </button>
+                <button type="button" class="dropdown-item text-danger" role="menuitem" tabindex="-1" data-action="lock-facilitator" data-i18n-title="fac_lock_dashboard_btn">
+                  <span class="icon-slot" data-icon="lock" data-icon-size="14"></span> <span data-i18n="fac_lock_dashboard_btn"></span>
+                </button>
+                <button type="button" class="dropdown-item text-danger" role="menuitem" tabindex="-1" id="btn-delete-game-server" data-action="prompt-delete-game-server" data-i18n-title="fac_delete_game_server_tooltip">
+                  <span class="icon-slot" data-icon="trash" data-icon-size="14"></span> <span data-i18n="fac_delete_game_server_btn"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Facilitator Identity Bar -->
+        <div class="facilitator-meta-bar">
+          <div class="fac-identity-group">
+            <span class="fac-identity-avatar icon-slot" data-icon="user" data-icon-size="16"></span>
+            <label for="fac-name-input" class="fac-meta-label" data-i18n="wizard_facilitator_name_label"></label>
+            <div class="flex-row-gap-xs">
+              <input type="text" id="fac-name-input" class="form-control fac-name-input" data-i18n-placeholder="wizard_facilitator_name_placeholder" data-change-action="facilitator-update-name" data-blur-action="facilitator-update-name">
+              <span id="fac-name-saved-indicator" class="fac-name-saved-indicator is-hidden" data-i18n="wizard_facilitator_name_saved_toast"></span>
+            </div>
+          </div>
+          <div class="fac-meta-hint" data-i18n="wizard_facilitator_name_hint"></div>
+        </div>
+
+        <!-- E2EE Key Recovery Banner (shown when encrypted responses cannot be decrypted) -->
+        <section id="fac-e2ee-recovery-banner" class="e2ee-recovery-banner is-hidden" data-i18n-aria-label="e2ee_recovery_aria"></section>
+
+        <!-- Live Workshop KPI Summary & Guidance -->
+        <div id="fac-summary-kpis"></div>
+
+        <!-- Executive Risk Summary Chart & Top Contested Threats -->
+        <div id="fac-risk-summary-container" class="mb-lg"></div>
+
+        <div class="mb-lg">
+          <h2 class="fac-section-heading" data-i18n="fac_player_links_title"></h2>
+          <p class="fac-section-desc" data-i18n="fac_player_links_desc"></p>
+          <div id="fac-player-links-list"></div>
+        </div>
+
+        <!-- Facilitator Master Threat Register & Number Search -->
+        <div id="fac-master-threats-container"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: Dedicated Player Workspace -->
+    <section id="view-player" class="view-section is-hidden">
+      <div class="player-workspace">
+        <!-- Unified Player Chrome Header (Banner + Filter Toolbar) -->
+        <div class="player-chrome-shell">
+        <div class="player-info-banner">
+          <div class="player-meta">
+            <button type="button" class="player-avatar" id="player-avatar-badge" data-i18n-title="avatar_change_tooltip" data-i18n-aria-label="avatar_change_tooltip" data-action="avatar-open-modal"><span class="icon-slot" data-icon="user" data-icon-size="18"></span></button>
+            <div class="player-titles">
+              <h1 id="player-name-display" class="player-name-heading"></h1>
+              <div class="player-group-tag">
+                <span data-i18n="common_group_label"></span> <span id="player-group-display">-</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="player-stats-actions">
+            <div class="player-stat-pill">
+              <span class="stat-label" data-i18n="player_progress_label"></span>
+              <div class="progress-track">
+                <div class="progress-fill" id="triage-progress-fill"></div>
+              </div>
+              <span id="triage-progress-count" class="stat-value">0 / 0</span>
+            </div>
+
+            <div class="player-stat-pill">
+              <span class="stat-label" data-i18n="player_handled_progress_label"></span>
+              <span id="handled-progress-count" class="stat-value text-success">0 / 0</span>
+            </div>
+
+            <span id="player-sync-status" class="badge player-sync-badge sync-badge-local">
+              <span class="icon-slot" data-icon="shield" data-icon-size="14"></span> <span data-i18n="sync_local_only_badge"></span>
+            </span>
+
+            <div class="player-banner-actions">
+              <!-- Export Dropdown -->
+              <div class="dropdown-wrapper">
+                <button type="button" class="btn btn-secondary btn-xs btn-inline-icon" id="btn-player-export-menu" data-action="dropdown-toggle" data-dropdown-target="export-dropdown-menu" data-i18n-title="export_options_aria" aria-haspopup="menu" aria-expanded="false" aria-controls="export-dropdown-menu">
+                  <span class="icon-slot" data-icon="download" data-icon-size="14"></span> <span data-i18n="export_options_aria"></span> <span class="icon-slot" data-icon="chevron-down" data-icon-size="12"></span>
+                </button>
+                <div id="export-dropdown-menu" class="dropdown-menu is-hidden" role="menu" aria-labelledby="btn-player-export-menu">
+                  <button type="button" class="dropdown-item" role="menuitem" tabindex="-1" data-action="export-triage-markdown" data-i18n="export_markdown_btn"></button>
+                  <button type="button" class="dropdown-item" role="menuitem" tabindex="-1" data-action="export-triage-json" data-i18n="export_json_btn"></button>
+                  <hr class="dropdown-divider">
+                  <button type="button" class="dropdown-item btn-reset-triage" role="menuitem" tabindex="-1" data-action="prompt-reset-triage" data-arg="player" data-i18n-title="player_reset_answers_tooltip">
+                    <span class="icon-slot" data-icon="trash" data-icon-size="14"></span> <span data-i18n="player_reset_answers_btn"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Search & Category Filter Toolbar -->
+        <div class="player-filter-toolbar">
+          <div class="filter-toolbar-left">
+            <div class="filter-search-box">
+              <input type="text" id="card-search-input" class="form-control" data-i18n-placeholder="player_search_placeholder" data-input-action="card-search-input" data-i18n-aria-label="player_search_placeholder">
+              <button type="button" id="filter-clear-btn" class="filter-clear-btn is-hidden" data-action="clear-card-search" data-i18n-aria-label="common_clear_search_aria"><span class="icon-slot" data-icon="x" data-icon-size="13"></span></button>
+            </div>
+            <div class="category-filter-wrapper">
+              <select id="category-filter-select" class="category-filter-select" data-change-action="category-filter-change" data-i18n-aria-label="player_filter_by_category_aria">
+                <option value="ALL" data-i18n="common_filter_all"></option>
+              </select>
+            </div>
+            <fieldset class="filter-status-toggle" data-i18n-aria-label="player_filter_by_status_aria">
+              <button type="button" class="btn btn-xs btn-secondary filter-status-btn active" data-status="ALL" data-action="player-filter-status" data-arg="ALL" data-i18n="common_filter_all" aria-pressed="true"></button>
+              <button type="button" class="btn btn-xs btn-secondary filter-status-btn" data-status="UNHANDLED" data-action="player-filter-status" data-arg="UNHANDLED" data-i18n="player_filter_unhandled" aria-pressed="false"></button>
+              <button type="button" class="btn btn-xs btn-secondary filter-status-btn" data-status="HANDLED" data-action="player-filter-status" data-arg="HANDLED" data-i18n="player_filter_handled" aria-pressed="false"></button>
+            </fieldset>
+          </div>
+
+          <div class="filter-toolbar-right">
+            <fieldset class="view-density-toggle" data-i18n-aria-label="player_view_density_aria">
+              <button type="button" class="btn btn-xs btn-secondary btn-inline-icon density-btn active" id="density-btn-cards" data-density="cards" data-action="player-density" data-arg="cards" data-i18n-title="player_density_cards_title" aria-pressed="true">
+                <span class="icon-slot" data-icon="layers" data-icon-size="13"></span> <span data-i18n="player_density_cards_label"></span>
+              </button>
+              <button type="button" class="btn btn-xs btn-secondary btn-inline-icon density-btn" id="density-btn-compact" data-density="compact" data-action="player-density" data-arg="compact" data-i18n-title="player_density_compact_title" aria-pressed="false">
+                <span class="icon-slot" data-icon="zap" data-icon-size="13"></span> <span data-i18n="player_density_compact_label"></span>
+              </button>
+            </fieldset>
+            <button type="button" class="btn btn-secondary btn-sm global-lookup-trigger-btn nowrap btn-inline-icon" data-action="open-global-card-lookup">
+              <span class="icon-slot" data-icon="search" data-icon-size="14"></span> <span data-i18n="player_global_lookup_btn"></span> <kbd class="kbd-hint" id="global-lookup-kbd-hint">⌘K</kbd>
+            </button>
+            <button type="button" class="btn btn-primary btn-sm nowrap" data-action="open-custom-threat-modal" data-arg="player" data-i18n="card_add_custom_threat_btn"></button>
+          </div>
+        </div>
+        </div>
+
+        <!-- Floating Glass Quick-Drop Dock (appears automatically during Drag & Drop) -->
+        <dialog id="triage-drag-dock" class="triage-drag-dock" data-i18n-aria-label="player_drag_dock_aria" aria-hidden="true"></dialog>
+
+        <!-- Triage Columns (Buckets) -->
+        <div id="player-buckets-board" class="buckets-board"></div>
+
+        <!-- Unassigned Hand (Starting Deck) -->
+        <div id="unassigned-hand-section" class="unassigned-section">
+          <div class="unassigned-section-header">
+            <div class="flex-row-gap-sm">
+              <h2 class="unassigned-section-title" data-i18n="player_unassigned_hand_label"></h2>
+              <span id="unassigned-hand-count" class="badge badge-gray">0</span>
+            </div>
+            <span class="form-hint" data-i18n="player_unassigned_desc"></span>
+          </div>
+          <div id="player-hand-grid" class="unassigned-grid"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- App Footer -->
+  <footer class="app-footer">
+    <div class="footer-content">
+      <span>Cutover &copy; 2026. MIT License.</span>
+      <button type="button" class="btn-link-subtle btn-link-info" data-action="open-privacy-modal"><span class="icon-slot" data-icon="shield" data-icon-size="14"></span> <span data-i18n="privacy_footer_link"></span></button>
+      <span class="footer-ai-note">Designed and built with the assistance of <strong>Google Gemini</strong> and the <strong>Antigravity</strong> agent platform.</span>
+    </div>
+  </footer>
+
+  <!-- Modal: Card Zoom / Playing Card Inspection -->
+  <dialog id="card-modal-overlay" class="modal-overlay" aria-modal="true" data-i18n-aria-label="card_modal_info_heading" data-backdrop-close="card-modal-overlay">
+    <button type="button" class="modal-nav-fixed-btn prev" data-action="card-modal-nav" data-arg="prev" data-i18n-title="card_prev_title" data-i18n-aria-label="card_prev_aria"><span class="icon-slot" data-icon="chevron-left" data-icon-size="22"></span></button>
+    <button type="button" class="modal-nav-fixed-btn next" data-action="card-modal-nav" data-arg="next" data-i18n-title="card_next_title" data-i18n-aria-label="card_next_aria"><span class="icon-slot" data-icon="chevron-right" data-icon-size="22"></span></button>
+
+    <div class="modal-card-wrapper" id="card-modal-main-wrapper">
+      <button type="button" class="modal-close-floating-btn" data-action="close-modal" data-arg="card-modal-overlay" data-i18n-title="common_close_btn" data-i18n-aria-label="common_close_btn"><span class="icon-slot" data-icon="x" data-icon-size="16"></span></button>
+      <div id="card-modal-playing-card" class="playing-card modal-view-card"></div>
+      <div id="card-modal-notes-sidebar" class="modal-notes-sidebar"></div>
+    </div>
+  </dialog>
+
+  <!-- Modal: Guide & Keyboard Shortcuts -->
+  <dialog id="guide-modal-overlay" class="modal-overlay" aria-modal="true" aria-labelledby="guide-modal-title" data-backdrop-close="guide-modal-overlay">
+    <div class="modal-box guide-modal-box">
+      <div class="modal-header">
+        <h2 id="guide-modal-title" data-i18n="guide_title"></h2>
+        <button type="button" class="modal-close-btn" data-action="close-modal" data-arg="guide-modal-overlay" data-i18n-aria-label="common_close_btn"><span class="icon-slot" data-icon="x" data-icon-size="16"></span></button>
+      </div>
+
+      <div class="modal-body guide-modal-content">
+        <!-- Workflow Guide -->
+        <div class="guide-section">
+          <h3 class="guide-heading guide-heading-info" data-i18n="guide_workflow_heading"></h3>
+          <div class="guide-steps-list">
+            <div class="guide-step-item">
+              <span class="guide-step-badge">1</span>
+              <p data-i18n="guide_step_1"></p>
+            </div>
+            <div class="guide-step-item">
+              <span class="guide-step-badge">2</span>
+              <p data-i18n="guide_step_2"></p>
+            </div>
+            <div class="guide-step-item">
+              <span class="guide-step-badge">3</span>
+              <p data-i18n="guide_step_3"></p>
+            </div>
+            <div class="guide-step-item">
+              <span class="guide-step-badge">4</span>
+              <p data-i18n="guide_step_4"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Keyboard Shortcuts Cheat Sheet -->
+        <div id="guide-shortcuts-section" class="guide-section guide-shortcuts-section">
+          <h3 class="guide-heading guide-heading-success" data-i18n="guide_shortcuts_title"></h3>
+          <div class="shortcuts-grid">
+            <div class="shortcut-row">
+              <div class="shortcut-keys"><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></div>
+              <div class="shortcut-desc" data-i18n="guide_shortcut_nav"></div>
+            </div>
+            <div class="shortcut-row">
+              <div class="shortcut-keys"><kbd data-i18n="guide_key_space_label"></kbd> / <kbd>H</kbd></div>
+              <div class="shortcut-desc" data-i18n="guide_shortcut_space"></div>
+            </div>
+            <div class="shortcut-row">
+              <div class="shortcut-keys"><kbd>Enter</kbd> / <kbd>Z</kbd></div>
+              <div class="shortcut-desc" data-i18n="guide_shortcut_enter"></div>
+            </div>
+            <div class="shortcut-row">
+              <div class="shortcut-keys"><kbd>W</kbd></div>
+              <div class="shortcut-desc" data-i18n="guide_shortcut_wheel"></div>
+            </div>
+            <div class="shortcut-row">
+              <div class="shortcut-keys"><kbd>1</kbd>–<kbd>9</kbd> / <kbd>0</kbd></div>
+              <div class="shortcut-desc" data-i18n="guide_shortcut_numbers"></div>
+            </div>
+            <div class="shortcut-row">
+              <div class="shortcut-keys"><kbd>Ctrl+Z</kbd> / <kbd>⌘Z</kbd></div>
+              <div class="shortcut-desc" data-i18n="guide_shortcut_undo"></div>
+            </div>
+            <div class="shortcut-row">
+              <div class="shortcut-keys"><kbd>Esc</kbd></div>
+              <div class="shortcut-desc" data-i18n="guide_shortcut_esc"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions-end">
+        <button type="button" class="btn btn-primary btn-sm" data-action="close-modal" data-arg="guide-modal-overlay" data-i18n="common_ok_btn"></button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal: Showcase Presentation Mode -->
+  <dialog id="showcase-modal-overlay" class="modal-overlay" aria-modal="true" aria-labelledby="showcase-modal-title" data-backdrop-close="showcase-modal-overlay">
+    <button type="button" class="modal-nav-fixed-btn prev" data-action="showcase-prev" data-i18n-title="card_prev_title" data-i18n-aria-label="card_prev_aria"><span class="icon-slot" data-icon="chevron-left" data-icon-size="22"></span></button>
+    <button type="button" class="modal-nav-fixed-btn next" data-action="showcase-next" data-i18n-title="card_next_title" data-i18n-aria-label="card_next_aria"><span class="icon-slot" data-icon="chevron-right" data-icon-size="22"></span></button>
+
+    <div class="modal-card-wrapper showcase-wrapper">
+      <button type="button" class="modal-close-floating-btn" data-action="showcase-close" data-i18n-title="close_showcase_title" data-i18n-aria-label="close_showcase_aria"><span class="icon-slot" data-icon="x" data-icon-size="16"></span></button>
+      <div class="showcase-top-bar">
+        <div class="showcase-top-left">
+          <div class="showcase-brand flex-row-gap-xs"><span class="icon-slot" data-icon="zap" data-icon-size="15"></span> <span>Cutover |</span> <span id="showcase-modal-title" data-i18n="showcase_title"></span></div>
+          <div class="showcase-bucket-filter-wrap">
+            <label for="showcase-bucket-filter-select" class="showcase-filter-label flex-row-gap-xs"><span class="icon-slot" data-icon="folder" data-icon-size="14"></span> <span data-i18n="showcase_filter_label"></span></label>
+            <select id="showcase-bucket-filter-select" class="form-control form-control-sm showcase-filter-select" data-change-action="showcase-bucket-filter" data-i18n-aria-label="showcase_filter_aria">
+              <option value="ALL" data-i18n="player_filter_all_cards"></option>
+            </select>
+            <button type="button" id="showcase-unassigned-quick-btn" class="btn btn-warning btn-xs btn-inline-icon showcase-unassigned-btn is-hidden" data-action="showcase-filter-unassigned" data-i18n-title="showcase_unassigned_tooltip">
+              <span class="icon-slot" data-icon="clock" data-icon-size="13"></span> <span id="showcase-unassigned-quick-label" data-i18n="showcase_unassigned_quick_btn"></span>
+            </button>
+          </div>
+        </div>
+        <div class="showcase-top-right">
+          <button type="button" id="showcase-prompts-toggle-btn" class="btn btn-secondary btn-xs btn-inline-icon showcase-prompts-btn" data-action="showcase-toggle-prompts" aria-pressed="true" data-i18n-title="showcase_prompts_toggle_title">
+            <span id="showcase-prompts-icon" class="icon-slot" data-icon="lightbulb" data-icon-size="14"></span>
+            <span data-i18n="showcase_prompts_toggle_btn"></span>
+          </button>
+          <button type="button" id="showcase-fullscreen-toggle-btn" class="btn btn-secondary btn-xs btn-inline-icon showcase-fullscreen-btn" data-action="showcase-toggle-fullscreen" data-i18n-title="showcase_fullscreen_toggle_title">
+            <span id="showcase-fullscreen-icon" class="icon-slot" data-icon="maximize" data-icon-size="14"></span>
+            <span id="showcase-fullscreen-label" data-i18n="showcase_fullscreen_toggle_btn"></span>
+          </button>
+          <div id="showcase-counter" class="modal-card-counter showcase-modal-counter">1 / 54</div>
+        </div>
+      </div>
+      <div class="showcase-content-layout">
+        <div id="showcase-card-container" class="showcase-card-col"></div>
+        <div id="showcase-notes-container" class="showcase-notes-col"></div>
+      </div>
+      <div class="showcase-footer-shortcuts flex-row-gap-xs">
+        <span class="icon-slot" data-icon="keyboard" data-icon-size="14"></span>
+        <span data-i18n="showcase_shortcuts_hint"></span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal: Unlock Facilitator Dashboard -->
+  <dialog id="unlock-modal-overlay" class="modal-overlay" aria-modal="true" aria-labelledby="unlock-modal-title" data-backdrop-close="unlock-modal-overlay">
+    <div class="modal-box modal-box-xs">
+      <div class="modal-header">
+        <h2 id="unlock-modal-title" data-i18n="unlock_title"></h2>
+        <button type="button" class="modal-close-btn" data-action="close-modal" data-arg="unlock-modal-overlay" data-i18n-aria-label="common_close_btn"><span class="icon-slot" data-icon="x" data-icon-size="16"></span></button>
+      </div>
+      <form id="unlock-game-form" data-submit-action="submitUnlockGame">
+        <input type="hidden" id="unlock-game-id-hidden">
+        <div id="unlock-game-id-group" class="form-group is-hidden mb-sm">
+          <label for="unlock-game-id-input" class="form-label" data-i18n="unlock_game_id_label"></label>
+          <input type="text" id="unlock-game-id-input" class="form-control" data-i18n-placeholder="unlock_game_id_placeholder" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="unlock-password-input" class="form-label" data-i18n="unlock_desc"></label>
+          <div class="password-input-wrapper">
+            <input type="password" id="unlock-password-input" class="form-control password-input-field" data-keydown-action="submit-unlock-on-enter" maxlength="128" required>
+            <div class="password-inline-actions">
+              <button type="button" class="btn-toggle-password" data-action="toggle-password" data-target="unlock-password-input" data-i18n-aria-label="common_show_password" data-i18n-title="common_show_password" aria-pressed="false"><span class="icon-slot" data-icon="eye" data-icon-size="16"></span></button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions-end-sm">
+          <button type="button" class="btn btn-secondary btn-sm" data-action="close-modal" data-arg="unlock-modal-overlay" data-i18n="common_cancel_btn"></button>
+          <button type="submit" class="btn btn-primary btn-sm" data-i18n="unlock_btn"></button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Modal: Global Card Lookup -->
+  <dialog id="global-lookup-modal-overlay" class="modal-overlay" aria-modal="true" aria-labelledby="global-lookup-modal-title" data-backdrop-close="global-lookup-modal-overlay">
+    <div class="modal-box modal-box-lg modal-box-scroll">
+      <div class="modal-header">
+        <div>
+          <h2 id="global-lookup-modal-title" class="modal-title-inline">
+            <span class="icon-slot" data-icon="layers" data-icon-size="18"></span> <span data-i18n="player_global_lookup_title"></span>
+          </h2>
+          <p class="modal-header-subtitle" data-i18n="player_global_lookup_desc"></p>
+        </div>
+        <button type="button" class="modal-close-btn" data-action="close-modal" data-arg="global-lookup-modal-overlay" data-i18n-aria-label="common_close_btn"><span class="icon-slot" data-icon="x" data-icon-size="16"></span></button>
+      </div>
+      <div class="my-sm">
+        <input type="text" id="global-card-search-input" class="form-control" data-i18n-placeholder="player_global_lookup_placeholder" data-input-action="global-card-search" data-i18n-aria-label="player_global_lookup_placeholder">
+      </div>
+      <div id="global-card-search-results" class="global-lookup-results-list">
+        <!-- Populated dynamically via JS -->
+      </div>
+      <div class="modal-actions-end-md">
+        <button type="button" class="btn btn-secondary btn-sm" data-action="close-modal" data-arg="global-lookup-modal-overlay" data-i18n="common_close_btn"></button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal: Custom Workshop Timer -->
+  <dialog id="timer-custom-modal-overlay" class="modal-overlay modal-overlay-timer" aria-modal="true" aria-labelledby="timer-custom-modal-title" data-backdrop-close="timer-custom-modal-overlay">
+    <div class="modal-box modal-box-sm">
+      <div class="modal-header">
+        <h2 id="timer-custom-modal-title" class="modal-title-inline">
+          <span class="icon-slot" data-icon="clock" data-icon-size="18"></span> <span data-i18n="timer_custom_title"></span>
+        </h2>
+        <button type="button" class="modal-close-btn" data-action="close-modal" data-arg="timer-custom-modal-overlay" data-i18n-aria-label="common_close_btn"><span class="icon-slot" data-icon="x" data-icon-size="16"></span></button>
+      </div>
+
+      <p class="modal-header-subtitle" data-i18n="timer_custom_desc"></p>
+
+      <!-- Time Input Controls -->
+      <div class="custom-timer-inputs-box">
+        <div class="text-center">
+          <input type="number" id="custom-timer-mins" min="0" max="999" value="15" class="form-control custom-timer-num-input">
+          <label for="custom-timer-mins" class="custom-timer-unit-label" data-i18n="timer_minutes_label"></label>
+        </div>
+        <span class="custom-timer-colon">:</span>
+        <div class="text-center">
+          <input type="number" id="custom-timer-secs" min="0" max="59" value="00" class="form-control custom-timer-num-input">
+          <label for="custom-timer-secs" class="custom-timer-unit-label" data-i18n="timer_seconds_label"></label>
+        </div>
+      </div>
+
+      <!-- Quick Adjust buttons (±1m / ±5m) -->
+      <div class="custom-timer-adjust-row">
+        <button type="button" class="btn btn-secondary btn-xs" data-action="custom-timer-adjust-mins" data-arg="-5">-5 min</button>
+        <button type="button" class="btn btn-secondary btn-xs" data-action="custom-timer-adjust-mins" data-arg="-1">-1 min</button>
+        <button type="button" class="btn btn-secondary btn-xs" data-action="custom-timer-adjust-mins" data-arg="1">+1 min</button>
+        <button type="button" class="btn btn-secondary btn-xs" data-action="custom-timer-adjust-mins" data-arg="5">+5 min</button>
+      </div>
+
+      <!-- Preset Pills -->
+      <div class="mb-md">
+        <div class="custom-timer-presets-label" data-i18n="timer_presets_aria"></div>
+        <div class="custom-timer-presets-row">
+          <button type="button" class="btn btn-secondary btn-xs" data-action="custom-timer-preset" data-mins="5" data-secs="0">5m</button>
+          <button type="button" class="btn btn-secondary btn-xs" data-action="custom-timer-preset" data-mins="10" data-secs="0">10m</button>
+          <button type="button" class="btn btn-secondary btn-xs" data-action="custom-timer-preset" data-mins="15" data-secs="0">15m</button>
+          <button type="button" class="btn btn-secondary btn-xs" data-action="custom-timer-preset" data-mins="30" data-secs="0">30m</button>
+          <button type="button" class="btn btn-secondary btn-xs" data-action="custom-timer-preset" data-mins="45" data-secs="0">45m</button>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="modal-actions-end-tight">
+        <button type="button" class="btn btn-secondary btn-sm" data-action="close-modal" data-arg="timer-custom-modal-overlay" data-i18n="common_cancel_btn"></button>
+        <button type="button" class="btn btn-secondary btn-sm" data-action="custom-timer-apply" data-arg="false" data-i18n="timer_set_only_btn"></button>
+        <button type="button" class="btn btn-primary btn-sm btn-inline-icon" data-action="custom-timer-apply" data-arg="true">
+          <span class="icon-slot" data-icon="play" data-icon-size="13"></span> <span data-i18n="timer_set_and_start_btn"></span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal: Enlarged Sticky Note View & Editor -->
+  <dialog id="note-detail-modal-overlay" class="modal-overlay modal-overlay-elevated" aria-modal="true" aria-labelledby="enlarged-note-title" data-backdrop-close="note-detail-modal-overlay">
+    <div class="modal-box modal-box-lg modal-box-scroll modal-box-wide">
+      <div class="modal-header">
+        <div>
+          <div id="enlarged-note-card-meta" class="enlarged-note-meta"></div>
+          <h2 id="enlarged-note-title" class="modal-title-inline enlarged-note-heading">
+            <span class="icon-slot" data-icon="edit" data-icon-size="18"></span> <span data-i18n="card_enlarged_note_title"></span>
+          </h2>
+        </div>
+        <button type="button" class="modal-close-btn" data-action="close-enlarged-note-modal" data-i18n-aria-label="common_close_btn"><span class="icon-slot" data-icon="x" data-icon-size="16"></span></button>
+      </div>
+      <div class="enlarged-note-info-row">
+        <span id="enlarged-note-author-info"></span>
+        <span id="enlarged-note-char-count"></span>
+      </div>
+      <div class="enlarged-note-editor-wrap">
+        <textarea id="enlarged-note-textarea" class="form-control enlarged-note-textarea" maxlength="5000" data-i18n-placeholder="card_note_edit_placeholder" data-input-action="enlarged-note-input" data-i18n-aria-label="card_note_edit_placeholder"></textarea>
+      </div>
+      <div class="enlarged-note-footer">
+        <span class="enlarged-note-autosave flex-row-gap-xs"><span class="icon-slot" data-icon="zap" data-icon-size="13"></span> <span data-i18n="common_auto_saved_label"></span></span>
+        <button type="button" class="btn btn-primary btn-sm btn-inline-icon" data-action="close-enlarged-note-modal">
+          <span class="icon-slot" data-icon="check" data-icon-size="14"></span> <span data-i18n="common_close_modal_btn"></span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal: Add Custom Threat Card -->
+  <dialog id="custom-threat-modal-overlay" class="modal-overlay modal-overlay-top" aria-modal="true" aria-labelledby="custom-threat-modal-title" data-backdrop-close="custom-threat-modal-overlay">
+    <div class="modal-box modal-box-md modal-box-wide">
+      <div class="modal-header">
+        <h2 id="custom-threat-modal-title" class="modal-title-inline modal-title-main">
+          <span class="icon-slot" data-icon="plus" data-icon-size="18"></span> <span data-i18n="card_add_new_threat_title"></span>
+        </h2>
+        <button type="button" class="modal-close-btn" data-action="close-modal" data-arg="custom-threat-modal-overlay" data-i18n-aria-label="common_close_btn"><span class="icon-slot" data-icon="x" data-icon-size="16"></span></button>
+      </div>
+      <form id="custom-threat-form" data-submit-action="submitCustomThreat">
+        <div class="modal-body modal-body-spaced">
+          <div class="form-group mb-md">
+            <label for="custom-threat-title" class="custom-modal-label" data-i18n="card_threat_title_label"></label>
+            <input type="text" id="custom-threat-title" class="form-control" maxlength="200" data-i18n-placeholder="card_threat_title_placeholder" required>
+          </div>
+
+          <div class="form-group mb-md">
+            <label for="custom-threat-category-select" class="custom-modal-label" data-i18n="card_threat_category_label"></label>
+            <div class="flex-row-gap-sm">
+              <select id="custom-threat-category-select" class="form-control" data-change-action="custom-threat-category-select">
+                <!-- Populated dynamically -->
+              </select>
+              <input type="text" id="custom-threat-category-custom" class="form-control is-hidden" maxlength="100" data-i18n-placeholder="card_threat_category_custom_placeholder" data-i18n-aria-label="card_threat_category_custom_placeholder">
+            </div>
+          </div>
+
+          <div class="form-group mb-md">
+            <label for="custom-threat-desc" class="custom-modal-label" data-i18n="card_threat_desc_label"></label>
+            <textarea id="custom-threat-desc" class="form-control" rows="3" maxlength="2000" data-i18n-placeholder="card_threat_desc_placeholder"></textarea>
+          </div>
+
+          <div id="custom-threat-bucket-group" class="form-group mb-xs">
+            <label for="custom-threat-bucket" class="custom-modal-label" data-i18n="card_threat_initial_bucket_label"></label>
+            <select id="custom-threat-bucket" class="form-control">
+              <!-- Populated with player's buckets -->
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer modal-footer-end">
+          <button type="button" class="btn btn-secondary btn-sm" data-action="close-modal" data-arg="custom-threat-modal-overlay" data-i18n="common_cancel_btn"></button>
+          <button type="submit" class="btn btn-primary btn-sm btn-inline-icon">
+            <span class="icon-slot" data-icon="plus" data-icon-size="14"></span> <span data-i18n="card_create_threat_btn"></span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Confirm Reset Answers Modal -->
+  <dialog id="confirm-reset-modal-overlay" class="modal-overlay" aria-modal="true" aria-labelledby="confirm-reset-modal-title" data-backdrop-close="confirm-reset-modal-overlay">
+    <div class="modal-box modal-box-md modal-box-wide">
+      <div class="modal-header">
+        <h2 id="confirm-reset-modal-title" class="modal-title-inline modal-title-danger">
+          <span class="icon-slot" data-icon="trash" data-icon-size="18"></span> <span data-i18n="player_reset_answers_title"></span>
+        </h2>
+        <button type="button" class="modal-close-btn" data-action="close-modal" data-arg="confirm-reset-modal-overlay" data-i18n-aria-label="common_close_btn"><span class="icon-slot" data-icon="x" data-icon-size="16"></span></button>
+      </div>
+      <div class="modal-body modal-body-prose">
+        <div id="reset-export-warning" class="alert-box alert-box-danger modal-alert-row">
+          <span class="modal-alert-icon icon-slot" data-icon="alert-triangle" data-icon-size="20"></span>
+          <div>
+            <strong class="alert-box-title" data-i18n="player_reset_answers_no_export_warn"></strong>
+            <span class="alert-box-desc" data-i18n="player_reset_answers_no_export_desc"></span>
+          </div>
+        </div>
+
+        <div id="reset-modified-warning" class="alert-box alert-box-warning modal-alert-row is-hidden">
+          <span class="modal-alert-icon icon-slot" data-icon="alert-triangle" data-icon-size="20"></span>
+          <div>
+            <strong class="alert-box-title" data-i18n="player_reset_answers_modified_warn"></strong>
+            <span class="alert-box-desc" data-i18n="player_reset_answers_modified_desc"></span>
+          </div>
+        </div>
+
+        <div id="reset-already-exported-info" class="alert-box alert-box-success modal-alert-exported is-hidden">
+          <span data-i18n="player_reset_answers_exported_desc"></span>
+        </div>
+
+        <p class="reset-retention-note" data-i18n="player_reset_answers_retention_note"></p>
+      </div>
+      <div class="modal-footer modal-footer-end flex-wrap">
+        <button type="button" class="btn btn-secondary btn-sm" data-action="close-modal" data-arg="confirm-reset-modal-overlay" data-i18n="common_cancel_btn"></button>
+        <button type="button" id="reset-modal-export-btn" class="btn btn-primary btn-sm btn-inline-icon" data-action="reset-modal-export-first">
+          <span class="icon-slot" data-icon="download" data-icon-size="14"></span> <span class="btn-label" data-i18n="player_export_first_btn"></span>
+        </button>
+        <button type="button" class="btn btn-danger btn-sm btn-inline-icon" data-action="confirm-reset-triage">
+          <span class="icon-slot" data-icon="alert-triangle" data-icon-size="14"></span> <span data-i18n="player_confirm_clear_btn"></span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal: Privacy, Cookies & GDPR Information -->
+  <dialog id="privacy-modal-overlay" class="modal-overlay" aria-modal="true" aria-labelledby="privacy-modal-title" data-backdrop-close="privacy-modal-overlay">
+    <div class="modal-box modal-box-lg modal-box-scroll modal-box-wide">
+      <div class="modal-header">
+        <h2 id="privacy-modal-title" class="modal-title-inline privacy-modal-title">
+          <span class="icon-slot" data-icon="shield" data-icon-size="18"></span> <span data-i18n="privacy_modal_title"></span>
+        </h2>
+        <button type="button" class="modal-close-btn" data-action="close-privacy-modal" data-i18n-aria-label="common_close_btn"><span class="icon-slot" data-icon="x" data-icon-size="16"></span></button>
+      </div>
+      <div class="modal-body privacy-modal-body">
+
+        <!-- Section 1: Cookies & Local Storage -->
+        <div class="privacy-section">
+          <h3 class="privacy-section-title">
+            <span class="icon-slot" data-icon="cookie" data-icon-size="16"></span> <span data-i18n="privacy_sec1_title"></span>
+          </h3>
+          <p class="privacy-para" data-i18n="privacy_sec1_desc1"></p>
+          <p class="privacy-para" data-i18n="privacy_sec1_desc2"></p>
+          <ul class="privacy-list">
+            <li data-i18n="privacy_sec1_localstorage"></li>
+            <li data-i18n="privacy_sec1_sessionstorage"></li>
+          </ul>
+        </div>
+
+        <!-- Section 2: Data minimization & Purpose -->
+        <div class="privacy-section privacy-section-divided">
+          <h3 class="privacy-section-title">
+            <span class="icon-slot" data-icon="bar-chart" data-icon-size="16"></span> <span data-i18n="privacy_sec2_title"></span>
+          </h3>
+          <p class="privacy-para" data-i18n="privacy_sec2_desc1"></p>
+          <p class="privacy-para" data-i18n="privacy_sec2_desc2"></p>
+          <p class="privacy-para-last" data-i18n="privacy_sec2_desc3"></p>
+        </div>
+
+        <!-- Section 3: Data retention & automated destruction -->
+        <div class="privacy-section privacy-section-divided">
+          <h3 class="privacy-section-title">
+            <span class="icon-slot" data-icon="clock" data-icon-size="16"></span> <span data-i18n="privacy_sec3_title"></span>
+          </h3>
+          <p class="privacy-para" data-i18n="privacy_sec3_desc1"></p>
+          <p class="privacy-para-last" data-i18n="privacy_sec3_desc2"></p>
+        </div>
+
+        <!-- Section 4: Data Subject Rights -->
+        <div class="privacy-section-last privacy-section-divided">
+          <h3 class="privacy-section-title">
+            <span class="icon-slot" data-icon="scale" data-icon-size="16"></span> <span data-i18n="privacy_sec4_title"></span>
+          </h3>
+          <p class="privacy-para" data-i18n="privacy_sec4_desc1"></p>
+          <p class="privacy-para-last" data-i18n="privacy_sec4_desc2"></p>
+        </div>
+
+      </div>
+      <div class="modal-footer modal-footer-between">
+        <button type="button" class="btn btn-danger btn-sm btn-inline-icon" data-action="purge-all-browser-storage"><span class="icon-slot" data-icon="trash" data-icon-size="14"></span> <span data-i18n="privacy_purge_local_btn"></span></button>
+        <button type="button" class="btn btn-secondary btn-sm" data-action="close-privacy-modal" data-i18n="common_close_btn"></button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Custom Accessible Confirmation / Alert Dialog -->
+  <dialog id="app-dialog-modal" class="modal-overlay" aria-modal="true" aria-labelledby="app-dialog-title" aria-describedby="app-dialog-desc">
+    <div class="modal-box modal-box-sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="app-dialog-title" data-i18n="common_confirm_dialog_title"></h2>
+      </div>
+      <div class="modal-body modal-body-compact">
+        <p id="app-dialog-desc" class="app-dialog-desc"></p>
+      </div>
+      <div class="modal-footer modal-footer-end-sm">
+        <button type="button" class="btn btn-secondary btn-sm" id="app-dialog-cancel-btn" data-action="close-app-dialog" data-i18n="common_cancel_btn"></button>
+        <button type="button" class="btn btn-primary btn-sm" id="app-dialog-confirm-btn" data-action="confirm-app-dialog" data-i18n="common_confirm_btn"></button>
+      </div>
+    </div>
+  </dialog>
+
+  <section id="toast-container" class="toast-container" popover="manual" data-i18n-aria-label="common_notifications_aria"></section>
+
+  <!-- Scripts -->
+  <script src="/static/js/icons.js"></script>
+  <script src="/static/js/i18n.js"></script>
+  <script src="/static/js/workshop_summary.js"></script>
+  <script src="/static/js/crypto.js"></script>
+  <script src="/static/js/avatars.js"></script>
+  <script src="/static/js/exporters.js"></script>
+  <script src="/static/js/timer.js"></script>
+  <script src="/static/js/card_component.js"></script>
+  <script src="/static/js/wizard_presets.js"></script>
+  <script src="/static/js/wizard_form.js"></script>
+  <script src="/static/js/wizard.js"></script>
+  <script src="/static/js/facilitator_risk.js"></script>
+  <script src="/static/js/facilitator_auth.js"></script>
+  <script src="/static/js/facilitator_links.js"></script>
+  <script src="/static/js/facilitator_notes.js"></script>
+  <script src="/static/js/facilitator_showcase.js"></script>
+  <script src="/static/js/facilitator_register.js"></script>
+  <script src="/static/js/facilitator.js"></script>
+  <script src="/static/js/merge_engine.js"></script>
+  <script src="/static/js/merge.js"></script>
+  <script src="/static/js/dnd_wheel.js"></script>
+  <script src="/static/js/dnd_storage.js"></script>
+  <script src="/static/js/dnd_board.js"></script>
+  <script src="/static/js/dnd.js"></script>
+  <script src="/static/js/app_modals.js"></script>
+  <script src="/static/js/app_player.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/events.js"></script>
+</body>
+</html>

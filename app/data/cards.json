@@ -1,0 +1,1946 @@
+[
+  {
+    "id": 1,
+    "category": "Migration & Cutover Chaos",
+    "category_name": {
+      "fi": "Migraatio ja käyttöönotto",
+      "en": "Migration & Cutover Chaos"
+    },
+    "title": {
+      "fi": "Rinnakkaiskäytön hajaannus",
+      "en": "The Parallel Run Split-Brain"
+    },
+    "description": {
+      "fi": "Vanhan ja uuden SaaS-järjestelmän samanaikainen rinnakkaiskäyttö hajauttaa saapuvat päivitykset kahteen suuntaan, mikä aiheuttaa ristiriitoja ja hämmennystä tiimeissä.",
+      "en": "Running both the legacy system and the new SaaS simultaneously splits incoming updates, leaving teams confused."
+    },
+    "image_prompt": "A minimalist flat vector icon showing two split data pipes leading to different directions",
+    "image_url": "/card_assets/images/card_001.webp"
+  },
+  {
+    "id": 2,
+    "category": "Migration & Cutover Chaos",
+    "category_name": {
+      "fi": "Migraatio ja käyttöönotto",
+      "en": "Migration & Cutover Chaos"
+    },
+    "title": {
+      "fi": "Paisuva historiatietojen siirto",
+      "en": "The Runaway Historical Import"
+    },
+    "description": {
+      "fi": "Vuosien historiatietojen migrointi vie huomattavasti arvioitua enemmän aikaa ja rahaa, mikä johtaa projektin aikataulujen pettämiseen.",
+      "en": "Migrating years of legacy data takes longer and costs more than estimated, causing the project to miss deadlines."
+    },
+    "image_prompt": "A minimalist vector graphic of a massive data loading bar crashing with a red warning sign",
+    "image_url": "/card_assets/images/card_002.webp"
+  },
+  {
+    "id": 3,
+    "category": "Migration & Cutover Chaos",
+    "category_name": {
+      "fi": "Migraatio ja käyttöönotto",
+      "en": "Migration & Cutover Chaos"
+    },
+    "title": {
+      "fi": "Orvoksi jäänyt legacy-data",
+      "en": "The Orphaned Legacy Data"
+    },
+    "description": {
+      "fi": "Rakenteettoman vanhan datan siirto paljastaa, että merkittävä osa historiallisista tietueista, tapahtumista ja liitteistä on korruptoitunutta, vanhentunutta tai juridisesti riskialtista.",
+      "en": "Migrating unstructured legacy data reveals that a large percentage of historical records, transactions, and attachments are corrupted, outdated, or legally risky."
+    },
+    "image_prompt": "A minimalist vector icon of old dusty file folders with a warning sign",
+    "image_url": "/card_assets/images/card_003.webp"
+  },
+  {
+    "id": 4,
+    "category": "Migration & Cutover Chaos",
+    "category_name": {
+      "fi": "Migraatio ja käyttöönotto",
+      "en": "Migration & Cutover Chaos"
+    },
+    "title": {
+      "fi": "Kertasiirtymän epäonnistuminen",
+      "en": "The Big Bang Cutover Failure"
+    },
+    "description": {
+      "fi": "Viikonlopun kertasiirtymäikkuna (big bang) sulkeutuu, mutta siirto epäonnistuu, jättäen liiketoiminnan täysin toimintakyvyttömäksi maanantaiaamuna.",
+      "en": "The weekend migration window closes, but the cutover fails, leaving the business completely paralyzed on Monday morning."
+    },
+    "image_prompt": "A minimalist flat vector icon of a broken calendar and a gear grinding to a halt",
+    "image_url": "/card_assets/images/card_004.webp"
+  },
+  {
+    "id": 5,
+    "category": "Migration & Cutover Chaos",
+    "category_name": {
+      "fi": "Migraatio ja käyttöönotto",
+      "en": "Migration & Cutover Chaos"
+    },
+    "title": {
+      "fi": "Puuttuva paluusilta",
+      "en": "The Missing Rollback Bridge"
+    },
+    "description": {
+      "fi": "Uuden SaaS-palvelun käyttöönotossa törmätään kriittisiin esteisiin, mutta paluu vanhaan järjestelmään on teknisesti mahdotonta tietomallien erkaantumisen vuoksi.",
+      "en": "The new SaaS rollout hits critical roadblocks post-launch, but reverting to the legacy system is technically impossible due to schema drift."
+    },
+    "image_prompt": "A minimalist vector icon of a broken bridge over a data gap",
+    "image_url": "/card_assets/images/card_005.webp"
+  },
+  {
+    "id": 6,
+    "category": "Change Management & Adoption",
+    "category_name": {
+      "fi": "Muutosjohtaminen ja omaksuminen",
+      "en": "Change Management & Adoption"
+    },
+    "title": {
+      "fi": "Kouluttamattomat muutoslähettiläät",
+      "en": "The Untrained Change Champions"
+    },
+    "description": {
+      "fi": "Sisäiset muutoslähettiläät eivät saa käytännönläheistä koulutusta ennen käyttöönottoa, jolloin he eivät kykene tukemaan ja opastamaan kollegoitaan siirtymässä.",
+      "en": "Internal change champions receive no practical training before the SaaS rollout, leaving them unable to guide colleagues through the transition."
+    },
+    "image_prompt": "A minimalist vector icon of a team leader holding a blank training manual beside confused colleagues",
+    "image_url": "/card_assets/images/card_006.webp"
+  },
+  {
+    "id": 7,
+    "category": "Migration & Cutover Chaos",
+    "category_name": {
+      "fi": "Migraatio ja käyttöönotto",
+      "en": "Migration & Cutover Chaos"
+    },
+    "title": {
+      "fi": "Rinnakkaisylläpidon rasite",
+      "en": "The Dual-Maintenance Developer Drain"
+    },
+    "description": {
+      "fi": "Integraatiot joudutaan rakentamaan kahteen kertaan syöttämään sekä vanhaa että uutta järjestelmää siirtymävaiheessa, mikä kuormittaa kehittäjäresursseja.",
+      "en": "Integrations must be rewritten to feed both the old and new systems during a prolonged transition, draining developer capacity."
+    },
+    "image_prompt": "A minimalist vector icon of a developer juggling two different server racks",
+    "image_url": "/card_assets/images/card_007.webp"
+  },
+  {
+    "id": 8,
+    "category": "Migration & Cutover Chaos",
+    "category_name": {
+      "fi": "Migraatio ja käyttöönotto",
+      "en": "Migration & Cutover Chaos"
+    },
+    "title": {
+      "fi": "Varjotyökalujen vastarinta",
+      "en": "The Shadow Tool Resistance"
+    },
+    "description": {
+      "fi": "Käyttäjät kieltäytyvät luopumasta omista taulukoistaan ja paikallisista työkaluistaan, jolloin syntyy sitkeitä varjorekistereitä uuden SaaS-palvelun sijaan.",
+      "en": "Users refuse to let go of their local spreadsheets and legacy tools, creating lingering shadow registries instead of adopting the new SaaS platform."
+    },
+    "image_prompt": "A minimalist vector icon of hidden shadow files locked behind a local hard drive",
+    "image_url": "/card_assets/images/card_008.webp"
+  },
+  {
+    "id": 9,
+    "category": "Migration & Cutover Chaos",
+    "category_name": {
+      "fi": "Migraatio ja käyttöönotto",
+      "en": "Migration & Cutover Chaos"
+    },
+    "title": {
+      "fi": "Metatietokenttien vastaavuusongelma",
+      "en": "The Metadata Mapping Mismatch"
+    },
+    "description": {
+      "fi": "Vanhan järjestelmän räätälöidyt kentät eivät vastaa uuden SaaS-palvelun tietomallia, mikä johtaa luokittelutietojen ja metadatan katoamiseen.",
+      "en": "Legacy custom fields do not map cleanly to the new SaaS data model, resulting in lost categorization across records."
+    },
+    "image_prompt": "A minimalist vector icon of mismatched puzzle pieces fitting into database fields",
+    "image_url": "/card_assets/images/card_009.webp"
+  },
+  {
+    "id": 10,
+    "category": "Migration & Cutover Chaos",
+    "category_name": {
+      "fi": "Migraatio ja käyttöönotto",
+      "en": "Migration & Cutover Chaos"
+    },
+    "title": {
+      "fi": "Ennenaikainen vanhan alasajo",
+      "en": "The Premature Legacy Shutdown"
+    },
+    "description": {
+      "fi": "Johto sulkee pääsyn vanhaan järjestelmään lisenssikulujen säästämiseksi ennen kuin kaikkien historiallisten viitetietojen eheys ja kattavuus on varmistettu.",
+      "en": "Management shuts down access to the old system to save licensing costs before all historical reference data has been verified."
+    },
+    "image_prompt": "A minimalist vector icon of a power plug being pulled prematurely from an old server",
+    "image_url": "/card_assets/images/card_010.webp"
+  },
+  {
+    "id": 11,
+    "category": "Migration & Cutover Chaos",
+    "category_name": {
+      "fi": "Migraatio ja käyttöönotto",
+      "en": "Migration & Cutover Chaos"
+    },
+    "title": {
+      "fi": "Testin ja tuotannon epäsuhta",
+      "en": "The Staging-to-Production Drift"
+    },
+    "description": {
+      "fi": "Migraatio testattiin kehitys- ja staging-ympäristössä, mutta tuotantovolyymin kohtaaminen go-live-vaiheessa paljastaa kriittisiä suorituskykypullonkauloja.",
+      "en": "The migration was tested in a staging sandbox, but hitting full production volume during go-live exposes fatal bottlenecks."
+    },
+    "image_prompt": "A minimalist vector icon of a small sandbox overflowing with a massive wave of data packets",
+    "image_url": "/card_assets/images/card_011.webp"
+  },
+  {
+    "id": 12,
+    "category": "Deep AI & Autonomy",
+    "category_name": {
+      "fi": "Edistynyt tekoäly ja autonomia",
+      "en": "Deep AI & Autonomy"
+    },
+    "title": {
+      "fi": "Hallusinoiva luokittelumoottori",
+      "en": "The Hallucinating Classification Engine"
+    },
+    "description": {
+      "fi": "Tekoälypohjainen automaattiluokittelu tuottaa hienovaraisia, järjestelmällisiä hallusinaatioita ja reitittää tai luokittelee liiketoimintatietueita virheellisesti.",
+      "en": "AI-driven auto-classification introduces subtle, systemic hallucinations, misrouting or miscategorizing critical business records."
+    },
+    "image_prompt": "A futuristic AI robot looking at chaotic glowing floating file folders with question marks",
+    "image_url": "/card_assets/images/card_012.webp"
+  },
+  {
+    "id": 13,
+    "category": "Deep AI & Autonomy",
+    "category_name": {
+      "fi": "Edistynyt tekoäly ja autonomia",
+      "en": "Deep AI & Autonomy"
+    },
+    "title": {
+      "fi": "Hallitsemattomat token-kustannukset",
+      "en": "The Unchecked AI Token Bleed"
+    },
+    "description": {
+      "fi": "Voimakas nojaaminen tekoälyominaisuuksiin aiheuttaa hallitsemattoman ja budjetoimattoman kustannuspiikin kulutuspohjaisissa token-laskuissa.",
+      "en": "Heavy reliance on AI features causes an explosive, unbudgeted spike in usage-based token consumption costs."
+    },
+    "image_prompt": "A minimalist vector icon of a coin stack rapidly draining into an AI microchip",
+    "image_url": "/card_assets/images/card_013.webp"
+  },
+  {
+    "id": 14,
+    "category": "Deep AI & Autonomy",
+    "category_name": {
+      "fi": "Edistynyt tekoäly ja autonomia",
+      "en": "Deep AI & Autonomy"
+    },
+    "title": {
+      "fi": "Kehoteinjektiohaavoittuvuus",
+      "en": "The Prompt Injection Vulnerability"
+    },
+    "description": {
+      "fi": "Hyökkääjät upottavat haitallisia syötekäskyjä palveluun ladattaviin tiedostoihin, mikä huijaa tekoälyavustajan vuotamaan luottamuksellista dataa.",
+      "en": "Malicious actors embed instructions inside uploaded files, tricking the AI assistant into leaking data."
+    },
+    "image_prompt": "A minimalist vector icon of malicious code hidden inside a document",
+    "image_url": "/card_assets/images/card_014.webp"
+  },
+  {
+    "id": 15,
+    "category": "Deep AI & Autonomy",
+    "category_name": {
+      "fi": "Edistynyt tekoäly ja autonomia",
+      "en": "Deep AI & Autonomy"
+    },
+    "title": {
+      "fi": "Autonomisen agentin ylioikeudet",
+      "en": "The Autonomous Agent Over-Privilege"
+    },
+    "description": {
+      "fi": "Laajoilla käyttöoikeuksilla varustettu autonominen tekoälyagentti tulkitsee komennon väärin ja poistaa tai jakaa luvattomasti tuhansia asiakastietueita tai yrityksen tiedostoja.",
+      "en": "An integrated AI agent with broad permissions misinterprets a command and bulk-deletes or shares thousands of customer records and business files."
+    },
+    "image_prompt": "A minimalist vector icon of an autonomous robot hand pressing a dangerously large delete button",
+    "image_url": "/card_assets/images/card_015.webp"
+  },
+  {
+    "id": 16,
+    "category": "Deep AI & Autonomy",
+    "category_name": {
+      "fi": "Edistynyt tekoäly ja autonomia",
+      "en": "Deep AI & Autonomy"
+    },
+    "title": {
+      "fi": "Tekoälyn päätösten läpinäkymättömyys",
+      "en": "The Black Box Decision Trap"
+    },
+    "description": {
+      "fi": "Tekoälymalli tekee automatisoituja luokittelu- tai toimintapäätöksiä, mutta organisaatiossa kukaan ei kykene selittämään niiden päättelyketjua tai haastamaan lopputulosta.",
+      "en": "The AI model makes automated decisions or recommendations, but no one in the organization can explain the reasoning or challenge the outcomes."
+    },
+    "image_prompt": "A minimalist vector icon of a locked black box with a question mark and gear wheels",
+    "image_url": "/card_assets/images/card_016.webp"
+  },
+  {
+    "id": 17,
+    "category": "Deep AI & Autonomy",
+    "category_name": {
+      "fi": "Edistynyt tekoäly ja autonomia",
+      "en": "Deep AI & Autonomy"
+    },
+    "title": {
+      "fi": "Valvomaton varjo-LLM-yhteys",
+      "en": "The Shadow LLM Gateway"
+    },
+    "description": {
+      "fi": "Työntekijät ohittavat yrityksen tietoturvalliset tekoälyintegraatiot ja kytkevät kuluttajille suunnattuja ulkoisia tekoälytyökaluja suoraan yrityksen dataan ja tiedostoihin.",
+      "en": "Employees bypass the secure enterprise AI integration and connect third-party consumer-grade AI tools directly to corporate data and files."
+    },
+    "image_prompt": "A minimalist vector icon of an unauthorized side-door tunnel bypassing a secure firewall",
+    "image_url": "/card_assets/images/card_017.webp"
+  },
+  {
+    "id": 18,
+    "category": "Deep AI & Autonomy",
+    "category_name": {
+      "fi": "Edistynyt tekoäly ja autonomia",
+      "en": "Deep AI & Autonomy"
+    },
+    "title": {
+      "fi": "Tekoälysisällön alkuperän ja merkinnän puute",
+      "en": "The AI Content Provenance Gap"
+    },
+    "description": {
+      "fi": "Tekoälyn tuottamasta datasta, tiivistelmistä tai sisällöstä puuttuvat luotettavat alkuperätiedot ja merkinnät, jolloin automatisoituja tuotoksia on vaikea erottaa todennetusta lähdetiedosta.",
+      "en": "AI-generated data, summaries, or content lack reliable provenance records or identifying tags, making it difficult to distinguish automated outputs from verified source records."
+    },
+    "image_prompt": "A minimalist vector icon of generated content missing a security seal or watermark tag",
+    "image_url": "/card_assets/images/card_018.webp"
+  },
+  {
+    "id": 19,
+    "category": "Deep AI & Autonomy",
+    "category_name": {
+      "fi": "Edistynyt tekoäly ja autonomia",
+      "en": "Deep AI & Autonomy"
+    },
+    "title": {
+      "fi": "Rekursiivinen rikastussilmukka",
+      "en": "The Runaway Automated Enrichment Loop"
+    },
+    "description": {
+      "fi": "Tekoälypohjainen rikastusautomaatio käynnistyy rekursiivisesti jokaisesta tietuepäivityksestä, mikä aiheuttaa valtavat laskentakulut ja tukkii SaaS-alustan.",
+      "en": "An automated AI enrichment workflow triggers recursively on every record update, generating massive compute costs and throttling the SaaS platform."
+    },
+    "image_prompt": "A minimalist vector icon of a circular arrow feeding endlessly back into a processing chip",
+    "image_url": "/card_assets/images/card_019.webp"
+  },
+  {
+    "id": 20,
+    "category": "Deep AI & Autonomy",
+    "category_name": {
+      "fi": "Edistynyt tekoäly ja autonomia",
+      "en": "Deep AI & Autonomy"
+    },
+    "title": {
+      "fi": "Konteksti-ikkunan ylikuormitus",
+      "en": "The Context Window Overload"
+    },
+    "description": {
+      "fi": "Tekoälyn konteksti-ikkunan ylittävien laajojen tietomassojen tai tapahtumahistorioiden syöttäminen johtaa syötteen typistymiseen ja analyyseihin, joista puuttuu olennaisia reunaehtoja.",
+      "en": "Feeding large datasets or transaction histories that exceed the AI context window leads to truncated input and analysis that misses important constraints."
+    },
+    "image_prompt": "A minimalist vector icon of an overloaded document funnel spilling over data blocks",
+    "image_url": "/card_assets/images/card_020.webp"
+  },
+  {
+    "id": 21,
+    "category": "Deep AI & Autonomy",
+    "category_name": {
+      "fi": "Edistynyt tekoäly ja autonomia",
+      "en": "Deep AI & Autonomy"
+    },
+    "title": {
+      "fi": "Ilmoittamaton malliversion heikennys",
+      "en": "The Silent Model Downgrade"
+    },
+    "description": {
+      "fi": "SaaS-toimittaja vaihtaa taustalla toimivan kielimallin ilmoittamatta edullisempaan ja suorituskyvyltään heikompaan versioon, mikä heikentää tekoälytoimintojen laatua yhdessä yössä.",
+      "en": "The SaaS vendor silently switches to a cheaper, lower-capability underlying LLM backend, degrading AI output quality overnight."
+    },
+    "image_prompt": "A minimalist vector icon of a performance meter dropping quietly from high to low",
+    "image_url": "/card_assets/images/card_021.webp"
+  },
+  {
+    "id": 22,
+    "category": "AI Governance & IP",
+    "category_name": {
+      "fi": "Tekoälyn hallintamalli ja IPR",
+      "en": "AI Governance & IP"
+    },
+    "title": {
+      "fi": "Koulutusdatan tekijänoikeusansa",
+      "en": "The Training Data Copyright Trap"
+    },
+    "description": {
+      "fi": "SaaS-toimittaja hyödyntää palveluun ladattua asiakasdataa ja yrityksen tiedostoja perusmallien kouluttamiseen ilman riittäviä oikeuksia, mikä altistaa yrityksen tekijänoikeusriidoille.",
+      "en": "The SaaS vendor uses uploaded customer data and proprietary files to train foundation models without securing the necessary rights, exposing the enterprise to copyright disputes."
+    },
+    "image_prompt": "A minimalist vector icon of a corporate document being pulled into a public training gear",
+    "image_url": "/card_assets/images/card_022.webp"
+  },
+  {
+    "id": 23,
+    "category": "AI Governance & IP",
+    "category_name": {
+      "fi": "Tekoälyn hallintamalli ja IPR",
+      "en": "AI Governance & IP"
+    },
+    "title": {
+      "fi": "Räätälöidyn mallin toimittajalukko",
+      "en": "The Proprietary Model Weight Lock-in"
+    },
+    "description": {
+      "fi": "Räätälöidyt ja hienosäädetyt tekoälymallit tai vektoriupotukset jäävät sidotuiksi toimittajan alustaan, mikä tekee palveluntarjoajan vaihtamisesta mahdotonta.",
+      "en": "Custom fine-tuned AI models or vector embeddings remain trapped in the vendor ecosystem, making platform switching impossible."
+    },
+    "image_prompt": "A minimalist vector icon of a brain-shaped neural network locked inside a proprietary vault",
+    "image_url": "/card_assets/images/card_023.webp"
+  },
+  {
+    "id": 24,
+    "category": "AI Governance & IP",
+    "category_name": {
+      "fi": "Tekoälyn hallintamalli ja IPR",
+      "en": "AI Governance & IP"
+    },
+    "title": {
+      "fi": "Kolmannen osapuolen oikeuksien loukkausriski",
+      "en": "The Third-Party IP Infringement Risk"
+    },
+    "description": {
+      "fi": "Tekoälyn tuottama sisältö toisintaa tekijänoikeudella suojattua kolmannen osapuolen materiaalia ilman lupaa, mikä altistaa yrityksen immateriaalioikeusvaateille.",
+      "en": "AI-generated content reproduces protected third-party material without permission, exposing the enterprise to intellectual property claims."
+    },
+    "image_prompt": "A minimalist vector icon of a copyright symbol mixed with neural network nodes",
+    "image_url": "/card_assets/images/card_024.webp"
+  },
+  {
+    "id": 25,
+    "category": "AI Governance & IP",
+    "category_name": {
+      "fi": "Tekoälyn hallintamalli ja IPR",
+      "en": "AI Governance & IP"
+    },
+    "title": {
+      "fi": "Työntekijätietojen luvaton tekoälykäyttö",
+      "en": "The Unauthorized AI Use of Employee Data"
+    },
+    "description": {
+      "fi": "Tekoälyominaisuudet käsittelevät työntekijöiden kuvia, ääntä tai tekstejä ilman laillista käsittelyperustetta tai vaadittavaa yhteistoimintamenettelyä.",
+      "en": "AI features process employee images, voices, or writing samples without a valid legal basis or required employee consultation."
+    },
+    "image_prompt": "A minimalist vector icon of a user profile silhouette scanned by a biometric laser grid",
+    "image_url": "/card_assets/images/card_025.webp"
+  },
+  {
+    "id": 26,
+    "category": "AI Governance & IP",
+    "category_name": {
+      "fi": "Tekoälyn hallintamalli ja IPR",
+      "en": "AI Governance & IP"
+    },
+    "title": {
+      "fi": "Vastuutyhjiö tekoälyn virheissä",
+      "en": "The Liability Vacuum for AI Errors"
+    },
+    "description": {
+      "fi": "SaaS-sopimus sulkee nimenomaisesti pois toimittajan vastuun taloudellisista tai juridisista vahingoista, joita tekoälyn hallusinaatiot tai luokitteluvirheet aiheuttavat.",
+      "en": "The SaaS contract explicitly disclaims liability for financial or legal losses caused by AI hallucinations or classification errors."
+    },
+    "image_prompt": "A minimalist vector icon of a legal contract with missing signature lines and a warning triangle",
+    "image_url": "/card_assets/images/card_026.webp"
+  },
+  {
+    "id": 27,
+    "category": "AI Governance & IP",
+    "category_name": {
+      "fi": "Tekoälyn hallintamalli ja IPR",
+      "en": "AI Governance & IP"
+    },
+    "title": {
+      "fi": "Puuttuva koulutuskäytön kieltomahdollisuus",
+      "en": "The Missing Opt-Out Clause"
+    },
+    "description": {
+      "fi": "Palvelun oletusehdot sallivat asiakasdatan käytön tekoälyn kouluttamiseen, ja käytön kieltäminen vaatii erikseen neuvoteltavan sopimusliitteen.",
+      "en": "The vendor terms allow customer data to be used for AI training by default, and opting out requires a separately negotiated contract amendment."
+    },
+    "image_prompt": "A minimalist vector icon of an auto-checked consent box that cannot be unchecked",
+    "image_url": "/card_assets/images/card_027.webp"
+  },
+  {
+    "id": 28,
+    "category": "AI Governance & IP",
+    "category_name": {
+      "fi": "Tekoälyn hallintamalli ja IPR",
+      "en": "AI Governance & IP"
+    },
+    "title": {
+      "fi": "Integraatioiden avoimen lähdekoodin lisenssiansa",
+      "en": "The Integration Open-Source License Trap"
+    },
+    "description": {
+      "fi": "Tekoälyavusteisesti kehitetyt räätälöidyt integraatiot, liitännäiset ja väliohjelmistot tuovat mukanaan rajoittavia avoimen lähdekoodin lisenssiehtoja, aiheuttaen juridisia ja vaatimustenmukaisuusriskejä.",
+      "en": "AI-assisted development of custom connectors and middleware introduces open-source dependencies with restrictive licenses, creating compliance and IP risks for the enterprise."
+    },
+    "image_prompt": "A minimalist vector icon of an open-source tag tangled with corporate restriction chains",
+    "image_url": "/card_assets/images/card_028.webp"
+  },
+  {
+    "id": 29,
+    "category": "AI Governance & IP",
+    "category_name": {
+      "fi": "Tekoälyn hallintamalli ja IPR",
+      "en": "AI Governance & IP"
+    },
+    "title": {
+      "fi": "Datan alkuperän sokea piste",
+      "en": "The Data Provenance Blind Spot"
+    },
+    "description": {
+      "fi": "Toimittaja ei kykene osoittamaan omien tekoälymalliensa opetusdatan tarkkaa alkuperää, mikä altistaa yrityksen piileville oikeudellisille vastuille.",
+      "en": "The vendor cannot trace the exact training data lineage of their proprietary AI models, exposing the enterprise to hidden liabilities."
+    },
+    "image_prompt": "A minimalist vector icon of a blurred genealogical data tree with missing links",
+    "image_url": "/card_assets/images/card_029.webp"
+  },
+  {
+    "id": 30,
+    "category": "AI Governance & IP",
+    "category_name": {
+      "fi": "Tekoälyn hallintamalli ja IPR",
+      "en": "AI Governance & IP"
+    },
+    "title": {
+      "fi": "Syrjivän tuotoksen riski",
+      "en": "The Discriminatory Output Risk"
+    },
+    "description": {
+      "fi": "Tekoälypohjaiset sisällön lajittelu- tai suosittelumallit sisältävät piileviä demografisia vinoumia, jotka rikkovat yrityksen eettisiä periaatteita ja toimintatapoja.",
+      "en": "AI-driven content sorting or ranking models exhibit hidden demographic biases, violating internal corporate ethics and policies."
+    },
+    "image_prompt": "A minimalist vector icon of a balanced scale tilting unevenly toward one demographic side",
+    "image_url": "/card_assets/images/card_030.webp"
+  },
+  {
+    "id": 31,
+    "category": "AI Governance & IP",
+    "category_name": {
+      "fi": "Tekoälyn hallintamalli ja IPR",
+      "en": "AI Governance & IP"
+    },
+    "title": {
+      "fi": "Synteettisen sisällön ja datan omistuskiista",
+      "en": "The Synthetic Content & Data Ownership Dispute"
+    },
+    "description": {
+      "fi": "Yritys ei pysty varmistamaan, saako se yksinoikeuden tekoälyn luomaan tai rikastamaan materiaaliin ja dataan tai voiko se kieltää muita hyödyntämästä sitä.",
+      "en": "The enterprise cannot establish whether it holds exclusive rights to AI-generated or AI-enhanced content and data or can prevent others from reusing it."
+    },
+    "image_prompt": "A minimalist vector icon of synthetic content between two competing ownership claims",
+    "image_url": "/card_assets/images/card_031.webp"
+  },
+  {
+    "id": 32,
+    "category": "EU Regulation & Sovereignty",
+    "category_name": {
+      "fi": "EU-sääntely ja digitaalinen suvereniteetti",
+      "en": "EU Regulation & Sovereignty"
+    },
+    "title": {
+      "fi": "Puutteelliset tiedonsiirron suojatoimet (Schrems II)",
+      "en": "The Cross-Border Transfer Safeguard Gap (Schrems II)"
+    },
+    "description": {
+      "fi": "Henkilötietoja siirretään ETA-alueen ulkopuolelle ilman asianmukaisia siirtomekanismeja tai pääsyriskien arviointia, mikä aiheuttaa GDPR-vaatimustenvastaisuuden.",
+      "en": "Personal data is transferred outside the EEA without adequate transfer safeguards or assessment of access risks, creating GDPR compliance risks."
+    },
+    "image_prompt": "A minimalist vector icon of a data packet crossing an ocean border past a warning barrier",
+    "image_url": "/card_assets/images/card_032.webp"
+  },
+  {
+    "id": 33,
+    "category": "EU Regulation & Sovereignty",
+    "category_name": {
+      "fi": "EU-sääntely ja digitaalinen suvereniteetti",
+      "en": "EU Regulation & Sovereignty"
+    },
+    "title": {
+      "fi": "Puuttuva tietojenkäsittelysopimus (DPA)",
+      "en": "The Missing Data Processing Agreement"
+    },
+    "description": {
+      "fi": "SaaS-toimittaja kieltäytyy hyväksymästä vaadittuja tietojenkäsittelyehtoja (DPA), mikä estää yritystä täyttämästä sääntely- ja tietosuojavelvoitteitaan.",
+      "en": "The SaaS vendor refuses to agree to the required data processing terms, preventing the enterprise from completing its compliance review."
+    },
+    "image_prompt": "A minimalist vector icon of a legal document stamped with a red rejection seal",
+    "image_url": "/card_assets/images/card_033.webp"
+  },
+  {
+    "id": 34,
+    "category": "EU Regulation & Sovereignty",
+    "category_name": {
+      "fi": "EU-sääntely ja digitaalinen suvereniteetti",
+      "en": "EU Regulation & Sovereignty"
+    },
+    "title": {
+      "fi": "Unohdetuksi tulemisen labyrintti",
+      "en": "The Right to be Forgotten Maze"
+    },
+    "description": {
+      "fi": "GDPR:n mukainen poistopyyntö käynnistetään, mutta poistettava data on syvällä tekoälyn mallipainoissa, muuttumattomissa lokeissa ja välimuisteissa.",
+      "en": "A GDPR deletion request is triggered, but data is deeply embedded in AI training weights, immutable logs, and caches."
+    },
+    "image_prompt": "A minimalist vector icon of a maze leading to a deleted file icon surrounded by locked walls",
+    "image_url": "/card_assets/images/card_034.webp"
+  },
+  {
+    "id": 35,
+    "category": "EU Regulation & Sovereignty",
+    "category_name": {
+      "fi": "EU-sääntely ja digitaalinen suvereniteetti",
+      "en": "EU Regulation & Sovereignty"
+    },
+    "title": {
+      "fi": "Puuttuva auditointiloki viranomaisille",
+      "en": "The Missing Audit Trail for Regulators"
+    },
+    "description": {
+      "fi": "Valvontaviranomaiset vaativat muuttumattomia lokitietoja arkaluonteisen datan ja tiedostojen käsittelystä, mutta SaaS-alusta tarjoaa vain pintapuolisen ja puutteellisen tapahtumaseurannan.",
+      "en": "External regulators demand immutable audit logs of sensitive data and file access, but the SaaS platform only provides superficial event tracking."
+    },
+    "image_prompt": "A minimalist vector icon of an incomplete auditor clipboard missing timestamp entries",
+    "image_url": "/card_assets/images/card_035.webp"
+  },
+  {
+    "id": 36,
+    "category": "EU Regulation & Sovereignty",
+    "category_name": {
+      "fi": "EU-sääntely ja digitaalinen suvereniteetti",
+      "en": "EU Regulation & Sovereignty"
+    },
+    "title": {
+      "fi": "Alihankintaketjun ketjureaktio",
+      "en": "The Subprocessor Chain Reaction"
+    },
+    "description": {
+      "fi": "SaaS-toimittaja ulkoistaa kriittistä infrastruktuuria tai tekoälykäsittelyä korkean riskin lainkäyttöalueella toimivalle alihankkijalle ilman riittävää valvontaa.",
+      "en": "The SaaS vendor outsources critical infrastructure or AI processing to a subprocessor in a high-risk jurisdiction without adequate oversight."
+    },
+    "image_prompt": "A minimalist vector icon of a falling domino chain leading to an overseas server rack",
+    "image_url": "/card_assets/images/card_036.webp"
+  },
+  {
+    "id": 37,
+    "category": "EU Regulation & Sovereignty",
+    "category_name": {
+      "fi": "EU-sääntely ja digitaalinen suvereniteetti",
+      "en": "EU Regulation & Sovereignty"
+    },
+    "title": {
+      "fi": "EU:n tekoälyasetuksen vaatimusten laiminlyönti",
+      "en": "The EU AI Act Compliance Gap"
+    },
+    "description": {
+      "fi": "SaaS-toimittajan tekoälyominaisuudet eivät täytä EU:n tekoälyasetuksen (AI Act) vaatimuksia, mikä pakottaa yrityksen kytkemään kyseiset toiminnot pois käytöstä.",
+      "en": "The SaaS vendor's AI features fail to meet applicable EU AI Act requirements, forcing the enterprise to disable affected features."
+    },
+    "image_prompt": "A minimalist vector icon of an EU regulatory shield cracking under an AI gear",
+    "image_url": "/card_assets/images/card_037.webp"
+  },
+  {
+    "id": 38,
+    "category": "EU Regulation & Sovereignty",
+    "category_name": {
+      "fi": "EU-sääntely ja digitaalinen suvereniteetti",
+      "en": "EU Regulation & Sovereignty"
+    },
+    "title": {
+      "fi": "Saavutettavuus- ja lokalisointivaje",
+      "en": "The Accessibility & Localization Gap (WCAG)"
+    },
+    "description": {
+      "fi": "SaaS-alusta ei täytä lakisääteisiä saavutettavuusvaatimuksia (WCAG) tai siitä puuttuu riittävä tuki käyttäjien työkielille.",
+      "en": "The SaaS platform fails to meet required accessibility criteria such as WCAG or lacks adequate support for users' languages."
+    },
+    "image_prompt": "A minimalist vector icon combining a wheelchair accessibility symbol with missing language options",
+    "image_url": "/card_assets/images/card_038.webp"
+  },
+  {
+    "id": 39,
+    "category": "EU Regulation & Sovereignty",
+    "category_name": {
+      "fi": "EU-sääntely ja digitaalinen suvereniteetti",
+      "en": "EU Regulation & Sovereignty"
+    },
+    "title": {
+      "fi": "Tietoturva-auditoinnin umpikuja",
+      "en": "The Security Audit Dead End"
+    },
+    "description": {
+      "fi": "Toimittaja kieltäytyy jakamasta riippumattomia SOC 2 Type II - tai ISO 27001 -auditointiraportteja tai estää asiakasta suorittamasta omia tunkeutumistestauksia.",
+      "en": "The vendor refuses to share independent SOC 2 Type II or ISO 27001 audit reports, or blocks customer penetration testing."
+    },
+    "image_prompt": "A minimalist vector icon of a secure vault door with a \"No Entry\" audit stamp",
+    "image_url": "/card_assets/images/card_039.webp"
+  },
+  {
+    "id": 40,
+    "category": "EU Regulation & Sovereignty",
+    "category_name": {
+      "fi": "EU-sääntely ja digitaalinen suvereniteetti",
+      "en": "EU Regulation & Sovereignty"
+    },
+    "title": {
+      "fi": "Rajat ylittävä telemetriavuoto",
+      "en": "The Cross-Border Telemetry Leak"
+    },
+    "description": {
+      "fi": "Arkaluonteista käyttäjämetadataa sisältäviä diagnostiikkalokeja lähetetään automaattisesti ETA-alueen ulkopuolisille telemetriapalvelimille.",
+      "en": "Diagnostic logs containing sensitive user metadata are automatically beamed to foreign telemetry servers outside the EEA."
+    },
+    "image_prompt": "A minimalist vector icon of diagnostic error logs streaming across a continental map border",
+    "image_url": "/card_assets/images/card_040.webp"
+  },
+  {
+    "id": 41,
+    "category": "EU Regulation & Sovereignty",
+    "category_name": {
+      "fi": "EU-sääntely ja digitaalinen suvereniteetti",
+      "en": "EU Regulation & Sovereignty"
+    },
+    "title": {
+      "fi": "Eväste- ja suostumusvirhe",
+      "en": "The Cookie & Consent Non-Compliance"
+    },
+    "description": {
+      "fi": "SaaS-alustalla toimivat julkiset portaalit eivät toteuta EU:n ePrivacy-direktiivin ja evästesuostumusten vaatimuksia sääntelyn mukaisesti.",
+      "en": "Public-facing portals powered by the SaaS platform fail to implement strict EU ePrivacy and cookie consent tracking correctly."
+    },
+    "image_prompt": "A minimalist vector icon of a cookie tracking banner overriding user consent settings",
+    "image_url": "/card_assets/images/card_041.webp"
+  },
+  {
+    "id": 42,
+    "category": "Security, Identity & IAM",
+    "category_name": {
+      "fi": "Tietoturva, identiteetit ja pääsynhallinta (IAM)",
+      "en": "Security, Identity & IAM"
+    },
+    "title": {
+      "fi": "Moniasiakasympäristön oikeuksien korotus",
+      "en": "The Multi-Tenant Privilege Escalation"
+    },
+    "description": {
+      "fi": "Väärin määritellyt roolipohjaiset käyttöoikeudet (RBAC) mahdollistavat oikeuksien korottamisen ja pääsyn toisen asiakasorganisaation luottamuksellisiin tietoihin ja tiedostoihin.",
+      "en": "Misconfigured role-based access control allows users to escalate privileges and access restricted data and files belonging to another tenant."
+    },
+    "image_prompt": "A minimalist vector icon of an elevator bypassing security floors to executive suites",
+    "image_url": "/card_assets/images/card_042.webp"
+  },
+  {
+    "id": 43,
+    "category": "Security, Identity & IAM",
+    "category_name": {
+      "fi": "Tietoturva, identiteetit ja pääsynhallinta (IAM)",
+      "en": "Security, Identity & IAM"
+    },
+    "title": {
+      "fi": "Varjo-IT:n leviäminen",
+      "en": "The Shadow IT Proliferation"
+    },
+    "description": {
+      "fi": "Osastot hankkivat ja kytkevät omia SaaS-työkalujaan ohi keskitetyn IT:n, mikä hajauttaa kriittistä dataa hallitsemattomiin erillissaarekkeisiin.",
+      "en": "Departments bypass central IT to procure and connect departmental SaaS tools, scattering sensitive data across unmanaged silos."
+    },
+    "image_prompt": "A minimalist vector icon of multiple disconnected cloud silos sprouting outside corporate control",
+    "image_url": "/card_assets/images/card_043.webp"
+  },
+  {
+    "id": 44,
+    "category": "Security, Identity & IAM",
+    "category_name": {
+      "fi": "Tietoturva, identiteetit ja pääsynhallinta (IAM)",
+      "en": "Security, Identity & IAM"
+    },
+    "title": {
+      "fi": "MFA-ohituksen porsaanreikä",
+      "en": "The MFA Bypass Loophole"
+    },
+    "description": {
+      "fi": "Yritys vaatii kertakirjautumista (SSO) ja monivaiheista tunnistautumista (MFA), mutta vanhat integraatiot käyttävät pitkäikäisiä API-avaimia ilman vastaavia kontrolleja.",
+      "en": "The enterprise requires SSO and MFA, but legacy integrations use long-lived API keys without equivalent access controls."
+    },
+    "image_prompt": "A minimalist vector icon of a secure digital door unlocked by a legacy physical key",
+    "image_url": "/card_assets/images/card_044.webp"
+  },
+  {
+    "id": 45,
+    "category": "Security, Identity & IAM",
+    "category_name": {
+      "fi": "Tietoturva, identiteetit ja pääsynhallinta (IAM)",
+      "en": "Security, Identity & IAM"
+    },
+    "title": {
+      "fi": "Liialliset oikeudet API-avaimessa",
+      "en": "The Over-Scoped Integration API Key"
+    },
+    "description": {
+      "fi": "Integraatiokumppanille myönnetään täydet pääkäyttäjäoikeudet rajattujen käyttöoikeuksien sijaan, mikä kasvattaa murron vaikutusalueen valtavaksi.",
+      "en": "An integration partner is given broad Admin/Read-Write API keys instead of restricted scoped permissions, creating a huge blast radius."
+    },
+    "image_prompt": "A minimalist vector icon of a master key opening every door in a server building",
+    "image_url": "/card_assets/images/card_045.webp"
+  },
+  {
+    "id": 46,
+    "category": "Security, Identity & IAM",
+    "category_name": {
+      "fi": "Tietoturva, identiteetit ja pääsynhallinta (IAM)",
+      "en": "Security, Identity & IAM"
+    },
+    "title": {
+      "fi": "Orvoksi jäänyt pääkäyttäjätili",
+      "en": "The Orphaned Administrator Account"
+    },
+    "description": {
+      "fi": "Yksittäiseen työntekijään sidottu laajaoikeuksinen pääkäyttäjätili jätetään aktiiviseksi pitkään hänen työsuhteensa päättymisen jälkeen.",
+      "en": "A powerful administrative account tied to an individual employee is left active long after they leave the company, creating a blind spot."
+    },
+    "image_prompt": "A minimalist vector icon of an abandoned desk chair sitting in front of an active admin terminal",
+    "image_url": "/card_assets/images/card_046.webp"
+  },
+  {
+    "id": 47,
+    "category": "Security, Identity & IAM",
+    "category_name": {
+      "fi": "Tietoturva, identiteetit ja pääsynhallinta (IAM)",
+      "en": "Security, Identity & IAM"
+    },
+    "title": {
+      "fi": "Asiakkaan omien avainten puute (BYOK)",
+      "en": "The Missing Customer-Managed Encryption Keys (BYOK)"
+    },
+    "description": {
+      "fi": "Toimittaja hallitsee salausavaimia yksin, jolloin yritys ei voi itsenäisesti estää tietojen salauksen purkamista tietomurron tai viranomaisen luovutusvaatimuksen yhteydessä.",
+      "en": "The vendor alone controls encryption keys, leaving the enterprise unable to independently revoke decryption access after a breach or disclosure demand."
+    },
+    "image_prompt": "A minimalist vector icon of a safe box where the vendor holds the only combination dial",
+    "image_url": "/card_assets/images/card_047.webp"
+  },
+  {
+    "id": 48,
+    "category": "Security, Identity & IAM",
+    "category_name": {
+      "fi": "Tietoturva, identiteetit ja pääsynhallinta (IAM)",
+      "en": "Security, Identity & IAM"
+    },
+    "title": {
+      "fi": "Väärin konfiguroitu CORS",
+      "en": "The Insecure CORS Misconfiguration"
+    },
+    "description": {
+      "fi": "Liian sallivat CORS-säännöt (Cross-Origin Resource Sharing) sallivat luvattomien ulkoisten verkkosovellusten kommunikoida SaaS-rajapintojen kanssa.",
+      "en": "Overly permissive Cross-Origin Resource Sharing rules allow unauthorized external web applications to interact with SaaS endpoints."
+    },
+    "image_prompt": "A minimalist vector icon of an open gateway allowing unauthorized web traffic streams in",
+    "image_url": "/card_assets/images/card_048.webp"
+  },
+  {
+    "id": 49,
+    "category": "Security, Identity & IAM",
+    "category_name": {
+      "fi": "Tietoturva, identiteetit ja pääsynhallinta (IAM)",
+      "en": "Security, Identity & IAM"
+    },
+    "title": {
+      "fi": "Päivittämätön haavoittuva kirjasto",
+      "en": "The Unpatched Vulnerable Dependency"
+    },
+    "description": {
+      "fi": "Hyökkääjät hyödyntävät SaaS-alustan käyttämän kolmannen osapuolen kirjaston tunnettua haavoittuvuutta, koska toimittaja ei ole asentanut saatavilla olevaa korjausta.",
+      "en": "Attackers exploit a known vulnerability in a third-party library used by the SaaS platform because the vendor has not applied the available patch."
+    },
+    "image_prompt": "A minimalist vector icon of a cracked gear block inside a complex software tower",
+    "image_url": "/card_assets/images/card_049.webp"
+  },
+  {
+    "id": 50,
+    "category": "Security, Identity & IAM",
+    "category_name": {
+      "fi": "Tietoturva, identiteetit ja pääsynhallinta (IAM)",
+      "en": "Security, Identity & IAM"
+    },
+    "title": {
+      "fi": "Kovakoodattu salaisuus selainkoodissa",
+      "en": "The Hardcoded Secret in Client Code"
+    },
+    "description": {
+      "fi": "Kehittäjä paljastaa vahingossa sisäiset palveluavaimet tai tietokannan yhteysmerkkijonot mukautetun portaalin selainpuolen JavaScript-koodissa.",
+      "en": "A developer accidentally exposes internal service keys or database connection strings within client-side JavaScript of a custom portal."
+    },
+    "image_prompt": "A minimalist vector icon of an exposed API key on a browser window",
+    "image_url": "/card_assets/images/card_050.webp"
+  },
+  {
+    "id": 51,
+    "category": "Security, Identity & IAM",
+    "category_name": {
+      "fi": "Tietoturva, identiteetit ja pääsynhallinta (IAM)",
+      "en": "Security, Identity & IAM"
+    },
+    "title": {
+      "fi": "Istunnonkaappaushaavoittuvuus",
+      "en": "The Session Hijacking Vulnerability"
+    },
+    "description": {
+      "fi": "Istuntoevästeistä puuttuvat HttpOnly- ja Secure-määritteet, mikä mahdollistaa istuntotunnisteiden varastamisen skripti-injektioiden tai suojaamattomien yhteyksien kautta.",
+      "en": "Session cookies lack HttpOnly or Secure protection, allowing attackers to steal session tokens through injected scripts or insecure connections."
+    },
+    "image_prompt": "A minimalist vector icon of an open browser session token being intercepted mid-air",
+    "image_url": "/card_assets/images/card_051.webp"
+  },
+  {
+    "id": 52,
+    "category": "Ecosystem & Integrations",
+    "category_name": {
+      "fi": "Ekosysteemi ja integraatiot",
+      "en": "Ecosystem & Integrations"
+    },
+    "title": {
+      "fi": "Integraatiot rikkova skeemapäivitys",
+      "en": "The Breaking Schema Update"
+    },
+    "description": {
+      "fi": "Kytketty lähde- tai kohdejärjestelmä päivittää API-skeemansa ilman ennakkoilmoitusta, mikä rikkoo automaattiset tiedonsiirtovirrat ja dataintegraatiot huomaamatta.",
+      "en": "An upstream or downstream connected system updates its API schema without notice, silently breaking automated data pipelines and file syncs."
+    },
+    "image_prompt": "A minimalist vector icon of two puzzle pipes suddenly mismatching their connector shapes",
+    "image_url": "/card_assets/images/card_052.webp"
+  },
+  {
+    "id": 53,
+    "category": "Ecosystem & Integrations",
+    "category_name": {
+      "fi": "Ekosysteemi ja integraatiot",
+      "en": "Ecosystem & Integrations"
+    },
+    "title": {
+      "fi": "Webhook-tulva ja ruuhka",
+      "en": "The Webhook Flooding & Backlog"
+    },
+    "description": {
+      "fi": "Verkkohäiriö tai äkillinen volyymipiikki aiheuttaa webhook-lähetysten epäonnistumisen, mikä täyttää tapahtumajonon uudelleenyrityksillä ja kaataa integraatioputken.",
+      "en": "A network glitch or sudden volume surge causes webhooks to fail, filling the event queue with retries and crashing the pipeline."
+    },
+    "image_prompt": "A minimalist vector icon of an overflowing mail chute packed with rejected notification envelopes",
+    "image_url": "/card_assets/images/card_053.webp"
+  },
+  {
+    "id": 54,
+    "category": "Ecosystem & Integrations",
+    "category_name": {
+      "fi": "Ekosysteemi ja integraatiot",
+      "en": "Ecosystem & Integrations"
+    },
+    "title": {
+      "fi": "Kutsurajoitusten pullonkaula",
+      "en": "The Rate Limit Bottleneck"
+    },
+    "description": {
+      "fi": "Raskaat eräajot tai automatisoitu tekoälykäsittely laukaisevat ulkoisten järjestelmien kutsurajoitukset (HTTP 429), pysäyttäen työnkulut kesken suorituksen.",
+      "en": "Heavy batch exports or automated AI processing trigger external system rate limits (429 errors), stalling workflows mid-operation."
+    },
+    "image_prompt": "A minimalist vector icon of data packets forming a single-file queue at a traffic bottleneck",
+    "image_url": "/card_assets/images/card_054.webp"
+  },
+  {
+    "id": 55,
+    "category": "Ecosystem & Integrations",
+    "category_name": {
+      "fi": "Ekosysteemi ja integraatiot",
+      "en": "Ecosystem & Integrations"
+    },
+    "title": {
+      "fi": "Päättymätön synkronointisilmukka",
+      "en": "The Circular Sync Loop (Infinite Triggers)"
+    },
+    "description": {
+      "fi": "Järjestelmä A päivittää järjestelmää B, mikä laukaisee webhookin takaisin järjestelmään A ja synnyttää loputtoman, resursseja kuluttavan päivityssilmukan.",
+      "en": "System A updates System B, which triggers a webhook back to System A, creating an endless, resource-draining loop of updates."
+    },
+    "image_prompt": "A minimalist vector icon of two servers connected by endlessly circulating arrows",
+    "image_url": "/card_assets/images/card_055.webp"
+  },
+  {
+    "id": 56,
+    "category": "Ecosystem & Integrations",
+    "category_name": {
+      "fi": "Ekosysteemi ja integraatiot",
+      "en": "Ecosystem & Integrations"
+    },
+    "title": {
+      "fi": "Frankenstein-integraatiovelka",
+      "en": "The Frankenstein Integration Debt"
+    },
+    "description": {
+      "fi": "Migraation kiireessä rakennettu räätälöity väliohjelmisto muodostuu dokumentoimattomaksi mustaksi laatikoksi, jota kukaan ei uskalla ylläpitää.",
+      "en": "Custom middleware built hastily during the migration phase becomes an unmaintained, undocumented black box nobody touches."
+    },
+    "image_prompt": "A minimalist vector icon of a cobbled-together robot with mismatched wires held together by duct tape",
+    "image_url": "/card_assets/images/card_056.webp"
+  },
+  {
+    "id": 57,
+    "category": "Ecosystem & Integrations",
+    "category_name": {
+      "fi": "Ekosysteemi ja integraatiot",
+      "en": "Ecosystem & Integrations"
+    },
+    "title": {
+      "fi": "Monipilviympäristön viiveet",
+      "en": "The Multi-Cloud Latency Lag"
+    },
+    "description": {
+      "fi": "SaaS-alusta ja yrityksen keskeiset tietokannat toimivat eri pilviympäristöissä, mikä aiheuttaa kestämätöntä viivettä hakutoiminnoissa ja siirroissa.",
+      "en": "The SaaS platform and core enterprise databases run in different cloud environments, introducing unacceptable latency in search."
+    },
+    "image_prompt": "A minimalist vector icon of a data packet delayed across a long oceanic cloud bridge",
+    "image_url": "/card_assets/images/card_057.webp"
+  },
+  {
+    "id": 58,
+    "category": "Ecosystem & Integrations",
+    "category_name": {
+      "fi": "Ekosysteemi ja integraatiot",
+      "en": "Ecosystem & Integrations"
+    },
+    "title": {
+      "fi": "Webhook-viestien huomaamaton katoaminen",
+      "en": "The Silent Webhook Drop"
+    },
+    "description": {
+      "fi": "Väliaikainen verkon aikakatkaisu johtaa siihen, että lähtevät webhook-viestit jäävät toimittamatta pysyvästi ilman hälytystä.",
+      "en": "A temporary network timeout causes outbound webhooks to be permanently dropped without retry or alerting."
+    },
+    "image_prompt": "A minimalist vector icon of a dropped letter falling silently past a mail slot",
+    "image_url": "/card_assets/images/card_058.webp"
+  },
+  {
+    "id": 59,
+    "category": "Ecosystem & Integrations",
+    "category_name": {
+      "fi": "Ekosysteemi ja integraatiot",
+      "en": "Ecosystem & Integrations"
+    },
+    "title": {
+      "fi": "Virhejonon ylivuoto (DLQ)",
+      "en": "The Dead-Letter Queue Overflow"
+    },
+    "description": {
+      "fi": "Epäonnistuneet integraatioviestit kertyvät valvomattomaan virhejonoon (DLQ), kunnes tallennusraja täyttyy ja viestejä alkaa kadota lopullisesti.",
+      "en": "Failed integration messages accumulate in an unmonitored dead-letter queue until it reaches its storage limit, causing messages to be lost."
+    },
+    "image_prompt": "A minimalist vector icon of an overflowing error bin spilling red warning icons",
+    "image_url": "/card_assets/images/card_059.webp"
+  },
+  {
+    "id": 60,
+    "category": "Ecosystem & Integrations",
+    "category_name": {
+      "fi": "Ekosysteemi ja integraatiot",
+      "en": "Ecosystem & Integrations"
+    },
+    "title": {
+      "fi": "API-version alasajon yllätys",
+      "en": "The API Version Retirement Ambush"
+    },
+    "description": {
+      "fi": "Toimittaja ajaa laajasti käytetyn API-version alas hyvin lyhyellä varoitusajalla, mikä pakottaa kiireellisiin muutoksiin integroiduissa järjestelmissä.",
+      "en": "The vendor retires a widely used API version with little notice, forcing an emergency refactoring sprint across integrated systems."
+    },
+    "image_prompt": "A minimalist vector icon of a countdown clock ticking over an expiring software version tag",
+    "image_url": "/card_assets/images/card_060.webp"
+  },
+  {
+    "id": 61,
+    "category": "Ecosystem & Integrations",
+    "category_name": {
+      "fi": "Ekosysteemi ja integraatiot",
+      "en": "Ecosystem & Integrations"
+    },
+    "title": {
+      "fi": "Sivutetun tiedonsiirron aikakatkaisu",
+      "en": "The Paginated Export Timeout"
+    },
+    "description": {
+      "fi": "Suuri API-vienti katkeaa aikakatkaisuun sivutuksen keskellä eikä palaudu luotettavasti, jolloin synkronoidusta aineistosta puuttuu tietueita.",
+      "en": "A large API export times out between pages and cannot resume reliably, leaving records missing from the synchronized dataset."
+    },
+    "image_prompt": "A minimalist vector icon of a loading progress bar freezing precisely at 50 percent",
+    "image_url": "/card_assets/images/card_061.webp"
+  },
+  {
+    "id": 62,
+    "category": "Finance, Scale & Lock-in",
+    "category_name": {
+      "fi": "Kustannukset, skaalautuvuus ja toimittajalukko",
+      "en": "Finance, Scale & Lock-in"
+    },
+    "title": {
+      "fi": "Kulutusperusteinen laskutussokki",
+      "en": "The Metered Scaling Shock"
+    },
+    "description": {
+      "fi": "Palvelun laaja käyttöönotto kasvattaa volyymeja: tallennustila, API-kutsut ja tekoälytokenit ylittävät rajat, aiheuttaen budjetin kaatavan laskusokin.",
+      "en": "Successful adoption drives high volume; storage, API calls, and AI token consumption surge, resulting in a budget-breaking invoice."
+    },
+    "image_prompt": "A minimalist vector icon of a utility meter needle spinning past the red danger zone",
+    "image_url": "/card_assets/images/card_062.webp"
+  },
+  {
+    "id": 63,
+    "category": "Finance, Scale & Lock-in",
+    "category_name": {
+      "fi": "Kustannukset, skaalautuvuus ja toimittajalukko",
+      "en": "Finance, Scale & Lock-in"
+    },
+    "title": {
+      "fi": "Ominaisuuksien maksumuuriloukku",
+      "en": "The Feature Gate Extortion"
+    },
+    "description": {
+      "fi": "Välttämättömät tietoturva- ja automaatio-ominaisuudet, kuten SSO tai mukautettu metadata, on rajattu vain kalliimpaan Enterprise-tason tilaukseen.",
+      "en": "Essential security or automation features such as SSO or custom metadata are available only in an expensive enterprise plan."
+    },
+    "image_prompt": "A minimalist vector icon of a security gate locked with a heavy gold padlock",
+    "image_url": "/card_assets/images/card_063.webp"
+  },
+  {
+    "id": 64,
+    "category": "Finance, Scale & Lock-in",
+    "category_name": {
+      "fi": "Kustannukset, skaalautuvuus ja toimittajalukko",
+      "en": "Finance, Scale & Lock-in"
+    },
+    "title": {
+      "fi": "Toimittajalukko (Hotel California -ilmiö)",
+      "en": "The Vendor Lock-In Trap (The Hotel California Rule)"
+    },
+    "description": {
+      "fi": "Toimittajakohtaiset metadatamallit, suljetut tekoälyupotukset ja massiivinen datavolyymi tekevät toiselle alustalle siirtymisestä taloudellisesti mahdotonta.",
+      "en": "Proprietary metadata formats, custom AI embeddings, and massive data volume make migrating away financially impossible."
+    },
+    "image_prompt": "A minimalist vector icon of a data vault door with an entrance sign but no exit route",
+    "image_url": "/card_assets/images/card_064.webp"
+  },
+  {
+    "id": 65,
+    "category": "Finance, Scale & Lock-in",
+    "category_name": {
+      "fi": "Kustannukset, skaalautuvuus ja toimittajalukko",
+      "en": "Finance, Scale & Lock-in"
+    },
+    "title": {
+      "fi": "Tuoteversion alasajon yllätys",
+      "en": "The Product Edition Retirement Ambush"
+    },
+    "description": {
+      "fi": "Toimittaja lakkauttaa sopimukseen kirjatun tuoteversion, pakottaen siirtymään kalliimpaan pakettiin tai käynnistämään ennenaikaisen migraation.",
+      "en": "The vendor retires the product edition covered by your contract, forcing an upgrade to a more expensive plan or a costly migration."
+    },
+    "image_prompt": "A minimalist vector icon of a setting sun casting a long shadow over a software building block",
+    "image_url": "/card_assets/images/card_065.webp"
+  },
+  {
+    "id": 66,
+    "category": "Finance, Scale & Lock-in",
+    "category_name": {
+      "fi": "Kustannukset, skaalautuvuus ja toimittajalukko",
+      "en": "Finance, Scale & Lock-in"
+    },
+    "title": {
+      "fi": "Piilokustannukset asiantuntijapalveluista",
+      "en": "The Hidden Professional Services Tax"
+    },
+    "description": {
+      "fi": "Alkuperäinen SaaS-lisenssihinta on matala, mutta pakolliset käyttöönottopalvelut, räätälöinnit ja tukipaketit kolminkertaistavat ensimmäisen vuoden kulut.",
+      "en": "The initial SaaS license cost is low, but mandatory onboarding, custom configuration, and support packages triple first-year expense."
+    },
+    "image_prompt": "A minimalist vector icon of a small price tag hiding a massive underlying invoice stack",
+    "image_url": "/card_assets/images/card_066.webp"
+  },
+  {
+    "id": 67,
+    "category": "Finance, Scale & Lock-in",
+    "category_name": {
+      "fi": "Kustannukset, skaalautuvuus ja toimittajalukko",
+      "en": "Finance, Scale & Lock-in"
+    },
+    "title": {
+      "fi": "Yrityskaupan aiheuttama hintashokki",
+      "en": "The Acquisition Price Hike"
+    },
+    "description": {
+      "fi": "Pääomasijoittaja tai teknologiakonserni ostaa SaaS-toimittajan, mikä johtaa aggressiiviseen kulujen karsintaan ja jyrkkiin hintojen korotuksiin.",
+      "en": "A private equity firm or larger tech giant acquires the SaaS vendor, leading to aggressive restructuring and steep price hikes."
+    },
+    "image_prompt": "A minimalist vector icon of a small company merging into a giant corporate shark outline",
+    "image_url": "/card_assets/images/card_067.webp"
+  },
+  {
+    "id": 68,
+    "category": "Finance, Scale & Lock-in",
+    "category_name": {
+      "fi": "Kustannukset, skaalautuvuus ja toimittajalukko",
+      "en": "Finance, Scale & Lock-in"
+    },
+    "title": {
+      "fi": "Jäykkien käyttäjälisenssiportaiden loukku",
+      "en": "The Inflexible Tiered Seat Pricing"
+    },
+    "description": {
+      "fi": "Organisaation on ostettava käyttäjälisenssejä kiinteissä paketeissa, mikä johtaa ylihinnan maksamiseen satunnaisista tai kausiluontoisista käyttäjistä.",
+      "en": "The organization must buy licenses in fixed-size bundles, leading to overpayment for occasional external contributors or seasonal workers."
+    },
+    "image_prompt": "A minimalist vector icon of fixed auditorium seats where most seats are empty but fully billed",
+    "image_url": "/card_assets/images/card_068.webp"
+  },
+  {
+    "id": 69,
+    "category": "Finance, Scale & Lock-in",
+    "category_name": {
+      "fi": "Kustannukset, skaalautuvuus ja toimittajalukko",
+      "en": "Finance, Scale & Lock-in"
+    },
+    "title": {
+      "fi": "Valuuttakurssiriskin budjettireikä",
+      "en": "The Currency Fluctuation Budget Drain"
+    },
+    "description": {
+      "fi": "Sopimus laskutetaan Yhdysvaltain dollareissa (USD), ja epäedulliset valuuttakurssimuutokset repivät merkittävän aukon paikalliseen IT-budjettiin.",
+      "en": "The enterprise contract is billed in US dollars (USD), and adverse exchange rate shifts blow a massive hole in local IT budgets."
+    },
+    "image_prompt": "A minimalist vector icon of a currency exchange graph plunging downwards past a coin stack",
+    "image_url": "/card_assets/images/card_069.webp"
+  },
+  {
+    "id": 70,
+    "category": "Finance, Scale & Lock-in",
+    "category_name": {
+      "fi": "Kustannukset, skaalautuvuus ja toimittajalukko",
+      "en": "Finance, Scale & Lock-in"
+    },
+    "title": {
+      "fi": "Kohtuuttomat datan ulosvientimaksut",
+      "en": "The Extortionate Data Extraction Fee"
+    },
+    "description": {
+      "fi": "Kun yritys valmistelee poistumisstrategiaansa, toimittaja veloittaa kohtuuttomia gigatavukohtaisia maksuja yrityksen oman datan ulosviennistä.",
+      "en": "When the enterprise tests its exit strategy, the vendor charges exorbitant fees per gigabyte to export the enterprise's own data."
+    },
+    "image_prompt": "A minimalist vector icon of a data truck loaded with gold bars stopped by a toll bridge",
+    "image_url": "/card_assets/images/card_070.webp"
+  },
+  {
+    "id": 71,
+    "category": "Finance, Scale & Lock-in",
+    "category_name": {
+      "fi": "Kustannukset, skaalautuvuus ja toimittajalukko",
+      "en": "Finance, Scale & Lock-in"
+    },
+    "title": {
+      "fi": "Epäselvät tallennustilan ylitysmaksut",
+      "en": "The Opaque Storage Overage Fees"
+    },
+    "description": {
+      "fi": "Epäselvät laskutussäännöt tietokantakoon, tiedostoliitteiden ja lokihistorian säilytyksestä aiheuttavat odottamattomia tilanylitysmaksuja tuotantodatan kasvaessa.",
+      "en": "Unclear billing rules for database storage, file attachments, and audit log retention cause unexpected overage fees as production data volumes grow."
+    },
+    "image_prompt": "A minimalist vector icon of a hard drive storage gauge glowing red with warning coins spilling out",
+    "image_url": "/card_assets/images/card_071.webp"
+  },
+  {
+    "id": 72,
+    "category": "Change Management & Adoption",
+    "category_name": {
+      "fi": "Muutosjohtaminen ja omaksuminen",
+      "en": "Change Management & Adoption"
+    },
+    "title": {
+      "fi": "Matalaksi jäävä käyttöaste",
+      "en": "The Low User Adoption Plateau"
+    },
+    "description": {
+      "fi": "Tehokkuutta lisäämään hankittu uusi SaaS-alusta jää työntekijöiltä käyttämättä, ja he palaavat tuttujen työpöytäkansioiden ja sähköpostin käyttöön.",
+      "en": "Ostensibly purchased to boost efficiency, the new SaaS platform is ignored by employees who revert to desktop folders and email."
+    },
+    "image_prompt": "A minimalist vector icon of an office worker walking past a shiny digital terminal toward an old filing cabinet",
+    "image_url": "/card_assets/images/card_072.webp"
+  },
+  {
+    "id": 73,
+    "category": "Change Management & Adoption",
+    "category_name": {
+      "fi": "Muutosjohtaminen ja omaksuminen",
+      "en": "Change Management & Adoption"
+    },
+    "title": {
+      "fi": "Liiallinen kognitiivinen kuormitus",
+      "en": "The Cognitive Load Shock"
+    },
+    "description": {
+      "fi": "Uusi käyttöliittymä on liian monimutkainen ja epäintuitiivinen, mikä aiheuttaa laajaa turhautumista, tuottavuuden romahdusta ja vastarintaa.",
+      "en": "The new user interface is hyper-complex and unintuitive, causing widespread frustration, plummeting productivity, and resistance."
+    },
+    "image_prompt": "A minimalist vector icon of an overwhelmed user head surrounded by a tangled web of confusing icons",
+    "image_url": "/card_assets/images/card_073.webp"
+  },
+  {
+    "id": 74,
+    "category": "Change Management & Adoption",
+    "category_name": {
+      "fi": "Muutosjohtaminen ja omaksuminen",
+      "en": "Change Management & Adoption"
+    },
+    "title": {
+      "fi": "Muutoslähettilään lähtö",
+      "en": "The Vendor Champion Departure"
+    },
+    "description": {
+      "fi": "SaaS-työkalua sisäisesti ajanut avainhenkilö ja puolestapuhuja lähtee yrityksestä, jolloin johto alkaa kyseenalaistaa alustan todellisen arvon.",
+      "en": "The internal evangelist who championed the SaaS tool quits the company, leaving management questioning the platform's value."
+    },
+    "image_prompt": "A minimalist vector icon of a project leader handing over a baton and walking out the door",
+    "image_url": "/card_assets/images/card_074.webp"
+  },
+  {
+    "id": 75,
+    "category": "Change Management & Adoption",
+    "category_name": {
+      "fi": "Muutosjohtaminen ja omaksuminen",
+      "en": "Change Management & Adoption"
+    },
+    "title": {
+      "fi": "Puutteellinen koulutusmateriaali",
+      "en": "The Training Material Void"
+    },
+    "description": {
+      "fi": "Toimittaja tarjoaa vain yleisluontoisia englanninkielisiä opetusvideoita, jotka eivät vastaa yrityksen omia työnkulkuja ja prosesseja.",
+      "en": "The vendor provides only generic, superficial English-language video tutorials that fail to match the company's specific internal workflows."
+    },
+    "image_prompt": "A minimalist vector icon of an open training manual with blank pages and a question mark",
+    "image_url": "/card_assets/images/card_075.webp"
+  },
+  {
+    "id": 76,
+    "category": "Change Management & Adoption",
+    "category_name": {
+      "fi": "Muutosjohtaminen ja omaksuminen",
+      "en": "Change Management & Adoption"
+    },
+    "title": {
+      "fi": "Prosessien yhteensopimattomuus",
+      "en": "The Forced Process Mismatch"
+    },
+    "description": {
+      "fi": "SaaS-työkalun jäykät vakiotyönkulut ovat suuressa ristiriidassa yrityksen vakiintuneiden ja toimivien operatiivisten prosessien kanssa.",
+      "en": "The rigid out-of-the-box workflows of the SaaS tool clash violently with the company's proven, highly efficient operational processes."
+    },
+    "image_prompt": "A minimalist vector icon of a square peg forced violently into a round operational gear slot",
+    "image_url": "/card_assets/images/card_076.webp"
+  },
+  {
+    "id": 77,
+    "category": "Change Management & Adoption",
+    "category_name": {
+      "fi": "Muutosjohtaminen ja omaksuminen",
+      "en": "Change Management & Adoption"
+    },
+    "title": {
+      "fi": "Sisäinen resurssipullonkaula",
+      "en": "The Internal Resource Bottleneck"
+    },
+    "description": {
+      "fi": "Sisäinen IT ja liiketoiminnan asiantuntijat ovat ylikuormitettuja päivittäisestä toiminnasta, jolloin kapasiteettia uuden SaaS-ratkaisun jalkauttamiseen ei jää.",
+      "en": "Internal IT and business stakeholders are already overloaded with daily operations, leaving zero capacity to drive the SaaS rollout."
+    },
+    "image_prompt": "A minimalist vector icon of a busy desk clock surrounded by overflowing task checkboxes",
+    "image_url": "/card_assets/images/card_077.webp"
+  },
+  {
+    "id": 78,
+    "category": "Change Management & Adoption",
+    "category_name": {
+      "fi": "Muutosjohtaminen ja omaksuminen",
+      "en": "Change Management & Adoption"
+    },
+    "title": {
+      "fi": "Pirstaloituneet osastosiilot",
+      "en": "The Fragmented Departmental Silos"
+    },
+    "description": {
+      "fi": "Eri liiketoimintayksiköt konfiguroivat omat työtilansa toisistaan poikkeavasti, mikä estää osastojen välistä yhteistyötä ja tiedon jakamista.",
+      "en": "Different business units configure their workspace partitions differently, preventing cross-functional collaboration and data sharing."
+    },
+    "image_prompt": "A minimalist vector icon of separate office building towers divided by impenetrable glass walls",
+    "image_url": "/card_assets/images/card_078.webp"
+  },
+  {
+    "id": 79,
+    "category": "Change Management & Adoption",
+    "category_name": {
+      "fi": "Muutosjohtaminen ja omaksuminen",
+      "en": "Change Management & Adoption"
+    },
+    "title": {
+      "fi": "Passiivis-aggressiivinen vastarinta",
+      "en": "The Passive-Aggressive Resistance"
+    },
+    "description": {
+      "fi": "Työntekijät noudattavat ohjeita näennäisesti lataamalla tiedostoja, mutta kieltäytyvät käyttämästä yhteistyöominaisuuksia, kommentointia tai työnkulkuja.",
+      "en": "Employees comply superficially by uploading files, but refuse to use collaboration features, comments, or automated workflows."
+    },
+    "image_prompt": "A minimalist vector icon of a user smiling while reluctantly ticking a checkbox",
+    "image_url": "/card_assets/images/card_079.webp"
+  },
+  {
+    "id": 80,
+    "category": "Change Management & Adoption",
+    "category_name": {
+      "fi": "Muutosjohtaminen ja omaksuminen",
+      "en": "Change Management & Adoption"
+    },
+    "title": {
+      "fi": "Yliräätälöinnin ansa",
+      "en": "The Over-Customization Quagmire"
+    },
+    "description": {
+      "fi": "SaaS-työkalun pakottaminen vanhan järjestelmän kaltaiseksi mittavilla räätälöinneillä luo vaikeasti ylläpidettävän ja päivityksiä rikkovan kokonaisuuden.",
+      "en": "Trying to force the SaaS tool to mimic the legacy system through extensive custom scripting results in a deployment that is difficult to maintain."
+    },
+    "image_prompt": "A minimalist vector icon of a software structure held together entirely by complex duct-tape scaffolding",
+    "image_url": "/card_assets/images/card_080.webp"
+  },
+  {
+    "id": 81,
+    "category": "Change Management & Adoption",
+    "category_name": {
+      "fi": "Muutosjohtaminen ja omaksuminen",
+      "en": "Change Management & Adoption"
+    },
+    "title": {
+      "fi": "Puutteellinen muutosviestintä",
+      "en": "The Communication Blackout"
+    },
+    "description": {
+      "fi": "Johto viestii uuden järjestelmän käyttöönotosta puutteellisesti, mikä ruokkii huhuja, pelkoa työpaikkojen menetyksestä ja aktiivista vastarintaa.",
+      "en": "Leadership announces the new system implementation poorly, causing widespread rumors, fear of job loss, and active resistance."
+    },
+    "image_prompt": "A minimalist vector icon of a megaphone broadcasting into a thick fog bank of confusion",
+    "image_url": "/card_assets/images/card_081.webp"
+  },
+  {
+    "id": 82,
+    "category": "Operations & 24/7 Resilience",
+    "category_name": {
+      "fi": "Tuotanto ja 24/7-vikasietoisuus",
+      "en": "Operations & 24/7 Resilience"
+    },
+    "title": {
+      "fi": "SLA-käytettävyyden harha",
+      "en": "The SLA Uptime Illusion"
+    },
+    "description": {
+      "fi": "Sopimus lupaa 99,9 %:n käytettävyyden, mutta sulkee laskennan ulkopuolelle suunnitellut huoltokatkot, alueelliset häiriöt ja suorituskyvyn heikkenemisen.",
+      "en": "The contract promises 99.9% uptime, but excludes scheduled maintenance, regional outages, and performance degradation from the calculation."
+    },
+    "image_prompt": "A minimalist vector icon of an uptime gauge pointing into the green while warning symbols are concealed behind it",
+    "image_url": "/card_assets/images/card_082.webp"
+  },
+  {
+    "id": 83,
+    "category": "Operations & 24/7 Resilience",
+    "category_name": {
+      "fi": "Tuotanto ja 24/7-vikasietoisuus",
+      "en": "Operations & 24/7 Resilience"
+    },
+    "title": {
+      "fi": "Harhaanjohtava tilasivu",
+      "en": "The Misleading Status Page"
+    },
+    "description": {
+      "fi": "SaaS-alustassa on vakava maailmanlaajuinen käyttökatko, mutta toimittajan julkinen tilasivu ilmoittaa edelleen harhaanjohtavasti kaikkien järjestelmien toimivan.",
+      "en": "The SaaS platform experiences a severe global outage, but the vendor's public status page continues to report that all systems are operational."
+    },
+    "image_prompt": "A minimalist vector icon of a status dashboard showing green checkmarks while the server building smokes",
+    "image_url": "/card_assets/images/card_083.webp"
+  },
+  {
+    "id": 84,
+    "category": "Operations & 24/7 Resilience",
+    "category_name": {
+      "fi": "Tuotanto ja 24/7-vikasietoisuus",
+      "en": "Operations & 24/7 Resilience"
+    },
+    "title": {
+      "fi": "Tukipyyntöjen musta aukko",
+      "en": "The First-Line Support Black Hole"
+    },
+    "description": {
+      "fi": "Kriittiset katkoilmoitukset juuttuvat automatisoituihin chatbot-silmukoihin ja reagoimattomiin tukijonoihin tavoittamatta asiantuntijoita, jotka voisivat ratkaista ne.",
+      "en": "Critical outage reports get trapped in automated chatbot loops and unresponsive support queues without reaching specialists who can resolve them."
+    },
+    "image_prompt": "A minimalist vector icon of a support ticket dropping into an endless black hole funnel",
+    "image_url": "/card_assets/images/card_084.webp"
+  },
+  {
+    "id": 85,
+    "category": "Operations & 24/7 Resilience",
+    "category_name": {
+      "fi": "Tuotanto ja 24/7-vikasietoisuus",
+      "en": "Operations & 24/7 Resilience"
+    },
+    "title": {
+      "fi": "Yksipuolinen käyttöehtojen muutos",
+      "en": "The Unilateral Terms of Service Modification"
+    },
+    "description": {
+      "fi": "Toimittaja muuttaa SLA-ehtoja tai poistaa keskeisiä toimintoja rutiininomaisella sähköposti-ilmoituksella jättäen yrityksen ilman todellista vaikutus- tai korvausmahdollisuutta.",
+      "en": "The vendor updates their SLA terms or removes core features via a routine email notice, leaving the enterprise with zero recourse."
+    },
+    "image_prompt": "A minimalist vector icon of a legal terms document being altered by an unseen hand with a pen",
+    "image_url": "/card_assets/images/card_085.webp"
+  },
+  {
+    "id": 86,
+    "category": "Operations & 24/7 Resilience",
+    "category_name": {
+      "fi": "Tuotanto ja 24/7-vikasietoisuus",
+      "en": "Operations & 24/7 Resilience"
+    },
+    "title": {
+      "fi": "Huomiotta jätetty bugiraportti",
+      "en": "The Ignored Critical Bug Report"
+    },
+    "description": {
+      "fi": "Yritys raportoi päivittäistä toimintaa häiritsevästä vakavasta bugista, mutta toimittaja jättää sen huomiotta asiakastilin pienen koon vuoksi.",
+      "en": "The enterprise reports a high-severity bug disrupting daily operations, but the vendor leaves the report unaddressed because the account is small."
+    },
+    "image_prompt": "A minimalist vector icon of a high-priority bug ticket sitting untouched at the bottom of a stack",
+    "image_url": "/card_assets/images/card_086.webp"
+  },
+  {
+    "id": 87,
+    "category": "Operations & 24/7 Resilience",
+    "category_name": {
+      "fi": "Tuotanto ja 24/7-vikasietoisuus",
+      "en": "Operations & 24/7 Resilience"
+    },
+    "title": {
+      "fi": "Pilvialustojen ketjuuntuva riippuvuushäiriö",
+      "en": "The Cloud-to-Cloud Interdependency Failure"
+    },
+    "description": {
+      "fi": "SaaS-alusta kaatuu, koska sen taustalla toimivassa pilvipalvelussa (AWS, GCP tai Azure) tapahtuu laaja alueellinen infrastruktuurihäiriö.",
+      "en": "The SaaS platform crashes because its underlying hyperscaler host (AWS, GCP, or Azure) suffers a major regional infrastructure failure."
+    },
+    "image_prompt": "A minimalist vector icon of a cloud server crashing due to a foundational bedrock fracture below",
+    "image_url": "/card_assets/images/card_087.webp"
+  },
+  {
+    "id": 88,
+    "category": "Operations & 24/7 Resilience",
+    "category_name": {
+      "fi": "Tuotanto ja 24/7-vikasietoisuus",
+      "en": "Operations & 24/7 Resilience"
+    },
+    "title": {
+      "fi": "Suorituskyvyn hiipivä heikkeneminen",
+      "en": "The Performance Degradation Creep"
+    },
+    "description": {
+      "fi": "Järjestelmä ei teknisesti kaadu, mutta haut, raporttien muodostus, näkymien lataukset ja rajapintakutsut hidastuvat ruuhka-aikoina käyttökelvottoman hitaiksi.",
+      "en": "The system does not technically crash, but search queries, report generation, dashboard loads, and API calls slow to an unusable crawl during peak working hours."
+    },
+    "image_prompt": "A minimalist vector icon of a speedometer dial slowly creeping downward into the sluggish zone",
+    "image_url": "/card_assets/images/card_088.webp"
+  },
+  {
+    "id": 89,
+    "category": "Operations & 24/7 Resilience",
+    "category_name": {
+      "fi": "Tuotanto ja 24/7-vikasietoisuus",
+      "en": "Operations & 24/7 Resilience"
+    },
+    "title": {
+      "fi": "Integraatiot rikkova pakkopäivitys",
+      "en": "The Forced Breaking Update"
+    },
+    "description": {
+      "fi": "Toimittaja julkaisee viikonloppuna ennalta ilmoittamattoman automaattipäivityksen, joka rikkoo kriittiset tunnistautumis- tai integraatiovirrat maanantaihin mennessä.",
+      "en": "The vendor pushes an unannounced automated update over the weekend that breaks critical authentication or integration flows by Monday."
+    },
+    "image_prompt": "A minimalist vector icon of a robot arm dropping a wrench into a delicate gear mechanism on a Sunday",
+    "image_url": "/card_assets/images/card_089.webp"
+  },
+  {
+    "id": 90,
+    "category": "Operations & 24/7 Resilience",
+    "category_name": {
+      "fi": "Tuotanto ja 24/7-vikasietoisuus",
+      "en": "Operations & 24/7 Resilience"
+    },
+    "title": {
+      "fi": "Saavuttamattoman SLA-hyvityksen ansa",
+      "en": "The Unclaimable SLA Credit Trap"
+    },
+    "description": {
+      "fi": "SLA-rikkomuksista tarjottavat hyvitykset on sidottu niin monimutkaisiin juridisiin ehtoihin, että niiden hakeminen on käytännössä mahdotonta.",
+      "en": "Service credits offered for SLA breaches are tied to restrictive legal conditions that make them practically impossible to claim."
+    },
+    "image_prompt": "A minimalist vector icon of a cash refund voucher locked behind a glass pane with tiny print",
+    "image_url": "/card_assets/images/card_090.webp"
+  },
+  {
+    "id": 91,
+    "category": "Operations & 24/7 Resilience",
+    "category_name": {
+      "fi": "Tuotanto ja 24/7-vikasietoisuus",
+      "en": "Operations & 24/7 Resilience"
+    },
+    "title": {
+      "fi": "Toipumissuunnitelman (DR) testaamattomuus",
+      "en": "The Disaster Recovery Blind Spot"
+    },
+    "description": {
+      "fi": "Toimittaja vakuuttaa varmuuskopioiden toimivan, mutta ei pysty esittämään todisteita onnistuneesta toipumistestistä (DR-testi) koko asiakasympäristölle.",
+      "en": "The vendor promises robust backups, but cannot provide evidence of a successful disaster recovery test for an entire customer environment."
+    },
+    "image_prompt": "A minimalist vector icon of a backup parachute box labeled with a question mark instead of a seal",
+    "image_url": "/card_assets/images/card_091.webp"
+  },
+  {
+    "id": 92,
+    "category": "Vendor Governance & Lifecycle",
+    "category_name": {
+      "fi": "Toimittajahallinta ja elinkaari",
+      "en": "Vendor Governance & Lifecycle"
+    },
+    "title": {
+      "fi": "Toimittajan yksipuolinen tuotekehityspolku",
+      "en": "The Roadmap Dictatorship"
+    },
+    "description": {
+      "fi": "Yritys tarvitsee kriittisiä vaatimustenmukaisuus- tai integraatio-ominaisuuksia, mutta toimittaja jättää pyynnöt huomiotta kuluttajaominaisuuksien hyväksi.",
+      "en": "The enterprise urgently needs specific compliance or integration features, but the vendor ignores requests in favor of consumer features."
+    },
+    "image_prompt": "A minimalist vector icon of a product roadmap signpost pointing exclusively in the vendor's preferred direction",
+    "image_url": "/card_assets/images/card_092.webp"
+  },
+  {
+    "id": 93,
+    "category": "Vendor Governance & Lifecycle",
+    "category_name": {
+      "fi": "Toimittajahallinta ja elinkaari",
+      "en": "Vendor Governance & Lifecycle"
+    },
+    "title": {
+      "fi": "Toimittajan NIS2/DORA-valmiuspuute",
+      "en": "The Supplier NIS2/DORA Deficit"
+    },
+    "description": {
+      "fi": "Toimittaja ei kykene toimittamaan EU-sääntelyn (NIS2/DORA) edellyttämiä toimitusketjun kyberturvatodistuksia tai häiriöilmoituksia lakisääteisessä määräajassa.",
+      "en": "The SaaS vendor cannot supply the mandatory supply-chain cybersecurity certifications or incident reports required by EU regulations (NIS2/DORA) within the statutory deadlines."
+    },
+    "image_prompt": "A minimalist vector icon of a security shield stamped with regulatory compliance seals cracking under pressure",
+    "image_url": "/card_assets/images/card_093.webp"
+  },
+  {
+    "id": 94,
+    "category": "Vendor Governance & Lifecycle",
+    "category_name": {
+      "fi": "Toimittajahallinta ja elinkaari",
+      "en": "Vendor Governance & Lifecycle"
+    },
+    "title": {
+      "fi": "Vastuun pallottelu häiriötilanteessa",
+      "en": "The Blame-Game Ping-Pong"
+    },
+    "description": {
+      "fi": "Integraation pettäessä SaaS-toimittaja syyttää yrityksen sisäverkkoa ja sisäinen IT SaaS-toimittajaa, jolloin vian selvitys juuttuu syyttelyyn.",
+      "en": "When an integration fails, the SaaS vendor blames the internal IT network, while internal IT blames the SaaS vendor, leaving the issue stuck."
+    },
+    "image_prompt": "A minimalist vector icon of a ping-pong ball bouncing endlessly between two corporate server shields",
+    "image_url": "/card_assets/images/card_094.webp"
+  },
+  {
+    "id": 95,
+    "category": "EU Regulation & Sovereignty",
+    "category_name": {
+      "fi": "EU-sääntely ja digitaalinen suvereniteetti",
+      "en": "EU Regulation & Sovereignty"
+    },
+    "title": {
+      "fi": "Vastuullisuustietojen sokea piste",
+      "en": "The ESG & Sustainability Evidence Gap"
+    },
+    "description": {
+      "fi": "Yritys ei saa toimittajalta riippumattomasti todennettuja tietoja datakeskusten energiatehokkuudesta tai hiilijalanjäljestä vastuullisuusraportointiin.",
+      "en": "The enterprise cannot obtain independently verified data on the vendor's data center energy efficiency or carbon footprint to meet corporate goals."
+    },
+    "image_prompt": "A minimalist vector icon of a green leaf symbol blurred by digital smog emissions",
+    "image_url": "/card_assets/images/card_095.webp"
+  },
+  {
+    "id": 96,
+    "category": "Vendor Governance & Lifecycle",
+    "category_name": {
+      "fi": "Toimittajahallinta ja elinkaari",
+      "en": "Vendor Governance & Lifecycle"
+    },
+    "title": {
+      "fi": "Johdon epärealististen odotusten ansa",
+      "en": "The Executive Disconnect Trap"
+    },
+    "description": {
+      "fi": "Johto osti SaaS-työkalun kaiken ratkaisevana ihmelääkkeenä jättäen operatiivisen tiimin kamppailemaan laajan manuaalisen konfigurointitaakan kanssa.",
+      "en": "Executive leadership purchased the SaaS tool as a magical silver bullet, leaving the operational team to handle extensive manual configuration."
+    },
+    "image_prompt": "A minimalist vector icon of an executive pointing at a glowing magic wand while workers carry heavy configuration blocks",
+    "image_url": "/card_assets/images/card_096.webp"
+  },
+  {
+    "id": 97,
+    "category": "Vendor Governance & Lifecycle",
+    "category_name": {
+      "fi": "Toimittajahallinta ja elinkaari",
+      "en": "Vendor Governance & Lifecycle"
+    },
+    "title": {
+      "fi": "Sopimuksen uusimisen paniikki",
+      "en": "The Renewal Crunch Panic"
+    },
+    "description": {
+      "fi": "Vuosisopimus umpeutuu huomenna, ja heikon suunnittelun vuoksi yritys joutuu hyväksymään toimittajan aggressiiviset hinnankorotukset ilman vaihtoehtoja.",
+      "en": "The annual contract lapses tomorrow, and due to poor planning, the enterprise is forced to accept aggressive price hikes without alternatives."
+    },
+    "image_prompt": "A minimalist vector icon of an hourglass running out of sand next to an unread contract renewal stack",
+    "image_url": "/card_assets/images/card_097.webp"
+  },
+  {
+    "id": 98,
+    "category": "Vendor Governance & Lifecycle",
+    "category_name": {
+      "fi": "Toimittajahallinta ja elinkaari",
+      "en": "Vendor Governance & Lifecycle"
+    },
+    "title": {
+      "fi": "Konkurssi ja escrow-aukko",
+      "en": "The Vendor Bankruptcy / Escrow Void"
+    },
+    "description": {
+      "fi": "Startup-vaiheen SaaS-toimittaja ajautuu yllättäen konkurssiin, ja ilman lähdekoodin escrow-sopimusta yrityksen keskeinen liiketoimintajärjestelmä katoaa.",
+      "en": "A startup SaaS vendor faces sudden insolvency, and without an enterprise source-code escrow agreement, the core business system vanishes."
+    },
+    "image_prompt": "A minimalist vector icon of a corporate office door locked with a bankruptcy seal and no backup key",
+    "image_url": "/card_assets/images/card_098.webp"
+  },
+  {
+    "id": 99,
+    "category": "Vendor Governance & Lifecycle",
+    "category_name": {
+      "fi": "Toimittajahallinta ja elinkaari",
+      "en": "Vendor Governance & Lifecycle"
+    },
+    "title": {
+      "fi": "Ylläpitäjän uupumus",
+      "en": "The Administrator Burnout Trap"
+    },
+    "description": {
+      "fi": "Loputtomien käyttöoikeustasojen, hälytysten ja lokien hallinta kaatuu yhdelle sisäiselle ylläpitäjälle, mikä johtaa uupumukseen ja kriittisiin virheisiin.",
+      "en": "Managing endless permission tiers, alerts, and integration logs falls on a single internal administrator, leading to critical oversights and errors."
+    },
+    "image_prompt": "A minimalist vector icon of an exhausted administrator surrounded by flashing alert monitors",
+    "image_url": "/card_assets/images/card_099.webp"
+  },
+  {
+    "id": 100,
+    "category": "Finance, Scale & Lock-in",
+    "category_name": {
+      "fi": "Kustannukset, skaalautuvuus ja toimittajalukko",
+      "en": "Finance, Scale & Lock-in"
+    },
+    "title": {
+      "fi": "Väärin mitoitettu lisenssimalli",
+      "en": "The Misallocated License Tier Trap"
+    },
+    "description": {
+      "fi": "Yritys hankkii kalliimman tason lisenssejä käyttäjille, jotka tarvitsevat vain katseluoikeuden, ja tuhlaa budjettia käyttämättömiin lisäominaisuuslisensseihin.",
+      "en": "The enterprise purchases top-tier licenses for users who only need viewer access, wasting budget on unused advanced automation seats."
+    },
+    "image_prompt": "A minimalist vector icon of premium license badges pinned to basic user profiles",
+    "image_url": "/card_assets/images/card_100.webp"
+  },
+  {
+    "id": 101,
+    "category": "Security, Identity & IAM",
+    "category_name": {
+      "fi": "Tietoturva, identiteetit ja pääsynhallinta (IAM)",
+      "en": "Security, Identity & IAM"
+    },
+    "title": {
+      "fi": "Piilevä tekninen velka ja tietoturvavelka",
+      "en": "The Hidden Technical & Security Debt"
+    },
+    "description": {
+      "fi": "Käyttöönoton aikana tehdyt pikaratkaisut ja väliaikaiset kiertotiet kasaantuvat ajan mittaan vakavaksi tekniseksi velaksi ja tietoturva-aukoiksi.",
+      "en": "Accumulated quick fixes and temporary configuration workarounds during onboarding compound into severe system vulnerabilities over time."
+    },
+    "image_prompt": "A minimalist vector icon of a digital security wall held together by temporary wooden braces",
+    "image_url": "/card_assets/images/card_101.webp"
+  },
+  {
+    "id": 102,
+    "category": "Operations & 24/7 Resilience",
+    "category_name": {
+      "fi": "Tuotanto ja 24/7-vikasietoisuus",
+      "en": "Operations & 24/7 Resilience"
+    },
+    "title": {
+      "fi": "Tietojen palautuksen viive",
+      "en": "The Slow Data Recovery Nightmare"
+    },
+    "description": {
+      "fi": "Vahingossa poistetun datan palautus kestää toimittajalta tuntien sijaan päiviä, mikä lamauttaa liiketoimintaprosessit pitkäksi ajaksi.",
+      "en": "After accidental data deletion, the vendor takes days rather than hours to restore the affected customer's data."
+    },
+    "image_prompt": "A minimalist vector icon of an hourglass slowly restoring a shattered database file",
+    "image_url": "/card_assets/images/card_102.webp"
+  },
+  {
+    "id": 103,
+    "category": "Vendor Governance & Lifecycle",
+    "category_name": {
+      "fi": "Toimittajahallinta ja elinkaari",
+      "en": "Vendor Governance & Lifecycle"
+    },
+    "title": {
+      "fi": "Tukikanavien ruuhkautuminen",
+      "en": "The Support Escalation Deadlock"
+    },
+    "description": {
+      "fi": "Laajan alueellisen käyttökatkon aikana tuhannet asiakkaat ruuhkauttavat tukikanavat samanaikaisesti, estäen korkean prioriteetin tikettejä pääsemästä perille.",
+      "en": "During a major regional outage, thousands of enterprise clients flood support simultaneously, preventing high-priority tickets from reaching specialists."
+    },
+    "image_prompt": "A minimalist vector icon of a bottlenecked customer service phone queue lighting up red",
+    "image_url": "/card_assets/images/card_103.webp"
+  },
+  {
+    "id": 104,
+    "category": "Vendor Governance & Lifecycle",
+    "category_name": {
+      "fi": "Toimittajahallinta ja elinkaari",
+      "en": "Vendor Governance & Lifecycle"
+    },
+    "title": {
+      "fi": "Tuen aikavyöhykekuilu",
+      "en": "The Time Zone Support Gap"
+    },
+    "description": {
+      "fi": "Toimittajan asiakastuki toimii eri aikavyöhykkeellä, jolloin kriittisiä ongelmia joudutaan selvittämään ilman apua yrityksen normaaleina työaikoina.",
+      "en": "The vendor's support hours follow a different time zone, leaving the enterprise without assistance during its own business hours."
+    },
+    "image_prompt": "A minimalist vector icon of a global clock showing night time over a support desk while local offices face issues",
+    "image_url": "/card_assets/images/card_104.webp"
+  },
+  {
+    "id": 105,
+    "category": "EU Regulation & Sovereignty",
+    "category_name": {
+      "fi": "EU-sääntely ja digitaalinen suvereniteetti",
+      "en": "EU Regulation & Sovereignty"
+    },
+    "title": {
+      "fi": "Lokien säilytysajan umpeutuminen",
+      "en": "The Log Retention Expiration Trap"
+    },
+    "description": {
+      "fi": "Vaatimustenmukaisuus edellyttää auditointilokien säilyttämistä vuosia, mutta SaaS-alustan oletustaso poistaa lokit 30 päivässä, mikä tuhoaa forensisen tutkintaketjun.",
+      "en": "Compliance requires keeping audit logs for years, but the default SaaS tier purges logs after 30 days, destroying forensic trails."
+    },
+    "image_prompt": "A minimalist vector icon of an audit log document shredding itself automatically after 30 days",
+    "image_url": "/card_assets/images/card_105.webp"
+  },
+  {
+    "id": 106,
+    "category": "Ecosystem & Integrations",
+    "category_name": {
+      "fi": "Ekosysteemi ja integraatiot",
+      "en": "Ecosystem & Integrations"
+    },
+    "title": {
+      "fi": "Ulkoisen riippuvuuden tuen päättyminen",
+      "en": "The Third-Party Dependency Support Gap"
+    },
+    "description": {
+      "fi": "Kolmannen osapuolen toimittaja lopettaa SaaS-alustan käyttämän keskeisen todennus-, analytiikka- tai integraatiokomponentin tuen, mikä rikkoo palvelun keskeisiä liiketoimintatoimintoja.",
+      "en": "A third-party provider ends support for an underlying authentication, analytics, or integration engine used by the SaaS platform, disrupting core business features."
+    },
+    "image_prompt": "A minimalist vector icon of a gear tower collapsing because a foundational bottom gear was removed",
+    "image_url": "/card_assets/images/card_106.webp"
+  },
+  {
+    "id": 107,
+    "category": "Vendor Governance & Lifecycle",
+    "category_name": {
+      "fi": "Toimittajahallinta ja elinkaari",
+      "en": "Vendor Governance & Lifecycle"
+    },
+    "title": {
+      "fi": "Toimittajan yksipuolinen hintojen korotus",
+      "en": "The Unilateral Price Escalation Clause"
+    },
+    "description": {
+      "fi": "Sopimus sallii toimittajan korottaa vuotuisia hintoja mielivaltaisten indeksien perusteella, jolloin kustannukset karkaavat kauas alkuperäisestä laskelmasta.",
+      "en": "The vendor contract allows annual price hikes tied to arbitrary indices, causing costs to spiral far beyond the initial business case."
+    },
+    "image_prompt": "A minimalist vector icon of a contract graph stepping upward aggressively past the budget ceiling",
+    "image_url": "/card_assets/images/card_107.webp"
+  },
+  {
+    "id": 108,
+    "category": "Vendor Governance & Lifecycle",
+    "category_name": {
+      "fi": "Toimittajahallinta ja elinkaari",
+      "en": "Vendor Governance & Lifecycle"
+    },
+    "title": {
+      "fi": "Luvattujen ominaisuuksien viivästyminen",
+      "en": "The Promised Feature Delay"
+    },
+    "description": {
+      "fi": "Käyttöönoton jälkeen tuotekehityssuunnitelmaan (roadmap) luvatut ominaisuudet lykkääntyvät toistuvasti, jolloin yritys joutuu toimimaan puutteellisen ratkaisun varassa.",
+      "en": "After migration, promised roadmap features are postponed indefinitely, leaving the enterprise with an incomplete SaaS solution."
+    },
+    "image_prompt": "A minimalist vector icon of an incomplete software roadmap track ending abruptly at a cliff edge",
+    "image_url": "/card_assets/images/card_108.webp"
+  }
+]

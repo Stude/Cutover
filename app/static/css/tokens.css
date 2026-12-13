@@ -1,0 +1,133 @@
+@layer reset, tokens, base, components, utilities;
+
+/* ==========================================================================
+   TOKENS: Design tokens for dark (default) and light themes, typography,
+   elevation, corner radii, and motion curves.
+   ========================================================================== */
+@layer tokens {
+  :root {
+    color-scheme: dark;
+    /* Color Palette - Dark Theme (WCAG AAA / AA compliant) */
+    --bg-primary: #0b0c10;
+    --bg-secondary: #161821;
+    --bg-card: #161821;
+    --bg-tertiary: #1f2330;
+    --border-color: #2d3345;
+    --border-control: #7c8ca3;
+    --border-subtle: #242938;
+    --border-light: rgba(255, 255, 255, 0.16);
+
+    --text-main: #f5f5f7;
+    --text-muted: #a1a1aa;
+    --text-dim: #94a3b8;
+    --text-heading: #ffffff;
+
+    /* Accents - Separated fill and text for WCAG contrast */
+    --accent-blue: #38bdf8;
+    --accent-blue-fill: #0066cc;
+    --accent-blue-text: #4da3ff;
+    --accent-indigo: #8b89ff;
+
+    /* Status Colors */
+    --status-info-text: #38bdf8;
+    --status-info-bg: rgba(56, 189, 248, 0.12);
+    --status-info-border: rgba(56, 189, 248, 0.35);
+
+    --status-success-text: #2dd4bf;
+    --status-success-bg: rgba(45, 212, 191, 0.12);
+    --status-success-border: rgba(45, 212, 191, 0.35);
+
+    --status-warning-text: #fbbf24;
+    --status-warning-bg: rgba(251, 191, 36, 0.12);
+    --status-warning-border: rgba(251, 191, 36, 0.35);
+
+    --status-danger-text: #f87171;
+    --status-danger-fill: #b91c1c;
+    --status-danger-bg: rgba(248, 113, 113, 0.12);
+    --status-danger-border: rgba(248, 113, 113, 0.35);
+
+    --status-purple-text: #ddd6fe;
+    --status-purple-bg: #2e1d52;
+    --status-purple-border: rgba(139, 92, 246, 0.35);
+
+    --bg-hover: rgba(255, 255, 255, 0.08);
+
+    /* Glass & Elevation Shadows */
+    --glass-bg: rgba(22, 24, 33, 0.82);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-blur: blur(20px);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
+    --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.75);
+
+    /* Corner Radii (8px / 12px / 16px rhythm) */
+    --radius-xs: 4px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-full: 9999px;
+
+    /* Typography & Spring Transitions */
+    --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --duration-fast: 150ms;
+    --duration-normal: 250ms;
+  }
+
+  /* ---------------- Light Theme Overrides ---------------- */
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --bg-card: #ffffff;
+    --bg-tertiary: #f1f5f9;
+    --border-color: #cbd5e1;
+    --border-control: #526071;
+    --border-subtle: #e2e8f0;
+    --border-light: rgba(15, 23, 42, 0.14);
+
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-dim: #526071;
+    --text-heading: #0f172a;
+
+    --accent-blue: #0284c7;
+    --accent-blue-fill: #0066cc;
+    --accent-blue-text: #0369a1;
+    --accent-indigo: #4338ca;
+
+    --status-info-text: #0369a1;
+    --status-info-bg: #e0f2fe;
+    --status-info-border: #7dd3fc;
+
+    --status-success-text: #065f46;
+    --status-success-bg: #d1fae5;
+    --status-success-border: #6ee7b7;
+
+    --status-warning-text: #92400e;
+    --status-warning-bg: #fef3c7;
+    --status-warning-border: #fcd34d;
+
+    --status-danger-text: #9f1239;
+    --status-danger-fill: #be123c;
+    --status-danger-bg: #ffe4e6;
+    --status-danger-border: #fda4af;
+
+    --status-purple-text: #5b21b6;
+    --status-purple-bg: #ede9fe;
+    --status-purple-border: #c4b5fd;
+
+    --bg-hover: rgba(15, 23, 42, 0.06);
+
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(0, 0, 0, 0.08);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
+    --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.18);
+  }
+}

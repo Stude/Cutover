@@ -1,0 +1,920 @@
+[
+  {
+    "id": 3001,
+    "category": "NIS2 Supply Chain & Third-Party Security",
+    "category_name": {
+      "fi": "NIS2 Toimitusketjun ja toimittajien turvallisuus",
+      "en": "NIS2 Supply Chain & Third-Party Security"
+    },
+    "title": {
+      "fi": "Suorien IT/OT-toimittajien kyberturvallisuuden arvioimattomuus",
+      "en": "Direct Supplier Cybersecurity Risk Assessment Gap"
+    },
+    "description": {
+      "fi": "Organisaatio ei arvioi suorien IT- ja OT-toimittajiensa kyberhygieniaa, paikkausrytmiä ja haavoittuvuushallintaa ennen käyttöönottoa eikä sopimuskaudella, rikkoen NIS2 Art. 21(2)(d) -velvoitetta.",
+      "en": "Failure to assess cyber hygiene, patch cadence, and vulnerability handling of direct IT and OT suppliers at onboarding and periodically violates NIS2 Article 21(2)(d) and Regulation (EU) 2024/2690."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3002,
+    "category": "NIS2 Incident Detection, Handling & Reporting",
+    "category_name": {
+      "fi": "NIS2 Poikkeamien havainnointi, käsittely ja ilmoitukset",
+      "en": "NIS2 Incident Detection, Handling & Reporting"
+    },
+    "title": {
+      "fi": "24 tunnin varhaisvaroituksen viivästyminen CSIRT-viranomaiselle",
+      "en": "24-Hour Early Warning Deadline Breach to National CSIRT"
+    },
+    "description": {
+      "fi": "Merkittävää poikkeamaa ei kyetä luokittelemaan eikä siitä lähettämään lakisääteistä varhaisvaroitusta kansalliselle CSIRT-yksikölle tai valvontaviranomaiselle 24 tunnin kuluessa havaitsemisesta (Art. 23(4)(a)).",
+      "en": "Slow triage and unclear escalation prevent submitting the statutory 24-hour early warning indicating suspected unlawful cause or cross-border impact to the national CSIRT (Art. 23(4)(a))."
+    },
+    "image_url": "/card_assets/images/preset_nis2_continuity.webp"
+  },
+  {
+    "id": 3003,
+    "category": "NIS2 Access, Cryptography & Network/OT Defense",
+    "category_name": {
+      "fi": "NIS2 Pääsynhallinta, salaus ja verkko-/OT-puolustus",
+      "en": "NIS2 Access, Cryptography & Network/OT Defense"
+    },
+    "title": {
+      "fi": "Kalastelunkestävän MFA:n ja jatkuvan todennuksen puute",
+      "en": "Phishing-Resistant MFA & Continuous Authentication Deficit"
+    },
+    "description": {
+      "fi": "Ylläpitotileiltä, etäyhteyksistä ja pilvihallintapaneeleista puuttuu pakollinen kalastelunkestävä monivaiheinen todennus tai jatkuva tunnistautuminen, altistaen kriittisen infran tunnusten kaappaukselle (Art. 21(2)(j)).",
+      "en": "Administrator consoles, remote VPNs, and cloud control planes lack mandatory phishing-resistant MFA or continuous authentication required under Art. 21(2)(j) and Regulation (EU) 2024/2690."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3004,
+    "category": "NIS2 Governance, Scope & Accountability",
+    "category_name": {
+      "fi": "NIS2 Hallinto, soveltamisala ja johdon vastuu",
+      "en": "NIS2 Governance, Scope & Accountability"
+    },
+    "title": {
+      "fi": "Ylimmän johdon koulutus- ja hyväksymisvelvoitteen laiminlyönti (Art. 20)",
+      "en": "Executive Liability, Training & Risk Approval Deficit"
+    },
+    "description": {
+      "fi": "Hallitus ja ylin johto eivät ole suorittaneet säännöllistä kyberturvakoulutusta eivätkä hyväksyneet ja valvoneet riskienhallintatoimenpiteitä, altistaen johdon henkilökohtaiselle vastuulle ja sanktioille (Art. 20).",
+      "en": "Management bodies fail to complete cybersecurity training or formally approve and oversee risk-management measures, exposing executives to personal liability and enforcement sanctions under Article 20."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3005,
+    "category": "NIS2 Risk Analysis, Assets & Secure Lifecycle",
+    "category_name": {
+      "fi": "NIS2 Riskianalyysi, omaisuudenhallinta ja elinkaari",
+      "en": "NIS2 Risk Analysis, Assets & Secure Lifecycle"
+    },
+    "title": {
+      "fi": "Koordinoidun haavoittuvuuksien ilmoittamisen (CVD) ja security.txt:n puute",
+      "en": "Coordinated Vulnerability Disclosure (CVD) Channel Gap"
+    },
+    "description": {
+      "fi": "Julkisista palveluista puuttuu standardoitu security.txt-tiedosto ja luottamuksellinen ilmoitusprosessi, jolloin tietoturvatutkijat eivät saa kriittisiä haavoittuvuuksia perille ennen hyväksikäyttöä (Art. 21(2)(e)).",
+      "en": "Public-facing systems lack a published security.txt and structured Coordinated Vulnerability Disclosure workflow, blocking ethical researchers from reporting critical bugs safely before exploitation (Art. 21(2)(e))."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3006,
+    "category": "NIS2 Access, Cryptography & Network/OT Defense",
+    "category_name": {
+      "fi": "NIS2 Pääsynhallinta, salaus ja verkko-/OT-puolustus",
+      "en": "NIS2 Access, Cryptography & Network/OT Defense"
+    },
+    "title": {
+      "fi": "Heikko salauspolitiikka ja salaamattomien avainten vuotaminen",
+      "en": "Weak Cryptography & Exposed Encryption Keys"
+    },
+    "description": {
+      "fi": "Tallennettua tai siirrettävää kriittistä dataa suojataan vanhentuneilla salausalgoritmeilla tai salausavaimia säilytetään suojaamattomina konfiguraatioissa ja koodirepositorioissa (Art. 21(2)(h), 2024/2690).",
+      "en": "Sensitive data in transit or at rest relies on deprecated ciphers, or encryption keys sit exposed in plaintext configuration files and code repositories in breach of Art. 21(2)(h) and Regulation (EU) 2024/2690."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3007,
+    "category": "NIS2 Business Continuity, Physical & Crisis Resilience",
+    "category_name": {
+      "fi": "NIS2 Jatkuvuus, fyysinen turva ja kriisinhallinta",
+      "en": "NIS2 Business Continuity, Physical & Crisis Resilience"
+    },
+    "title": {
+      "fi": "Verkkoon kytkettyjen varmuuskopioiden salaus ja testaamattomat offline-kopiot",
+      "en": "Ransomware Backup Destruction & Untested Offline Restores"
+    },
+    "description": {
+      "fi": "Kiristysohjelma salaa tuotantokantojen lisäksi verkkoon kytketyt varmuuskopiot, ja muuttumattomien (immutable/offline) kopioiden palautus epäonnistuu puutteellisten palautusharjoitusten vuoksi (Art. 21(2)(c)).",
+      "en": "Ransomware encrypts online backup repositories alongside production databases while isolated immutable/offline restore procedures fail due to neglected recovery drills (Art. 21(2)(c), 2024/2690)."
+    },
+    "image_url": "/card_assets/images/preset_nis2_continuity.webp"
+  },
+  {
+    "id": 3008,
+    "category": "NIS2 Access, Cryptography & Network/OT Defense",
+    "category_name": {
+      "fi": "NIS2 Pääsynhallinta, salaus ja verkko-/OT-puolustus",
+      "en": "NIS2 Access, Cryptography & Network/OT Defense"
+    },
+    "title": {
+      "fi": "OT/IT- ja SCADA-verkkojen segmentoinnin murtuminen",
+      "en": "OT/IT & SCADA Network Boundary Collapse"
+    },
+    "description": {
+      "fi": "Teollisen automaation (OT/ICS/SCADA) ja toimistoverkon (IT) väliltä puuttuu tiukka DMZ-eristys ja palomuurisuodatus, jolloin toimistoverkon murto leviää suoraan fyysisiin ohjausjärjestelmiin (IEC 62443).",
+      "en": "Weak segmentation or misconfigured jump hosts between corporate IT networks and industrial OT/SCADA zones allow an enterprise breach to pivot directly into physical control infrastructure."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3009,
+    "category": "NIS2 Business Continuity, Physical & Crisis Resilience",
+    "category_name": {
+      "fi": "NIS2 Jatkuvuus, fyysinen turva ja kriisinhallinta",
+      "en": "NIS2 Business Continuity, Physical & Crisis Resilience"
+    },
+    "title": {
+      "fi": "Kriittisten yhteiskunnallisten palvelujen lamaannuttaminen DDoS-hyökkäyksellä",
+      "en": "Massive DDoS Paralysis of Essential Public Services"
+    },
+    "description": {
+      "fi": "Volumetrinen tai sovelluskerroksen hajautettu palvelunestohyökkäys tukkii energian, vedenjakelun, liikenteen tai terveydenhuollon digitaaliset rajapinnat ilman automaattista reunasuodatusta ja kapasiteettipuskuria.",
+      "en": "Volumetric or application-layer botnet assaults overwhelm public endpoints of essential infrastructure lacking upstream traffic scrubbing, rate limiting, and automated DDoS mitigation."
+    },
+    "image_url": "/card_assets/images/preset_nis2_continuity.webp"
+  },
+  {
+    "id": 3010,
+    "category": "NIS2 Governance, Scope & Accountability",
+    "category_name": {
+      "fi": "NIS2 Hallinto, soveltamisala ja johdon vastuu",
+      "en": "NIS2 Governance, Scope & Accountability"
+    },
+    "title": {
+      "fi": "Valvontaviranomaisen tarkastuksessa paljastuvat näyttöpuutteet ja sanktiot",
+      "en": "Supervisory Audit Non-Compliance, Fines & Operational Orders"
+    },
+    "description": {
+      "fi": "Organisaatio ei pysty esittämään valvontaviranomaiselle ajantasaista näyttöä riskienhallinnasta ja korjauksista, johtaen sitoviin määräyksiin, hallinnollisiin seuraamusmaksuihin tai väliaikaiseen kieltoon hoitaa johtotehtäviä (Art. 32–34).",
+      "en": "Inability to produce audit-ready evidence of risk-management measures triggers binding supervisory orders, administrative fines up to 10M EUR or 2% turnover, or temporary executive bans (Art. 32–34)."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3011,
+    "category": "NIS2 Business Continuity, Physical & Crisis Resilience",
+    "category_name": {
+      "fi": "NIS2 Jatkuvuus, fyysinen turva ja kriisinhallinta",
+      "en": "NIS2 Business Continuity, Physical & Crisis Resilience"
+    },
+    "title": {
+      "fi": "Kriisiviestinnän pimentyminen ja suojatun varakanavan puute",
+      "en": "Emergency Out-of-Band Communication Blackout"
+    },
+    "description": {
+      "fi": "Pääviestintäkanavat (sähköposti, Teams, puhelinvaihde) kaatuvat tai vaarantuvat kyberhyökkäyksessä, eikä kriisiryhmällä ole testattua suojattua varakanavaa sisäiseen, viranomais- ja sidosryhmäviestintään (Art. 21(2)(c,j)).",
+      "en": "Primary email and collaboration platforms fail or are compromised during a crisis without pre-provisioned, encrypted out-of-band emergency communication channels for staff and authorities (Art. 21(2)(c,j))."
+    },
+    "image_url": "/card_assets/images/preset_nis2_continuity.webp"
+  },
+  {
+    "id": 3012,
+    "category": "NIS2 Access, Cryptography & Network/OT Defense",
+    "category_name": {
+      "fi": "NIS2 Pääsynhallinta, salaus ja verkko-/OT-puolustus",
+      "en": "NIS2 Access, Cryptography & Network/OT Defense"
+    },
+    "title": {
+      "fi": "Kohdennettu tietojenkalastelu ja deepfake-huijaukset henkilöstölle",
+      "en": "Spear-Phishing & AI Deepfake Executive Impersonation"
+    },
+    "description": {
+      "fi": "Henkilöstö tai IT-tuki lankeaa tekoälyllä tuotettuihin kohdennettuihin kalasteluviesteihin tai deepfake-äänipuheluihin ilman erillistä takaisinsoittovahvistusta, luovuttaen ylläpitotunnukset tai nollaten MFA:n.",
+      "en": "Staff or helpdesk agents fall for AI-tailored spear-phishing or deepfake voice impersonation lacking out-of-band verification, resetting MFA or handing over high-privilege infrastructure credentials."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3013,
+    "category": "NIS2 Governance, Scope & Accountability",
+    "category_name": {
+      "fi": "NIS2 Hallinto, soveltamisala ja johdon vastuu",
+      "en": "NIS2 Governance, Scope & Accountability"
+    },
+    "title": {
+      "fi": "Toimijaluokittelun ja toimijaluetteloon ilmoittautumisen laiminlyönti",
+      "en": "Unidentified Essential/Important Entity Scope & Registry Gap"
+    },
+    "description": {
+      "fi": "Organisaatio ei ole tunnistanut kuulumistaan NIS2:n keskeisten tai tärkeiden toimijoiden piiriin (esim. kokorajojen, alasektorin tai konsernikytkennän kautta) ja laiminlyö lakisääteisen rekisteröinti-ilmoituksen (Art. 3, 27).",
+      "en": "An entity misjudges NIS2 size caps, sector annexes, or group linkage rules and fails to register accurate entity, IP-range, and contact details with the national authority registry (Art. 3, 27)."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3014,
+    "category": "NIS2 Governance, Scope & Accountability",
+    "category_name": {
+      "fi": "NIS2 Hallinto, soveltamisala ja johdon vastuu",
+      "en": "NIS2 Governance, Scope & Accountability"
+    },
+    "title": {
+      "fi": "Puutteellinen tietoturvapolitiikka ja epäselvät vastuuroolit",
+      "en": "Missing Cybersecurity Policy & Role Accountability Vacuum"
+    },
+    "description": {
+      "fi": "Organisaatiolta puuttuu ajantasainen, johdon vahvistama kyberturvapolitiikka ja nimetyt vastuuhenkilöt riskienhallinnalle, poikkeamille ja toimitusketjulle, jolloin kriittiset kontrollit jäävät ilman omistajaa (2024/2690).",
+      "en": "Without an endorsed cybersecurity policy and explicitly assigned owners for risk management, incident handling, and supply-chain controls, mandatory NIS2 duties fall between organizational silos (2024/2690)."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3015,
+    "category": "NIS2 Governance, Scope & Accountability",
+    "category_name": {
+      "fi": "NIS2 Hallinto, soveltamisala ja johdon vastuu",
+      "en": "NIS2 Governance, Scope & Accountability"
+    },
+    "title": {
+      "fi": "Konserni- ja tytäryhtiötason kyberturvallisuuden hallintakuilu",
+      "en": "Group & Subsidiary Cybersecurity Governance Fragmentation"
+    },
+    "description": {
+      "fi": "Emoyhtiön kyberturvastandardit eivät ulotu tuoreisiin yritysostoihin tai autonomisiin tytäryhtiöihin, joiden jaetut verkkoyhteydet ja identiteetit avaavat heikoimman lenkin kautta reitin konsernin kriittiseen infraan.",
+      "en": "Parent-level security controls fail to extend to newly acquired or autonomous subsidiaries connected via shared networks and directories, turning unhardened affiliates into intrusion beachheads."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3016,
+    "category": "NIS2 Governance, Scope & Accountability",
+    "category_name": {
+      "fi": "NIS2 Hallinto, soveltamisala ja johdon vastuu",
+      "en": "NIS2 Governance, Scope & Accountability"
+    },
+    "title": {
+      "fi": "Rajat ylittävän päätoimipaikan ja toimivallan (Art. 26) epäselvyys",
+      "en": "Cross-Border Main Establishment & Jurisdiction Ambiguity"
+    },
+    "description": {
+      "fi": "Useassa EU-jäsenvaltiossa toimiva digitaalinen tai kriittinen palveluntarjoaja ei ole määrittänyt Art. 26:n mukaista päätoimipaikkaa eikä kansallisia yhteyspisteitä, viivästyttäen valvonta- ja poikkeamaprosesseja.",
+      "en": "Cross-border digital infrastructure providers fail to determine their Article 26 main establishment or EU representative, causing conflicting national filings and missed regulatory deadlines."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3017,
+    "category": "NIS2 Governance, Scope & Accountability",
+    "category_name": {
+      "fi": "NIS2 Hallinto, soveltamisala ja johdon vastuu",
+      "en": "NIS2 Governance, Scope & Accountability"
+    },
+    "title": {
+      "fi": "Peruskyberhygienian ja roolikohtaisen koulutuksen puute",
+      "en": "Basic Cyber Hygiene & Role-Specific Training Deficit"
+    },
+    "description": {
+      "fi": "Henkilöstöltä, kehittäjiltä ja OT-operaattoreilta puuttuu säännöllinen roolikohtainen kyberhygieniakoulutus, jolloin varjo-IT, turvattomat tiedonsiirrot ja heikot salasanakäytännöt yleistyvät (Art. 21(2)(g)).",
+      "en": "General staff, developers, and OT operators lack recurring role-specific cyber hygiene training mandated by Art. 21(2)(g), fueling shadow IT, unsafe file sharing, and avoidable configuration mistakes."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3018,
+    "category": "NIS2 Governance, Scope & Accountability",
+    "category_name": {
+      "fi": "NIS2 Hallinto, soveltamisala ja johdon vastuu",
+      "en": "NIS2 Governance, Scope & Accountability"
+    },
+    "title": {
+      "fi": "Henkilöstöturvallisuuden, taustaselvitysten ja työsuhteen päättymisprosessin aukot",
+      "en": "HR Security, Vetting & Offboarding Access Revocation Gaps"
+    },
+    "description": {
+      "fi": "Kriittisten tehtävien taustaselvitykset puuttuvat, eikä työsuhteen tai roolin päättyessä katkaista viipymättä VPN-, pilvi-, API- ja fyysisiä kulkuoikeuksia, mikä jättää sisäpiiri- ja käytöstä poistamattomien tilien riskin auki (Art. 21(2)(i), 2024/2690).",
+      "en": "Sensitive roles lack security vetting and offboarding workflows fail to promptly revoke SSO, VPN, SSH, and physical badge access on departure, leaving insider threats and orphaned credentials active (2024/2690)."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3019,
+    "category": "NIS2 Risk Analysis, Assets & Secure Lifecycle",
+    "category_name": {
+      "fi": "NIS2 Riskianalyysi, omaisuudenhallinta ja elinkaari",
+      "en": "NIS2 Risk Analysis, Assets & Secure Lifecycle"
+    },
+    "title": {
+      "fi": "Vanhentunut tai kapea all-hazards-kyberriskianalyysi",
+      "en": "Outdated or Narrow All-Hazards Cybersecurity Risk Analysis"
+    },
+    "description": {
+      "fi": "Riskiarvio ei noudata kaikki vaarat kattavaa (all-hazards) lähestymistapaa eikä sitä päivitetä järjestelmien tai uhkakuvan muuttuessa, jolloin kriittiset uhat jäävät ilman hallintatoimia (Art. 21(2)(a), 2024/2690).",
+      "en": "The risk analysis omits physical, environmental, or supply-chain hazards and is never refreshed after major migrations or threat shifts, leaving high-impact exposures unmitigated (Art. 21(2)(a))."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3020,
+    "category": "NIS2 Risk Analysis, Assets & Secure Lifecycle",
+    "category_name": {
+      "fi": "NIS2 Riskianalyysi, omaisuudenhallinta ja elinkaari",
+      "en": "NIS2 Risk Analysis, Assets & Secure Lifecycle"
+    },
+    "title": {
+      "fi": "Puuttuva IT/OT-omaisuusluettelo ja kriittisyysluokittelu",
+      "en": "Missing IT/OT Asset Inventory & Criticality Classification"
+    },
+    "description": {
+      "fi": "Organisaatiolta puuttuu ajantasainen luettelo verkko- ja tietojärjestelmistä, pilviresursseista, OT-laitteista ja tietovarannoista omistajineen, estäen haavoittuvuuksien paikantamisen ja riskien suojaamisen (2024/2690).",
+      "en": "Without an accurate inventory of servers, cloud workloads, OT devices, SaaS apps, and data classifications with named owners, teams cannot protect unknown assets or scope zero-day exposure (2024/2690)."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3021,
+    "category": "NIS2 Risk Analysis, Assets & Secure Lifecycle",
+    "category_name": {
+      "fi": "NIS2 Riskianalyysi, omaisuudenhallinta ja elinkaari",
+      "en": "NIS2 Risk Analysis, Assets & Secure Lifecycle"
+    },
+    "title": {
+      "fi": "Turvallisuusvaatimusten puute järjestelmien hankinnassa ja kilpailutuksessa",
+      "en": "Missing Security Requirements in ICT Acquisition & Procurement"
+    },
+    "description": {
+      "fi": "Uusia verkko- ja tietojärjestelmiä tai OT-laitteita hankitaan ilman pakollisia tietoturvakriteerejä (esim. salaus, lokitus, paikkausvelvoite, kovennus), jolloin korjauskelvottomat heikkoudet lukittuvat vuosiksi (Art. 21(2)(e)).",
+      "en": "New IT platforms or industrial devices are procured without binding security specifications for authentication, logging, and update lifecycles, locking insecure technology into critical operations (Art. 21(2)(e))."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3022,
+    "category": "NIS2 Risk Analysis, Assets & Secure Lifecycle",
+    "category_name": {
+      "fi": "NIS2 Riskianalyysi, omaisuudenhallinta ja elinkaari",
+      "en": "NIS2 Risk Analysis, Assets & Secure Lifecycle"
+    },
+    "title": {
+      "fi": "Turvallisen ohjelmistokehityksen (Secure SDLC) ja testauksen puute",
+      "en": "Insecure Software Development Lifecycle (SDLC) & Missing SAST/DAST"
+    },
+    "description": {
+      "fi": "Omasta tai alihankitusta ohjelmistokehityksestä puuttuvat turvallinen suunnittelu, koodikatselmoinnit, automatisoitu SAST/DAST-tarkistus ja kehitys-/tuotantoympäristöjen eriyttäminen (Art. 21(2)(e), 2024/2690).",
+      "en": "Internal and contracted development pipelines omit threat modeling, peer code review, automated SAST/DAST gates, and strict separation of dev, test, and production environments (2024/2690)."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3023,
+    "category": "NIS2 Risk Analysis, Assets & Secure Lifecycle",
+    "category_name": {
+      "fi": "NIS2 Riskianalyysi, omaisuudenhallinta ja elinkaari",
+      "en": "NIS2 Risk Analysis, Assets & Secure Lifecycle"
+    },
+    "title": {
+      "fi": "Hallitsematon muutoksenhallinta ja konfiguraation poikkeaminen",
+      "en": "Uncontrolled Change Management & Configuration Drift"
+    },
+    "description": {
+      "fi": "Palomuureihin, palvelimiin ja pilvialustoihin tehdään dokumentoimattomia muutoksia ilman kovennuspohjaa (hardening baseline) ja muutoshallintaa, avaten vahingossa kriittisiä palveluita julkiseen verkkoon (2024/2690).",
+      "en": "Undocumented ad-hoc changes to firewalls, hosts, and cloud configurations diverge from hardened baselines without review or rollback plans, inadvertently exposing internal services to attackers (2024/2690)."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3024,
+    "category": "NIS2 Risk Analysis, Assets & Secure Lifecycle",
+    "category_name": {
+      "fi": "NIS2 Riskianalyysi, omaisuudenhallinta ja elinkaari",
+      "en": "NIS2 Risk Analysis, Assets & Secure Lifecycle"
+    },
+    "title": {
+      "fi": "Haavoittuvuuksien hallinnan ja kriittisten tietoturvapäivitysten viiveet",
+      "en": "Vulnerability Handling Backlog & Critical Patch Delays"
+    },
+    "description": {
+      "fi": "Julkisten VPN-laitteiden, verkkopalvelinten ja sovelluskirjastojen kriittisiä haavoittuvuuksia ei priorisoida riskiperusteisesti eikä paikata määräajassa, tarjoten helpon sisäänpääsyn kiristysohjelmaryhmille (Art. 21(2)(e)).",
+      "en": "Actively exploited CVEs on perimeter VPNs, edge gateways, and core servers sit unpatched beyond risk-based SLAs without compensating controls, inviting automated ransomware intrusion (Art. 21(2)(e))."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3025,
+    "category": "NIS2 Risk Analysis, Assets & Secure Lifecycle",
+    "category_name": {
+      "fi": "NIS2 Riskianalyysi, omaisuudenhallinta ja elinkaari",
+      "en": "NIS2 Risk Analysis, Assets & Secure Lifecycle"
+    },
+    "title": {
+      "fi": "Tuen piiristä poistuneet (EOL/EOS) kriittiset järjestelmät ilman kompensoivia suojia",
+      "en": "Unsupported End-of-Life (EOL/EOS) Systems Without Isolation"
+    },
+    "description": {
+      "fi": "Kriittinen infrastruktuuri tukeutuu käyttöjärjestelmiin tai teollisuuslaitteisiin, joihin valmistaja ei enää julkaise tietoturvapäivityksiä, ilman verkon eristystä, virtuaalipaikkausta ja korvaussuunnitelmaa (2024/2690).",
+      "en": "Essential operations rely on end-of-support OS versions or legacy controllers that no longer receive security patches, lacking strict network isolation, virtual patching, or funded replacement plans."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3026,
+    "category": "NIS2 Risk Analysis, Assets & Secure Lifecycle",
+    "category_name": {
+      "fi": "NIS2 Riskianalyysi, omaisuudenhallinta ja elinkaari",
+      "en": "NIS2 Risk Analysis, Assets & Secure Lifecycle"
+    },
+    "title": {
+      "fi": "Riskienhallinnan vaikuttavuuden arvioinnin ja tietoturvatestauksen puute",
+      "en": "Missing Security Control Effectiveness Audits & Penetration Testing"
+    },
+    "description": {
+      "fi": "Kyberturvatoimien todellista toimivuutta ei todenneta säännöllisillä riippumattomilla auditoinneilla, haavoittuvuusskannauksilla ja tunkeutumistesteillä, rikkoen Art. 21(2)(f) -vaatimusta.",
+      "en": "Organizations assume documented controls work without conducting periodic independent audits, vulnerability scans, or penetration tests to verify real-world effectiveness under Article 21(2)(f)."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3027,
+    "category": "NIS2 Risk Analysis, Assets & Secure Lifecycle",
+    "category_name": {
+      "fi": "NIS2 Riskianalyysi, omaisuudenhallinta ja elinkaari",
+      "en": "NIS2 Risk Analysis, Assets & Secure Lifecycle"
+    },
+    "title": {
+      "fi": "Auditointi- ja testihavaintojen korjausseurannan pettäminen",
+      "en": "Unresolved Audit & Security Test Remediation Tracking"
+    },
+    "description": {
+      "fi": "Sisäisissä tarkastuksissa, tunkeutumistesteissä ja poikkeamissa löydetyt puutteet jäävät avoimiksi ilman aikataulutettua korjausseurantaa ja johdon kuittausta, mikä johtaa toistuviin poikkeamiin ja viranomaishuomautuksiin.",
+      "en": "High-risk findings from audits and penetration tests lack tracked remediation deadlines, owner accountability, and re-verification, leaving known weaknesses open until an incident or inspection."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3028,
+    "category": "NIS2 Supply Chain & Third-Party Security",
+    "category_name": {
+      "fi": "NIS2 Toimitusketjun ja toimittajien turvallisuus",
+      "en": "NIS2 Supply Chain & Third-Party Security"
+    },
+    "title": {
+      "fi": "Ketjutetun alihankinnan (N-Tier) sokeat pisteet ja ketjuuntuvat murrot",
+      "en": "N-Tier Sub-Supplier Visibility Gaps & Cascading Breaches"
+    },
+    "description": {
+      "fi": "Suora toimittaja käyttää kriittisissä komponenteissa alihankkijoita ilman tilaajan tietoa tai hyväksyntää, jolloin alihankkijan tietomurto tai häiriö heijastuu suoraan kriittiseen infrastruktuuriin (Art. 21(2)(d)).",
+      "en": "Direct suppliers rely on undisclosed sub-processors and fourth-party vendors for critical service elements, exposing the essential entity to cascading breaches and unmapped operational dependencies."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3029,
+    "category": "NIS2 Supply Chain & Third-Party Security",
+    "category_name": {
+      "fi": "NIS2 Toimitusketjun ja toimittajien turvallisuus",
+      "en": "NIS2 Supply Chain & Third-Party Security"
+    },
+    "title": {
+      "fi": "Hallinnoitujen palvelujen tarjoajan (MSP/MSSP) laajaoikeuksisen yhteyden murto",
+      "en": "Managed Service Provider (MSP/MSSP) Privileged Channel Breach"
+    },
+    "description": {
+      "fi": "Ulkoistetulla konesali-, verkko- tai SOC-kumppanilla on pysyvät laajat hallintaoikeudet ympäristöön ilman asiakaskohtaista eristystä ja erillistä todennusta, jolloin MSP-murto vaarantaa koko ympäristön kerralla.",
+      "en": "Managed service or security providers hold persistent broad administrative privileges without tenant isolation or step-up authentication, letting an MSP breach propagate straight into critical assets."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3030,
+    "category": "NIS2 Supply Chain & Third-Party Security",
+    "category_name": {
+      "fi": "NIS2 Toimitusketjun ja toimittajien turvallisuus",
+      "en": "NIS2 Supply Chain & Third-Party Security"
+    },
+    "title": {
+      "fi": "Pilvi- ja SaaS-toimittajan jaetun vastuun väärinymmärrys",
+      "en": "Cloud & SaaS Shared Responsibility Boundary Blindspot"
+    },
+    "description": {
+      "fi": "Organisaatio olettaa pilvi- tai SaaS-toimittajan vastaavan myös identiteeteistä, lokituksesta, varmuuskopioinnista ja konfiguraatioturvasta, jättäen asiakkaan vastuualueet suojaamatta ja valvomatta (2024/2690).",
+      "en": "Teams assume a certified cloud or SaaS provider handles IAM, logging, backups, and tenant hardening automatically, leaving customer-owned responsibility layers exposed and unmonitored."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3031,
+    "category": "NIS2 Supply Chain & Third-Party Security",
+    "category_name": {
+      "fi": "NIS2 Toimitusketjun ja toimittajien turvallisuus",
+      "en": "NIS2 Supply Chain & Third-Party Security"
+    },
+    "title": {
+      "fi": "Laitteisto-, piiri- ja firmware-toimitusketjun vaarantuminen",
+      "en": "Hardware, Component & Firmware Supply Chain Compromise"
+    },
+    "description": {
+      "fi": "Verkkolaitteiden, palvelinten tai teollisuusohjainten alkuperää, valmistajariskejä ja laiteohjelmistojen allekirjoituksia ei varmenneta, altistaen kriittisen infran piilotetuille laitteistotakaoville (Art. 21(2)(d), 22).",
+      "en": "Network appliances, servers, and industrial controllers are deployed without verifying hardware provenance, geopolitical supplier risk, or signed firmware integrity, risking embedded backdoors."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3032,
+    "category": "NIS2 Supply Chain & Third-Party Security",
+    "category_name": {
+      "fi": "NIS2 Toimitusketjun ja toimittajien turvallisuus",
+      "en": "NIS2 Supply Chain & Third-Party Security"
+    },
+    "title": {
+      "fi": "Ohjelmistotoimitusketjun, SBOM:in ja päivityskanavan peukalointi",
+      "en": "Software Supply Chain, SBOM & Update Channel Compromise"
+    },
+    "description": {
+      "fi": "Kriittisten sovellusten avoimen lähdekoodin komponentteja (SBOM) ei seurata eikä toimittajien päivityspakettien allekirjoituksia ja eheyttä tarkisteta, jolloin saastunut päivitys leviää koko verkkoon (Art. 21(2)(d–e)).",
+      "en": "Missing SBOM inventories and unverified vendor update packages allow tampered software builds or compromised open-source dependencies to distribute malware across critical systems."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3033,
+    "category": "NIS2 Supply Chain & Third-Party Security",
+    "category_name": {
+      "fi": "NIS2 Toimitusketjun ja toimittajien turvallisuus",
+      "en": "NIS2 Supply Chain & Third-Party Security"
+    },
+    "title": {
+      "fi": "EU:n koordinoitujen toimitusketjun riskiarviointien (Art. 22) sivuuttaminen",
+      "en": "Ignored EU Coordinated Supply Chain Risk Assessments (Art. 22)"
+    },
+    "description": {
+      "fi": "Hankinta- ja arkkitehtuuripäätöksissä ei huomioida EU:n NIS-yhteistyöryhmän koordinoituja riskiarviointeja (esim. 5G, pilvi, avainkomponentit), altistaen organisaation korkean riskin toimittajille ja pakkovaihdoille.",
+      "en": "Procurement ignores EU-level coordinated supply-chain risk assessments under Article 22 covering critical ICT components, exposing the organization to high-risk vendors and costly forced replacements."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3034,
+    "category": "NIS2 Supply Chain & Third-Party Security",
+    "category_name": {
+      "fi": "NIS2 Toimitusketjun ja toimittajien turvallisuus",
+      "en": "NIS2 Supply Chain & Third-Party Security"
+    },
+    "title": {
+      "fi": "Tietoturva-, auditointi- ja poikkeamaehtojen puute toimittajasopimuksissa",
+      "en": "Missing Security, Audit & Breach Notification Clauses in Contracts"
+    },
+    "description": {
+      "fi": "Toimittajasopimuksista puuttuvat sitovat tietoturvavaatimukset, oikeus auditointiin, alihankkijoiden ilmoitusvelvoite ja nopea tietomurtoilmoitus, estäen NIS2-vaatimusten läpiviennin toimitusketjuun (2024/2690).",
+      "en": "Supplier agreements omit enforceable cybersecurity baselines, audit rights, sub-processor disclosure, and rapid breach-notification SLAs, making NIS2 supply-chain obligations legally unenforceable."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3035,
+    "category": "NIS2 Access, Cryptography & Network/OT Defense",
+    "category_name": {
+      "fi": "NIS2 Pääsynhallinta, salaus ja verkko-/OT-puolustus",
+      "en": "NIS2 Access, Cryptography & Network/OT Defense"
+    },
+    "title": {
+      "fi": "Hallitsemattomat pääkäyttäjäoikeudet (PAM) ja vähimpien oikeuksien puute",
+      "en": "Unmanaged Privileged Access (PAM) & Excessive Standing Rights"
+    },
+    "description": {
+      "fi": "Ylläpitäjillä ja palvelutileillä on pysyvät laajat oikeudet ilman PAM-holvia, istuntotallennusta, ajallista rajausta (JIT) ja säännöllistä katselmointia, mikä suurentaa jokaisen tilimurron vaikutusaluetta (Art. 21(2)(i)).",
+      "en": "Administrators and service accounts hold permanent standing privileges without PAM vaulting, session recording, or periodic access reviews, amplifying blast radius from any compromised account (2024/2690)."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3036,
+    "category": "NIS2 Access, Cryptography & Network/OT Defense",
+    "category_name": {
+      "fi": "NIS2 Pääsynhallinta, salaus ja verkko-/OT-puolustus",
+      "en": "NIS2 Access, Cryptography & Network/OT Defense"
+    },
+    "title": {
+      "fi": "Toimittajien valvomattomat etähuoltoyhteydet OT- ja ydinjärjestelmiin",
+      "en": "Uncontrolled Third-Party Remote Maintenance to OT & Core Systems"
+    },
+    "description": {
+      "fi": "Laitetoimittajilla on aina auki olevia VPN-yhteyksiä tai jaettuja etätyöpöytätunnuksia suoraan tuotanto- ja OT-verkkoon ilman tapauskohtaista hyväksyntää, MFA:ta ja istuntovalvontaa (2024/2690).",
+      "en": "Equipment vendors maintain always-on VPNs or shared remote-desktop logins straight into production and OT networks without per-session approval, MFA, or real-time monitoring."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3037,
+    "category": "NIS2 Access, Cryptography & Network/OT Defense",
+    "category_name": {
+      "fi": "NIS2 Pääsynhallinta, salaus ja verkko-/OT-puolustus",
+      "en": "NIS2 Access, Cryptography & Network/OT Defense"
+    },
+    "title": {
+      "fi": "Avainten elinkaaren, varmenteiden vanhenemisen ja kryptoagiliteetin puute",
+      "en": "Key Lifecycle, Certificate Expiry & Crypto-Agility Gaps"
+    },
+    "description": {
+      "fi": "Kriittiseltä infrastruktuurilta puuttuu keskitetty avainten kierrätys, PKI-varmenteiden automaattinen uusinta ja suunnitelma vanhenevien algoritmien korvaamiseksi, altistaen palvelut äkillisille katkoille ja murroille (Art. 21(2)(h)).",
+      "en": "Missing automated key rotation, PKI certificate lifecycle management, and crypto-agility plans expose essential infrastructure to sudden certificate-expiry outages and harvest-now-decrypt-later threats."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3038,
+    "category": "NIS2 Access, Cryptography & Network/OT Defense",
+    "category_name": {
+      "fi": "NIS2 Pääsynhallinta, salaus ja verkko-/OT-puolustus",
+      "en": "NIS2 Access, Cryptography & Network/OT Defense"
+    },
+    "title": {
+      "fi": "Suojaamaton DNS, BGP-reititys ja reunalaitteiden konfigurointivirheet",
+      "en": "Unprotected DNS, Routing Security (BGP/DNSSEC) & Edge Exposure"
+    },
+    "description": {
+      "fi": "Kriittisten verkkotunnusten DNSSEC-, SPF/DKIM/DMARC- ja BGP/RPKI-suojaukset puuttuvat tai reunalaitteissa on tarpeettomasti auki olevia hallintaportteja, mahdollistaen liikenteen kaappauksen ja verkkotunnusväärennökset.",
+      "en": "Missing DNSSEC, email authentication, BGP/RPKI protections, or exposed edge management ports enable traffic hijacking, domain spoofing, and perimeter takeover of critical digital infrastructure."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3039,
+    "category": "NIS2 Access, Cryptography & Network/OT Defense",
+    "category_name": {
+      "fi": "NIS2 Pääsynhallinta, salaus ja verkko-/OT-puolustus",
+      "en": "NIS2 Access, Cryptography & Network/OT Defense"
+    },
+    "title": {
+      "fi": "Koventamattomat päätelaitteet, EDR:n puute ja luvattomat laitteet verkossa",
+      "en": "Unhardened Endpoints, Missing EDR & Unmanaged Rogue Devices"
+    },
+    "description": {
+      "fi": "Työasemilta ja palvelimilta puuttuvat keskitetty EDR-suojaus, levysalaus ja verkkoonpääsyn valvonta (NAC), jolloin luvaton laite tai saastunut kannettava avaa pysyvän sillan sisäverkkoon (2024/2690).",
+      "en": "Workstations and servers lack endpoint detection and response (EDR), full-disk encryption, and network access control (NAC), letting unmanaged devices or infected laptops bridge directly into core networks."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3040,
+    "category": "NIS2 Access, Cryptography & Network/OT Defense",
+    "category_name": {
+      "fi": "NIS2 Pääsynhallinta, salaus ja verkko-/OT-puolustus",
+      "en": "NIS2 Access, Cryptography & Network/OT Defense"
+    },
+    "title": {
+      "fi": "Suojaamaton ääni-, video- ja tekstiviestintä organisaatiossa",
+      "en": "Unsecured Internal Voice, Video & Text Communications"
+    },
+    "description": {
+      "fi": "Arkaluonteista operatiivista ja turvallisuuskriittistä tietoa vaihdetaan suojaamattomissa kuluttajille tarkoitetuissa viestisovelluksissa tai salaamattomissa puheluissa ilman päästä päähän -suojausta ja pääsynhallintaa (Art. 21(2)(j)).",
+      "en": "Sensitive operational and security discussions occur over consumer messaging apps or unencrypted voice channels rather than vetted, secured voice, video, and text communications required by Art. 21(2)(j)."
+    },
+    "image_url": "/card_assets/images/preset_nis2_gov.webp"
+  },
+  {
+    "id": 3041,
+    "category": "NIS2 Incident Detection, Handling & Reporting",
+    "category_name": {
+      "fi": "NIS2 Poikkeamien havainnointi, käsittely ja ilmoitukset",
+      "en": "NIS2 Incident Detection, Handling & Reporting"
+    },
+    "title": {
+      "fi": "Keskitetyn lokituksen ja poikkeamien 24/7-havainnoinnin (SIEM/SOC) puute",
+      "en": "Missing Centralized Logging, SIEM & 24/7 Anomaly Detection"
+    },
+    "description": {
+      "fi": "Verkkolaitteiden, identiteettihallinnan, pilvipalvelujen ja OT-järjestelmien lokeja ei kerätä keskitetysti eikä valvota jatkuvasti, jolloin tunkeutuminen havaitaan vasta kiristysohjelman lauetessa (Art. 21(2)(b), 2024/2690).",
+      "en": "Logs across identity providers, cloud workloads, network gateways, and OT assets are not aggregated into continuous SIEM/SOC monitoring, delaying intrusion detection until ransomware detonates."
+    },
+    "image_url": "/card_assets/images/preset_nis2_continuity.webp"
+  },
+  {
+    "id": 3042,
+    "category": "NIS2 Incident Detection, Handling & Reporting",
+    "category_name": {
+      "fi": "NIS2 Poikkeamien havainnointi, käsittely ja ilmoitukset",
+      "en": "NIS2 Incident Detection, Handling & Reporting"
+    },
+    "title": {
+      "fi": "Merkittävän poikkeaman kynnysarvojen (2024/2690) tunnistamisvaikeus",
+      "en": "Failure to Identify Significant Incident Reporting Thresholds"
+    },
+    "description": {
+      "fi": "Poikkeamatiimiltä puuttuvat selkeät kriteerit NIS2 Art. 23(3):n ja asetuksen (EU) 2024/2690 merkittävyyskynnyksille (esim. käyttökatkon kesto, käyttäjämäärä, taloudellinen tappio), johtaen aliraportointiin.",
+      "en": "Responders lack operationalized materiality criteria aligned with Article 23(3) and Regulation (EU) 2024/2690 thresholds (downtime, affected users, financial loss, recurring incidents), causing unlawful under-reporting."
+    },
+    "image_url": "/card_assets/images/preset_nis2_continuity.webp"
+  },
+  {
+    "id": 3043,
+    "category": "NIS2 Incident Detection, Handling & Reporting",
+    "category_name": {
+      "fi": "NIS2 Poikkeamien havainnointi, käsittely ja ilmoitukset",
+      "en": "NIS2 Incident Detection, Handling & Reporting"
+    },
+    "title": {
+      "fi": "72 tunnin varsinaisen poikkeamailmoituksen ja tilannearvion viivästyminen",
+      "en": "Missed 72-Hour Formal Incident Notification & Impact Assessment"
+    },
+    "description": {
+      "fi": "Varhaisvaroituksen jälkeen tutkinta ei tuota 72 tunnissa vaadittua alustavaa arviota poikkeaman vakavuudesta, vaikutuksista ja hyökkäysindikaattoreista (IoC) CSIRT-viranomaiselle (Art. 23(4)(b)).",
+      "en": "After submitting an early warning, slow investigation causes the entity to miss the statutory 72-hour incident notification deadline requiring initial severity, impact, and indicators of compromise (Art. 23(4)(b))."
+    },
+    "image_url": "/card_assets/images/preset_nis2_continuity.webp"
+  },
+  {
+    "id": 3044,
+    "category": "NIS2 Incident Detection, Handling & Reporting",
+    "category_name": {
+      "fi": "NIS2 Poikkeamien havainnointi, käsittely ja ilmoitukset",
+      "en": "NIS2 Incident Detection, Handling & Reporting"
+    },
+    "title": {
+      "fi": "Kuukauden loppuraportin ja juurisyyanalyysin laiminlyönti",
+      "en": "Missed 1-Month Final Report & Incomplete Root-Cause Analysis"
+    },
+    "description": {
+      "fi": "Järjestelmien palautumisen jälkeen lakisääteinen 1 kuukauden loppuraportti (tai edistymisraportti käynnissä olevasta poikkeamasta) jää toimittamatta tai siitä puuttuvat juurisyy, lieventämistoimet ja rajat ylittävät vaikutukset (Art. 23(4)(d)).",
+      "en": "Following recovery, teams miss the one-month final report (or progress report for ongoing incidents) or fail to document root cause, applied mitigations, and cross-border impact under Article 23(4)(d)."
+    },
+    "image_url": "/card_assets/images/preset_nis2_continuity.webp"
+  },
+  {
+    "id": 3045,
+    "category": "NIS2 Incident Detection, Handling & Reporting",
+    "category_name": {
+      "fi": "NIS2 Poikkeamien havainnointi, käsittely ja ilmoitukset",
+      "en": "NIS2 Incident Detection, Handling & Reporting"
+    },
+    "title": {
+      "fi": "Palvelun vastaanottajille ja asiakkaille tiedottamisen epäonnistuminen",
+      "en": "Failure to Notify Affected Service Recipients & Customers"
+    },
+    "description": {
+      "fi": "Organisaatio ei tiedota viipymättä merkittävästä poikkeamasta tai merkittävästä kyberuhasta palvelujensa vastaanottajille suojautumisohjeineen, rikkoen Art. 23(1–2) -velvoitetta ja altistaen asiakkaat jatkohyökkäyksille.",
+      "en": "Failure to notify affected service recipients without undue delay about significant incidents or cyber threats—including actionable protective steps—violates Art. 23(1–2) and leaves downstream customers exposed."
+    },
+    "image_url": "/card_assets/images/preset_nis2_continuity.webp"
+  },
+  {
+    "id": 3046,
+    "category": "NIS2 Incident Detection, Handling & Reporting",
+    "category_name": {
+      "fi": "NIS2 Poikkeamien havainnointi, käsittely ja ilmoitukset",
+      "en": "NIS2 Incident Detection, Handling & Reporting"
+    },
+    "title": {
+      "fi": "Poikkeamankäsittelyn toimintaohjeiden (runbook), roolien ja eristysvalmiuden puute",
+      "en": "Missing Incident Response Playbooks, Roles & Containment Readiness"
+    },
+    "description": {
+      "fi": "Hyökkäyksen alkaessa kukaan ei tiedä, kenellä on valtuus eristää verkko-osia, katkaista liittymiä tai pysäyttää tuotantopalvelu, jolloin viivyttely antaa haittaohjelman levitä koko organisaatioon (Art. 21(2)(b)).",
+      "en": "When an intrusion starts, missing incident playbooks and unclear containment authority delay isolating infected hosts or severing links, allowing malware to spread unchecked across critical systems."
+    },
+    "image_url": "/card_assets/images/preset_nis2_continuity.webp"
+  },
+  {
+    "id": 3047,
+    "category": "NIS2 Incident Detection, Handling & Reporting",
+    "category_name": {
+      "fi": "NIS2 Poikkeamien havainnointi, käsittely ja ilmoitukset",
+      "en": "NIS2 Incident Detection, Handling & Reporting"
+    },
+    "title": {
+      "fi": "Lokien manipulointi ja forensisen todistusaineiston tuhoutuminen",
+      "en": "Log Tampering & Forensic Evidence Destruction During Response"
+    },
+    "description": {
+      "fi": "Lokeja ei suojata muuttumattomalla säilytyksellä ja reagointitiimi asentaa saastuneet palvelimet uudelleen ottamatta muisti- ja levyvedoksia, mikä estää murron alkuperän, laajuuden ja tietovuodon todentamisen (2024/2690).",
+      "en": "Logs lack write-once protection and rushed re-imaging wipes volatile memory and disk artifacts before forensic capture, making it impossible to determine intrusion vectors or reportable data exfiltration."
+    },
+    "image_url": "/card_assets/images/preset_nis2_continuity.webp"
+  },
+  {
+    "id": 3048,
+    "category": "NIS2 Incident Detection, Handling & Reporting",
+    "category_name": {
+      "fi": "NIS2 Poikkeamien havainnointi, käsittely ja ilmoitukset",
+      "en": "NIS2 Incident Detection, Handling & Reporting"
+    },
+    "title": {
+      "fi": "Toimittajan häiriöilmoituksen viive rikkoo oman 24 h -ilmoitusikkunan",
+      "en": "Delayed Vendor Breach Disclosure Breaking Internal 24h Window"
+    },
+    "description": {
+      "fi": "Kriittinen pilvi-, SaaS- tai ylläpitokumppani ilmoittaa omaan ympäristöönsä kohdistuneesta tietomurrosta vasta päivien kuluttua tai epämääräisen tukitiketin kautta, kaataen tilaajan lakisääteisen raportointiketjun.",
+      "en": "A critical vendor reports an upstream security breach days late or buried in routine support tickets without structured escalation, causing the regulated entity to miss statutory CSIRT deadlines."
+    },
+    "image_url": "/card_assets/images/preset_nis2_continuity.webp"
+  },
+  {
+    "id": 3049,
+    "category": "NIS2 Incident Detection, Handling & Reporting",
+    "category_name": {
+      "fi": "NIS2 Poikkeamien havainnointi, käsittely ja ilmoitukset",
+      "en": "NIS2 Incident Detection, Handling & Reporting"
+    },
+    "title": {
+      "fi": "Koordinoimaton moniviranomais- ja rajat ylittävä poikkeamaraportointi",
+      "en": "Uncoordinated Cross-Border & Multi-Regulator Incident Reporting"
+    },
+    "description": {
+      "fi": "Laaja tietomurto laukaisee samanaikaisesti NIS2 CSIRT-, GDPR-tietosuojaviranomais- ja sektorikohtaiset ilmoitusvelvoitteet useassa EU-maassa, mutta sisäisen koordinoinnin puute johtaa ristiriitaisiin tai myöhästyneisiin ilmoituksiin.",
+      "en": "A major breach triggers overlapping NIS2 CSIRT, GDPR DPA, and sectoral reporting duties across EU member states without coordinated legal/technical workflows, producing contradictory or late notifications."
+    },
+    "image_url": "/card_assets/images/preset_nis2_continuity.webp"
+  },
+  {
+    "id": 3050,
+    "category": "NIS2 Business Continuity, Physical & Crisis Resilience",
+    "category_name": {
+      "fi": "NIS2 Jatkuvuus, fyysinen turva ja kriisinhallinta",
+      "en": "NIS2 Business Continuity, Physical & Crisis Resilience"
+    },
+    "title": {
+      "fi": "Epärealistiset RTO/RPO-tavoitteet ja testaamattomat toipumissuunnitelmat",
+      "en": "Unrealistic RTO/RPO Targets & Untested Disaster Recovery Plans"
+    },
+    "description": {
+      "fi": "Jatkuvuussuunnitelmaan kirjatut toipumisajat eivät perustu todellisiin riippuvuuksiin (AD, DNS, PKI, pilviyhteydet) eikä kylmäkäynnistystä ole harjoiteltu, jolloin toipuminen venyy tunneista viikkoihin (Art. 21(2)(c)).",
+      "en": "Documented RTO/RPO targets ignore foundational recovery dependencies such as identity directories, DNS, and PKI, causing untested disaster recovery plans to stall from hours into weeks during a major outage."
+    },
+    "image_url": "/card_assets/images/preset_nis2_continuity.webp"
+  },
+  {
+    "id": 3051,
+    "category": "NIS2 Business Continuity, Physical & Crisis Resilience",
+    "category_name": {
+      "fi": "NIS2 Jatkuvuus, fyysinen turva ja kriisinhallinta",
+      "en": "NIS2 Business Continuity, Physical & Crisis Resilience"
+    },
+    "title": {
+      "fi": "Manuaalisten ja alennetun palvelutason (Degraded Mode) varamenettelyjen puute",
+      "en": "Missing Manual Fallback & Degraded-Mode Operating Procedures"
+    },
+    "description": {
+      "fi": "Digitaalisen ohjaus- tai asiointijärjestelmän kaatuessa henkilöstöllä ei ole dokumentoituja ja harjoiteltuja manuaalisia varamenettelyjä kriittisten ydintoimintojen ylläpitämiseksi palautuksen ajan (Art. 21(2)(c)).",
+      "en": "When digital dispatch, billing, or clinical platforms go offline, operational teams lack documented, rehearsed manual fallback or degraded-mode workflows to sustain essential societal services during recovery."
+    },
+    "image_url": "/card_assets/images/preset_nis2_continuity.webp"
+  },
+  {
+    "id": 3052,
+    "category": "NIS2 Business Continuity, Physical & Crisis Resilience",
+    "category_name": {
+      "fi": "NIS2 Jatkuvuus, fyysinen turva ja kriisinhallinta",
+      "en": "NIS2 Business Continuity, Physical & Crisis Resilience"
+    },
+    "title": {
+      "fi": "Fyysisen kulunvalvonnan pettäminen konesaleissa ja OT-laitetiloissa",
+      "en": "Physical Access Breaches in Data Centers & Critical OT Sites"
+    },
+    "description": {
+      "fi": "Palvelinhuoneiden, sähköasemien tai etäjakamoiden lukitus, vierailijakirjanpito, kameravalvonta tai murtohälytykset ovat puutteellisia, mikä altistaa kriittiset laitteet fyysiselle sabotaasille tai luvattomille vakoilulaitteille (2024/2690).",
+      "en": "Weak physical access controls, unescorted visitor access, or missing tamper alarms at server rooms and remote OT substations expose critical infrastructure to physical sabotage or rogue hardware implants."
+    },
+    "image_url": "/card_assets/images/preset_nis2_continuity.webp"
+  },
+  {
+    "id": 3053,
+    "category": "NIS2 Business Continuity, Physical & Crisis Resilience",
+    "category_name": {
+      "fi": "NIS2 Jatkuvuus, fyysinen turva ja kriisinhallinta",
+      "en": "NIS2 Business Continuity, Physical & Crisis Resilience"
+    },
+    "title": {
+      "fi": "Sähkönsyötön, jäähdytyksen, tietoliikenteen tai ympäristöolosuhteiden katkos",
+      "en": "Power, Cooling, Telecom & Environmental All-Hazards Outage"
+    },
+    "description": {
+      "fi": "Kriittinen konesali tai toimipiste nojaa yksittäiseen sähkö-, kuitu- tai jäähdytyslinjaan ja testaamattomaan varavoimaan, jolloin myrsky, tulipalo, vesivahinko tai kaapelirikko pysäyttää palvelut (all-hazards, 2024/2690).",
+      "en": "Critical facilities depend on single-path power, fiber, or cooling with untested backup generators, allowing storms, fires, floods, or physical cable cuts to halt essential operations (all-hazards)."
+    },
+    "image_url": "/card_assets/images/preset_nis2_continuity.webp"
+  },
+  {
+    "id": 3054,
+    "category": "NIS2 Business Continuity, Physical & Crisis Resilience",
+    "category_name": {
+      "fi": "NIS2 Jatkuvuus, fyysinen turva ja kriisinhallinta",
+      "en": "NIS2 Business Continuity, Physical & Crisis Resilience"
+    },
+    "title": {
+      "fi": "Kriisinhallintaharjoitusten puute sidosryhmien ja viranomaisten kanssa",
+      "en": "Lack of Joint Crisis Exercises with Stakeholders & Authorities"
+    },
+    "description": {
+      "fi": "Kriisijohtoryhmä ei harjoittele säännöllisesti realistisia kyber- ja hybridihäiriöskenaarioita (tabletop / live drill) avaintoimittajien ja viranomaisrajapintojen kanssa, jolloin päätöksenteko halvaantuu tosipaikassa (ISO 22301).",
+      "en": "Crisis leadership fails to conduct periodic realistic cyber-crisis exercises with IT/OT teams, critical suppliers, and authorities, leaving decision-making and escalation paralyzed during real emergencies."
+    },
+    "image_url": "/card_assets/images/preset_nis2_continuity.webp"
+  }
+]

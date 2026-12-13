@@ -1,0 +1,52 @@
+# ==============================================================================
+# Cutover: The SaaS Migration Threat Game - OpenTofu Variables Example
+# Copy to infra/terraform.tfvars (gitignored) and customize for your GCP project:
+#   cp infra/terraform.tfvars.example infra/terraform.tfvars
+# ==============================================================================
+
+# --- Core GCP Settings ---
+project_id   = "my-gcp-project-id"
+region       = "europe-north1" # EU data sovereignty (or us-central1 for GCS Always Free Tier)
+service_name = "cutover-saas-game"
+# bucket_name = "" # Optional globally unique GCS bucket name (auto-generated if empty)
+# artifact_registry_repo = "cutover"
+
+# --- Access Control ---
+# Public workshop mode (default):
+allow_unauthenticated       = true
+unauthenticated_access_mode = "invoker_iam_disabled" # Use "iam_all_users" if org policy permits allUsers
+
+# Organization-restricted mode (uncomment and set allow_unauthenticated = false):
+# allow_unauthenticated = false
+# invoker_members = [
+#   "domain:example.com",
+#   "group:secops@example.com",
+# ]
+# ingress = "INGRESS_TRAFFIC_ALL" # Or INGRESS_TRAFFIC_INTERNAL_ONLY / INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER
+
+# --- Privacy & Storage ---
+allow_server_sync   = false # true enables optional opt-in E2EE cloud sync per game
+default_server_sync = false # false enforces Zero-Knowledge mode by default
+game_ttl_days       = 7     # Automatic GCS lifecycle deletion after 7 days
+
+# --- Custom Domain & CORS (Optional) ---
+# custom_domain        = "threats.example.com"
+# cors_allowed_origins = "https://threats.example.com"
+
+# --- Cost & Budget Alert (Optional) ---
+# billing_account_id = "012345-6789AB-CDEF01"
+budget_amount_euros  = 5.0
+budget_currency_code = "EUR" # Match your billing account currency (e.g. EUR, USD, GBP)
+
+# --- Localization & Presets ---
+supported_languages = "en,fi" # Supported ISO codes (1-10, e.g. "en,fi,la")
+default_language    = ""      # Empty defaults to the first entry in supported_languages
+# enabled_presets   = "core,owasp_top10,owasp_llm,dora,nis2" # Empty enables all built-in presets
+
+# --- Rate Limiting & Hardening ---
+rate_limit_enabled       = true
+rate_limit_games_per_min = 10
+rate_limit_auth_per_min  = 20
+trusted_proxy_hops       = 1
+max_payload_bytes        = 262144 # 256 KB
+deletion_protection      = false  # Set true in long-lived production; false enables clean tofu destroy

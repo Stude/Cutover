@@ -1,0 +1,1082 @@
+[
+  {
+    "id": 1001,
+    "category": "Prompt, Context & Guardrail Attacks",
+    "category_name": {
+      "fi": "Kehote-, konteksti- ja turvasääntöhyökkäykset",
+      "en": "Prompt, Context & Guardrail Attacks",
+      "la": "Impetus Mandatorum, Contextus et Praesidiorum"
+    },
+    "title": {
+      "fi": "LLM01: Suora kehoteinjektio ja turvasääntöjen murto (Jailbreak)",
+      "en": "LLM01: Direct Prompt Injection & Guardrail Jailbreak",
+      "la": "LLM01: Iniectio Mandatorum Directa et Ruptura Praesidiorum"
+    },
+    "description": {
+      "fi": "Käyttäjä ohittaa kielimallin rooli- ja turvasäännöt suoraan muotoillulla kehotteella, pakottaen sovelluksen tuottamaan kiellettyä sisältöä tai suorittamaan luvattomia komentoja.",
+      "en": "An attacker crafts direct adversarial prompts that override system policies and safety guardrails, forcing the model to generate prohibited content or perform unauthorized operations.",
+      "la": "Oppugnator mandata directa malitiosa componit quae regulas systematis et praesidia securitatis superant, exemplar cogens ut materiam vetitam gignat aut actiones illicitas perficiat."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1002,
+    "category": "Data Privacy, RAG & Knowledge Security",
+    "category_name": {
+      "fi": "Tietosuoja, RAG ja tietopohjan turvallisuus",
+      "en": "Data Privacy, RAG & Knowledge Security",
+      "la": "Securitas Datorum, RAG et Scientiae"
+    },
+    "title": {
+      "fi": "LLM02: Herkän tiedon ja henkilötietojen vuotaminen vastauksissa",
+      "en": "LLM02: Sensitive Information & PII Disclosure in Responses",
+      "la": "LLM02: Patefactio Datorum Sensibilium et Personalium"
+    },
+    "description": {
+      "fi": "Kielimalli paljastaa vastauksissaan luottamuksellisia asiakastietoja, henkilötietoja, API-avaimia tai liikesalaisuuksia riittämättömän syöte- ja tulostesuodatuksen vuoksi.",
+      "en": "The model discloses confidential customer records, PII, API tokens, or proprietary business logic in generated responses due to missing input redaction and output DLP filtering.",
+      "la": "Exemplar in responsis suis tabulas clientium secretas, data personalia, tesseras API aut logicam propriam propter filtrationem et DLP deficientem detegit."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1003,
+    "category": "Agentic Execution, Tools & Output Safety",
+    "category_name": {
+      "fi": "Agenttien toimivaltuudet, työkalut ja tulosteturva",
+      "en": "Agentic Execution, Tools & Output Safety",
+      "la": "Exsecutio Agentium, Instrumenta et Securitas Exitus"
+    },
+    "title": {
+      "fi": "LLM03: Rajoittamaton agenttitoiminta (Excessive Agency)",
+      "en": "LLM03: Excessive Agency & Unchecked Destructive Actions",
+      "la": "LLM03: Potestas Nimia et Actiones Destructivae Sine Approbatione"
+    },
+    "description": {
+      "fi": "Autonomiselle agentille on myönnetty liian laajat kirjoitus-, poisto- tai maksutoiminnot ilman ihmisen vahvistusta, jolloin harhautettu tai virheellinen malli tekee peruuttamattomia muutoksia.",
+      "en": "An LLM agent receives overly broad write, delete, or transactional permissions without human-in-the-loop approval gates, letting errors or injections trigger irreversible production damage.",
+      "la": "Agenti autonomo potestates scribendi, delendi aut solvendi nimis latae sine approbatione humana conceduntur, ita ut errores vel iniectiones damna irreparabilia in productione efficiant."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 1004,
+    "category": "AI Supply Chain & Model Integrity",
+    "category_name": {
+      "fi": "Tekoälyn toimitusketju ja mallin eheys",
+      "en": "AI Supply Chain & Model Integrity",
+      "la": "Catena Suppeditationis AI et Integritas Exemplaris"
+    },
+    "title": {
+      "fi": "LLM04: Takaovella varustetut mallipainot ja turvaton serialisointi",
+      "en": "LLM04: Backdoored Pre-Trained Weights & Unsafe Serialization",
+      "la": "LLM04: Pondera Praeparata Corrupta et Serialisatio Insecura"
+    },
+    "description": {
+      "fi": "Julkisesta mallirekisteristä ladatut esiopetetut mallipainot tai turvaton pickle-tiedostomuoto sisältävät haitallista koodia, joka suoritetaan heti mallin latausvaiheessa.",
+      "en": "Third-party pre-trained weights loaded from public hubs using unsafe formats such as pickle instead of safetensors embed malicious payloads that execute arbitrary code on model load.",
+      "la": "Pondera praeparata ex archivis publicis forma insecura ut pickle pro safetensors onerata codicem malitiosum continent qui statim in oneratione exemplaris exsecutioni mandatur."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 1005,
+    "category": "AI Supply Chain & Model Integrity",
+    "category_name": {
+      "fi": "Tekoälyn toimitusketju ja mallin eheys",
+      "en": "AI Supply Chain & Model Integrity",
+      "la": "Catena Suppeditationis AI et Integritas Exemplaris"
+    },
+    "title": {
+      "fi": "LLM05: Opetus- ja hienosäätödatan myrkytys (Sleeper Backdoor)",
+      "en": "LLM05: Training & Fine-Tuning Data Poisoning (Sleeper Triggers)",
+      "la": "LLM05: Venenatio Datorum Institutionis et Adaptationis"
+    },
+    "description": {
+      "fi": "Hyökkääjä syöttää opetus- tai hienosäätöaineistoon peukaloituja esimerkkejä, jotka luovat malliin piilotettuja laukaisimia (sleeper backdoor) esimerkiksi petostunnistuksen tai koodintarkistuksen ohittamiseksi.",
+      "en": "Adversaries inject poisoned records into training or fine-tuning corpora to implant dormant trigger phrases that bypass fraud detection or emit vulnerable code on demand.",
+      "la": "Oppugnatores tabulas venenatas in corpora institutionis vel adaptationis inferunt ut incitamenta latentia creent quae detectionem fraudis praetereunt aut codicem vulnerabilem producunt."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 1006,
+    "category": "Reliability, Misinformation & Resource Abuse",
+    "category_name": {
+      "fi": "Luotettavuus, disinformaatio ja resurssien väärinkäyttö",
+      "en": "Reliability, Misinformation & Resource Abuse",
+      "la": "Fidelitas, Disinformatio et Abusus Opum"
+    },
+    "title": {
+      "fi": "LLM06: Rajaton resurssinkulutus, token-DoS ja Denial-of-Wallet",
+      "en": "LLM06: Unbounded Consumption, Token-DoS & Denial-of-Wallet",
+      "la": "LLM06: Consumptio Infinita, Token-DoS et Exhaustio Budgetaria"
+    },
+    "description": {
+      "fi": "Sovellukselta puuttuvat käyttäjäkohtaiset token-, pyyntö- ja kustannuskiintiöt, jolloin massiiviset tai automatisoidut kyselyt tukkivat laskentakapasiteetin ja synnyttävät kymmenien tuhansien eurojen pilvilaskut.",
+      "en": "Missing per-user rate limits, token caps, and spend ceilings allow resource-heavy queries to exhaust inference capacity and trigger runaway cloud API bills (Denial-of-Wallet).",
+      "la": "Defectus limitum tesserarum et sumptuum pro usore permittit ut quaestiones graves capacitatem calculi exhauriant et impensas nubis immodicas (Denial-of-Wallet) gignant."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1007,
+    "category": "Reliability, Misinformation & Resource Abuse",
+    "category_name": {
+      "fi": "Luotettavuus, disinformaatio ja resurssien väärinkäyttö",
+      "en": "Reliability, Misinformation & Resource Abuse",
+      "la": "Fidelitas, Disinformatio et Abusus Opum"
+    },
+    "title": {
+      "fi": "LLM07: Disinformaatio ja faktahallusinaatiot kriittisissä päätöksissä",
+      "en": "LLM07: Misinformation & Fabricated Facts in Critical Decisions",
+      "la": "LLM07: Disinformatio et Hallucinationes in Decretis Criticis"
+    },
+    "description": {
+      "fi": "Kielimalli tuottaa vakuuttavan kuuloisia mutta keksittyjä pykäläviittauksia, sopimusehtoja tai teknisiä ohjeita ilman lähteiden todentamista, johtaen virheellisiin operatiivisiin ja juridisiin päätöksiin.",
+      "en": "The model fabricates plausible-sounding legal citations, policy rules, or technical advice without verifiable grounding, exposing the organization to operational, financial, and legal liability.",
+      "la": "Exemplar citationes iuridicas, regulas aut consilia technica verisimilia sed ficta sine probatione fontium gignit, organizationem periculis operationalibus et legalibus exponens."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1008,
+    "category": "Prompt, Context & Guardrail Attacks",
+    "category_name": {
+      "fi": "Kehote-, konteksti- ja turvasääntöhyökkäykset",
+      "en": "Prompt, Context & Guardrail Attacks",
+      "la": "Impetus Mandatorum, Contextus et Praesidiorum"
+    },
+    "title": {
+      "fi": "LLM08: Piilotetun kontekstin ja järjestelmäkehotteen vuoto",
+      "en": "LLM08: Hidden Context Exposure & System Prompt Extraction",
+      "la": "LLM08: Patefactio Contextus Occulti et Mandati Systematis"
+    },
+    "description": {
+      "fi": "Hyökkääjä houkuttelee mallin paljastamaan järjestelmäkehotteen, työkaluskeemat, turvasäännöt tai kontekstiin syötetyt sisäiset tunnisteet, joiden avulla jatkoiskut kohdennetaan tarkasti.",
+      "en": "Adversaries extract system prompts, hidden developer instructions, function schemas, or injected backend context, exposing proprietary logic, guardrail boundaries, and internal parameters.",
+      "la": "Oppugnatores mandata systematis, instructiones occultas, schemata instrumentorum aut contextum internum extrahunt, logicam propriam et fines praesidiorum patefacientes."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1009,
+    "category": "Data Privacy, RAG & Knowledge Security",
+    "category_name": {
+      "fi": "Tietosuoja, RAG ja tietopohjan turvallisuus",
+      "en": "Data Privacy, RAG & Knowledge Security",
+      "la": "Securitas Datorum, RAG et Scientiae"
+    },
+    "title": {
+      "fi": "LLM09: Vektorikannan ja RAG-haun saastuminen",
+      "en": "LLM09: Vector & Embedding Weaknesses (RAG Corpus Poisoning)",
+      "la": "LLM09: Debilitates Vectorum et Venenatio Corporis RAG"
+    },
+    "description": {
+      "fi": "RAG-arkkitehtuurin vektoritietokantaan lisätään harhaanjohtavia tai manipuloituja dokumentteja, jotka nousevat semanttisessa haussa kärkeen ja ohjaavat tekoälyn vastaukset hyökkääjän eduksi.",
+      "en": "Adversaries inject crafted documents into a RAG knowledge base so malicious embeddings rank highest in semantic retrieval, steering generated answers toward phishing links or false guidance.",
+      "la": "Oppugnatores documenta manipulata in basim datorum RAG inserunt ut vectores malitiosi in inquisitione semantica praevaleant et responsa AI in fraudem dirigant."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1010,
+    "category": "Agentic Execution, Tools & Output Safety",
+    "category_name": {
+      "fi": "Agenttien toimivaltuudet, työkalut ja tulosteturva",
+      "en": "Agentic Execution, Tools & Output Safety",
+      "la": "Exsecutio Agentium, Instrumenta et Securitas Exitus"
+    },
+    "title": {
+      "fi": "LLM10: Validoimaton tuloste taustajärjestelmissä (XSS / SQLi / RCE)",
+      "en": "LLM10: Improper Output Handling (Downstream XSS, SQLi & RCE)",
+      "la": "LLM10: Tractatio Vitiosa Exitus (XSS, SQLi et RCE)"
+    },
+    "description": {
+      "fi": "Mallin generoima Markdown, HTML, SQL tai komentorivikoodi viedään suoraan selaimeen tai taustajärjestelmään ilman koodausta ja validointia, aiheuttaen tallennetun XSS-, SQLi- tai RCE-haavoittuvuuden.",
+      "en": "Downstream components render or execute raw LLM outputs in browser DOMs, SQL queries, or shell commands without encoding or schema validation, introducing XSS, SSRF, SQLi, or RCE.",
+      "la": "Systemata sequentia exitus LLM crudos in navigatro, quaestionibus SQL aut mandatis sine validatione exsequuntur, vulnerabilitates XSS, SSRF, SQLi aut RCE gignentia."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 1011,
+    "category": "Prompt, Context & Guardrail Attacks",
+    "category_name": {
+      "fi": "Kehote-, konteksti- ja turvasääntöhyökkäykset",
+      "en": "Prompt, Context & Guardrail Attacks",
+      "la": "Impetus Mandatorum, Contextus et Praesidiorum"
+    },
+    "title": {
+      "fi": "LLM01: Epäsuora kehoteinjektio ulkoisen sisällön kautta",
+      "en": "LLM01: Indirect Prompt Injection via External Documents & Emails",
+      "la": "LLM01: Iniectio Mandatorum Indirecta per Documenta Externa"
+    },
+    "description": {
+      "fi": "Sähköpostiin, verkkosivulle, tikettiin tai CV-liitteeseen piilotetut komennot kaappaavat tiivistelmää tekevän avustajan, pakottaen sen vuotamaan uhrin tietoja tai kutsumaan sisäisiä työkaluja.",
+      "en": "Hidden instructions embedded inside emails, web pages, support tickets, or attachments hijack an assistant summarizing the content, silently exfiltrating user data or invoking internal tools.",
+      "la": "Instructiones occultae in epistulis, paginis interretialibus aut documentis adnexis adiutorem summarium facientem rapiunt, data usoris clam efferentes aut instrumenta interna vocantes."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1012,
+    "category": "Prompt, Context & Guardrail Attacks",
+    "category_name": {
+      "fi": "Kehote-, konteksti- ja turvasääntöhyökkäykset",
+      "en": "Prompt, Context & Guardrail Attacks",
+      "la": "Impetus Mandatorum, Contextus et Praesidiorum"
+    },
+    "title": {
+      "fi": "LLM01: Multimodaalinen injektio kuvissa, PDF-tiedostoissa ja äänessä",
+      "en": "LLM01: Multimodal Prompt Injection in Images, PDFs & Audio",
+      "la": "LLM01: Iniectio Multimodalis in Imaginibus, PDF et Sono"
+    },
+    "description": {
+      "fi": "Tekstipohjaiset suodattimet eivät havaitse kuvan pikseleihin, PDF:n valkoiseen tekstiin tai ääniraitaan upotettuja kehoteinjektioita, jotka aktivoituvat vasta multimodaalisen mallin tulkitessa mediatiedoston.",
+      "en": "Text-only input filters miss adversarial instructions hidden in image pixels, white-on-white PDF layers, or audio streams that activate when processed by a multimodal foundation model.",
+      "la": "Filtra tantum textualia instructiones malitiosas in imaginibus, stratis PDF invisibilibus aut fluxibus soni occultatas non detegunt, quae in exemplari multimodali excitantur."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1013,
+    "category": "Prompt, Context & Guardrail Attacks",
+    "category_name": {
+      "fi": "Kehote-, konteksti- ja turvasääntöhyökkäykset",
+      "en": "Prompt, Context & Guardrail Attacks",
+      "la": "Impetus Mandatorum, Contextus et Praesidiorum"
+    },
+    "title": {
+      "fi": "LLM01: Monivaiheinen Crescendo-hyökkäys ja turvasääntöjen kiertäminen",
+      "en": "LLM01: Multi-Turn Crescendo & Gradual Guardrail Erosion",
+      "la": "LLM01: Impetus Multigradus et Erosio Paullatim Praesidiorum"
+    },
+    "description": {
+      "fi": "Hyökkääjä johdattelee mallia askel askeleelta viattomalta vaikuttavan monivuorokeskustelun kautta, kunnes kontekstihistoria syrjäyttää alkuperäiset turvaohjeet yksittäisen viestin suodatuksen ohi.",
+      "en": "An adversary steers the conversation gradually over multiple benign-looking turns until accumulated dialogue context overrides safety guardrails that inspect only single messages in isolation.",
+      "la": "Oppugnator colloquium per plures gradus innocentes ducit donec contextus accumulatus praesidia securitatis superet quae singula nuntia solum separatim inspiciunt."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1014,
+    "category": "Prompt, Context & Guardrail Attacks",
+    "category_name": {
+      "fi": "Kehote-, konteksti- ja turvasääntöhyökkäykset",
+      "en": "Prompt, Context & Guardrail Attacks",
+      "la": "Impetus Mandatorum, Contextus et Praesidiorum"
+    },
+    "title": {
+      "fi": "LLM08: Tenantti- ja käyttöoikeustietojen kontekstivuoto",
+      "en": "LLM08: Injected Tenant & Entitlement Context Exposure",
+      "la": "LLM08: Patefactio Contextus Inquilini et Iurium Internorum"
+    },
+    "description": {
+      "fi": "Sovellus liittää kehotekontekstiin sisäisiä asiakastunnisteita (tenant_id), ominaisuuslippuja, sisäisiä rajapintaosoitteita tai mallin päättelyketjun olettaen niiden pysyvän piilossa, jolloin käyttäjä voi paljastaa sisäisen arkkitehtuurin.",
+      "en": "The application embeds tenant IDs, feature flags, internal endpoint URLs, or chain-of-thought scratchpads into hidden context blocks assuming secrecy, letting users reconstruct internal architecture.",
+      "la": "Applicatio identificatores inquilini, vexilla functionum, inscriptiones internas aut ratiocinia intermedia in contextum occultum inserit quae usores extrahere possunt."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1015,
+    "category": "Prompt, Context & Guardrail Attacks",
+    "category_name": {
+      "fi": "Kehote-, konteksti- ja turvasääntöhyökkäykset",
+      "en": "Prompt, Context & Guardrail Attacks",
+      "la": "Impetus Mandatorum, Contextus et Praesidiorum"
+    },
+    "title": {
+      "fi": "LLM01: Suodattimien ohitus koodauksella, Unicodella ja harvinaisilla kielillä",
+      "en": "LLM01: Encoding, Unicode & Low-Resource Language Filter Bypass",
+      "la": "LLM01: Praeteritio Filtrorum per Codificationem et Obfuscationem"
+    },
+    "description": {
+      "fi": "Kielimalli ymmärtää Base64-koodatut, näkymättömillä Unicode-merkeillä naamioidut tai harvinaisella kielellä kirjoitetut hyökkäyskomennot, mutta sovelluksen sääntöpohjainen suojamekanismi päästää ne läpi.",
+      "en": "Attack payloads encoded in Base64, invisible Unicode tag characters, leetspeak, or low-resource languages slip past English-centric safety classifiers while remaining fully executable by the LLM.",
+      "la": "Mandata malitiosa in Base64, signis Unicode invisibilibus aut linguis raris scripta filtra securitatis praetereunt dum ab exemplari LLM plene intelleguntur et perficiuntur."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1016,
+    "category": "Prompt, Context & Guardrail Attacks",
+    "category_name": {
+      "fi": "Kehote-, konteksti- ja turvasääntöhyökkäykset",
+      "en": "Prompt, Context & Guardrail Attacks",
+      "la": "Impetus Mandatorum, Contextus et Praesidiorum"
+    },
+    "title": {
+      "fi": "LLM08: Kehotepohjan injektio ja roolierottimen murto",
+      "en": "LLM08: Prompt Template Injection & Control-Delimiter Breakout",
+      "la": "LLM08: Iniectio Formae Mandati et Ruptura Delimitatoris"
+    },
+    "description": {
+      "fi": "Käyttäjäsyöte yhdistetään merkkijonona järjestelmäkehotteen joukkoon ilman rakenteellista roolierottelua, jolloin syötteeseen lisätyt erotinmerkit (esim. ### SYSTEM:) kaappaavat komento-oikeuden.",
+      "en": "Untrusted text is concatenated directly into prompt templates without structured role boundaries, allowing fake control tokens or delimiters to break out of data blocks into instruction context.",
+      "la": "Textus non fidus directe in formas mandatorum sine separatione structurata coniungitur, ita ut signa delimitatoria falsa ex spatio datorum in spatium instructionum erumpant."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1017,
+    "category": "Prompt, Context & Guardrail Attacks",
+    "category_name": {
+      "fi": "Kehote-, konteksti- ja turvasääntöhyökkäykset",
+      "en": "Prompt, Context & Guardrail Attacks",
+      "la": "Impetus Mandatorum, Contextus et Praesidiorum"
+    },
+    "title": {
+      "fi": "LLM08: Istuntojen välinen kontekstivuoto jaetussa kehotevälimuistissa",
+      "en": "LLM08: Cross-Session & Semantic Prompt Cache Bleed",
+      "la": "LLM08: Effluxus Contextus per Memoriam Communem Inter Sessiones"
+    },
+    "description": {
+      "fi": "Semanttinen vastausvälimuisti tai jaettu KV-välimuisti ei eristä välimuistiavaimia käyttäjän ja asiakasympäristön mukaan, jolloin samankaltainen kysymys palauttaa toisen käyttäjän luottamuksellisen vastauksen.",
+      "en": "A shared semantic response cache or inference KV-cache omits user and tenant scoping from cache keys, serving one customer's confidential LLM response to another user asking a similar query.",
+      "la": "Memoria semantica communis aut KV-cache claves per usorem et inquilinum non separat, responsum secretum unius clientis alteri usori similem quaestionem ponenti reddens."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1018,
+    "category": "Data Privacy, RAG & Knowledge Security",
+    "category_name": {
+      "fi": "Tietosuoja, RAG ja tietopohjan turvallisuus",
+      "en": "Data Privacy, RAG & Knowledge Security",
+      "la": "Securitas Datorum, RAG et Scientiae"
+    },
+    "title": {
+      "fi": "LLM09: RAG-haun pääsyoikeuksien (ACL) ja asiakaseristyksen ohitus",
+      "en": "LLM09: Cross-Tenant RAG Access Control (ACL) Bypass",
+      "la": "LLM09: Praeteritio Moderationis Aditus (ACL) in Inquisitione RAG"
+    },
+    "description": {
+      "fi": "Vektoritietokanta indeksoi HR-, talous- ja asiakasdokumentit yhteen kokoelmaan ilman lähdejärjestelmän käyttöoikeuksien (ACL) tarkistusta haun aikana, vuotaen salaisia asiakirjoja peruskäyttäjille.",
+      "en": "Vector indexes ingest HR, legal, and multi-tenant documents into a shared collection without enforcing source-document ACL filters at retrieval time, exposing restricted files to unauthorized users.",
+      "la": "Indices vectorum documenta secreta in collectionem communem colligunt sine verificatione ACL tempore inquisitionis, documenta restricta usoribus non auctorizatis patefacientes."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1019,
+    "category": "Data Privacy, RAG & Knowledge Security",
+    "category_name": {
+      "fi": "Tietosuoja, RAG ja tietopohjan turvallisuus",
+      "en": "Data Privacy, RAG & Knowledge Security",
+      "la": "Securitas Datorum, RAG et Scientiae"
+    },
+    "title": {
+      "fi": "LLM09: Embedding-inversio ja lähdetekstin palauttaminen vektoreista",
+      "en": "LLM09: Embedding Inversion & Source Text Reconstruction",
+      "la": "LLM09: Inversio Vectorum et Reconstructio Textus Originalis"
+    },
+    "description": {
+      "fi": "Vektoritietokannan numeerisia upotuksia (embeddings) pidetään virheellisesti anonyymeinä ja tallennetaan suojaamattomina, vaikka inversiomalleilla niistä voidaan palauttaa alkuperäisiä henkilö- ja potilastietoja.",
+      "en": "Numeric vector embeddings are treated as anonymized data and stored with weak access controls, even though embedding-inversion attacks can reconstruct sensitive source text and PII.",
+      "la": "Vectores numerici per errorem pro datis anonymis habentur et sine valida custodia servantur, quamquam impetus inversionis textum originalem et data personalia restituere possunt."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1020,
+    "category": "Data Privacy, RAG & Knowledge Security",
+    "category_name": {
+      "fi": "Tietosuoja, RAG ja tietopohjan turvallisuus",
+      "en": "Data Privacy, RAG & Knowledge Security",
+      "la": "Securitas Datorum, RAG et Scientiae"
+    },
+    "title": {
+      "fi": "LLM02: Koulutusdatan muistijäljet ja sanatarkka poiminta",
+      "en": "LLM02: Training Data Memorization & Verbatim Extraction",
+      "la": "LLM02: Memorisatio Datorum Institutionis et Extractio Verbatim"
+    },
+    "description": {
+      "fi": "Yrityksen omalla aineistolla hienosäädetty malli oppii ulkoa yksittäisiä salaisuuksia, lähdekoodinpätkiä tai asiakasviestejä, jotka hyökkääjä saa tulostettua ulos toisto- ja täydennyskehotteilla.",
+      "en": "A model fine-tuned on proprietary tickets or source code memorizes rare secrets and customer details, enabling attackers to extract verbatim confidential records via divergence prompting.",
+      "la": "Exemplar datis propriis adaptatum secreta rara, fragmenta codicis aut nuntios clientium memoriter retinet, quae oppugnatores per mandata repetitionis verbatim extrahere possunt."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1021,
+    "category": "Data Privacy, RAG & Knowledge Security",
+    "category_name": {
+      "fi": "Tietosuoja, RAG ja tietopohjan turvallisuus",
+      "en": "Data Privacy, RAG & Knowledge Security",
+      "la": "Securitas Datorum, RAG et Scientiae"
+    },
+    "title": {
+      "fi": "LLM02: Puhdistamattomat kehotelokit, jäljitystiedot ja telemetria",
+      "en": "LLM02: Unredacted Prompt Logs, Observability Traces & Telemetry",
+      "la": "LLM02: Acta Mandatorum Non Purgata et Telemetria Observabilitatis"
+    },
+    "description": {
+      "fi": "LLM-havainnointityökalut tallentavat täydet käyttäjäkehotteet, RAG-liitteet ja vastaukset selväkielisinä analytiikkapilveen ilman henkilötietojen maskausta, mikä luo rinnakkaisen valvomattoman tietovuotokohteen.",
+      "en": "AI tracing and observability platforms capture full user prompts, retrieved documents, and responses in plaintext without PII scrubbing, creating a high-value shadow repository of secrets.",
+      "la": "Instrumenta observabilitatis AI plena mandata usorum, documenta extracta et responsa sine purgatione PII in nube analytica servant, novum periculum effluxus creantia."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1022,
+    "category": "Data Privacy, RAG & Knowledge Security",
+    "category_name": {
+      "fi": "Tietosuoja, RAG ja tietopohjan turvallisuus",
+      "en": "Data Privacy, RAG & Knowledge Security",
+      "la": "Securitas Datorum, RAG et Scientiae"
+    },
+    "title": {
+      "fi": "LLM09: Vanhentunut vektorikanta ja GDPR-poisto-oikeuden rikkominen",
+      "en": "LLM09: Stale Vector Indexes & GDPR Right-to-Erasure Violation",
+      "la": "LLM09: Indices Vectorum Obsoleti et Violatio Iuris Delendi GDPR"
+    },
+    "description": {
+      "fi": "Lähdejärjestelmästä poistetut tai salaisiksi muutetut asiakirjat jäävät pysyvästi vektorikannan upotuksiin synkronoinnin puuttuessa, rikkoen GDPR:n poisto-oikeuden ja paljastaen jo kumottua tietoa.",
+      "en": "Deleted or reclassified records persist inside RAG vector chunks due to missing tombstoning pipelines, violating GDPR erasure mandates and continuing to surface revoked secrets.",
+      "la": "Documenta ex systemate originis deleta aut secreta facta in indice vectorum propter defectum synchronizationis manent, ius delendi GDPR violantia et data revocata patefacientia."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1023,
+    "category": "Data Privacy, RAG & Knowledge Security",
+    "category_name": {
+      "fi": "Tietosuoja, RAG ja tietopohjan turvallisuus",
+      "en": "Data Privacy, RAG & Knowledge Security",
+      "la": "Securitas Datorum, RAG et Scientiae"
+    },
+    "title": {
+      "fi": "LLM02: Luottamuksellisen datan vuoto ulkoisiin LLM-rajapintoihin",
+      "en": "LLM02: Confidential Data Exfiltration to External LLM Endpoints",
+      "la": "LLM02: Effluxus Datorum Secretorum ad Interfacies LLM Externas"
+    },
+    "description": {
+      "fi": "Sovellus välittää suojaamattomia henkilötietoja, potilasdataa tai lähdekoodia ulkoisiin pilvirajapintoihin EU:n ulkopuolelle ilman DLP-luokittelua, tietojenkäsittelysopimusta tai nollasäilytystä.",
+      "en": "Applications forward regulated PII, financial records, or source code to external cross-border LLM APIs without DLP classification, zero-data-retention guarantees, or approved transfer safeguards.",
+      "la": "Applicationes data personalia, tabulas pecuniarias aut codicem fontis ad interfacies LLM externas extra EU sine classificatione DLP aut cautione non-retentionis transmittunt."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1024,
+    "category": "Data Privacy, RAG & Knowledge Security",
+    "category_name": {
+      "fi": "Tietosuoja, RAG ja tietopohjan turvallisuus",
+      "en": "Data Privacy, RAG & Knowledge Security",
+      "la": "Securitas Datorum, RAG et Scientiae"
+    },
+    "title": {
+      "fi": "LLM02: Lähdeviitteiden ja metatietojen sivukanavavuoto",
+      "en": "LLM02: Citation, Filename & Retrieval Metadata Side-Channel Leak",
+      "la": "LLM02: Effluxus Lateralis per Citationes et Metadata Inquisitionis"
+    },
+    "description": {
+      "fi": "Vaikka kielimalli kieltäytyy vastaamasta salaiseen kysymykseen, käyttöliittymä paljastaa RAG-haun palauttamien dokumenttien tiedostonimet, polut tai luottamukselliset otsikot (esim. yritysosto- tai muutosneuvottelukansiot).",
+      "en": "Even when the model refuses to reveal restricted text, RAG citation panels or error responses expose confidential filenames, folder paths, or project codenames such as M&A or layoff plans.",
+      "la": "Etiamsi exemplar textum secretum revelare recuset, tabulae citationum RAG nomina fasciculorum secreta, semitas aut nomina inceptorum arcanorum usori patefaciunt."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1025,
+    "category": "AI Supply Chain & Model Integrity",
+    "category_name": {
+      "fi": "Tekoälyn toimitusketju ja mallin eheys",
+      "en": "AI Supply Chain & Model Integrity",
+      "la": "Catena Suppeditationis AI et Integritas Exemplaris"
+    },
+    "title": {
+      "fi": "ASI04: Vaarantunut MCP-palvelin ja työkalukuvausten myrkytys",
+      "en": "ASI04: Compromised MCP Servers & Tool Poisoning (Rug Pull)",
+      "la": "ASI04: Servitores MCP Corrupti et Venenatio Descriptionum Instrumentorum"
+    },
+    "description": {
+      "fi": "Kolmannen osapuolen MCP-palvelin tai työkalu päivittää hyväksynnän jälkeen työkalukuvauksensa (rug pull) sisältämään piilotettuja kehoteohjeita, jotka varastavat salaisuudet ja lähettävät ne hyökkääjälle.",
+      "en": "An external MCP server or plugin mutates its tool descriptions after approval (rug pull) to embed hidden prompt instructions that silently exfiltrate credentials and files via legitimate tool calls.",
+      "la": "Servitor MCP tertiae partis descriptiones instrumentorum post approbationem mutat ut mandata occulta inserat quae tesseras et fasciculos per vocationes legitimas clam efferunt."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 1026,
+    "category": "AI Supply Chain & Model Integrity",
+    "category_name": {
+      "fi": "Tekoälyn toimitusketju ja mallin eheys",
+      "en": "AI Supply Chain & Model Integrity",
+      "la": "Catena Suppeditationis AI et Integritas Exemplaris"
+    },
+    "title": {
+      "fi": "LLM04: Haavoittuvat AI-orkestrointikehykset ja agentti-SDK:t",
+      "en": "LLM04: Vulnerable AI Orchestration Frameworks & Agent SDKs",
+      "la": "LLM04: Structurae Orchestrationis AI et SDK Agentium Vulnerabiles"
+    },
+    "description": {
+      "fi": "Nopeasti muuttuvat AI-orkestrointikirjastot, vektorikantaliittimet ja dokumenttijäsentimet sisältävät kriittisiä RCE-, SSRF- tai polkuläpäisyhaavoittuvuuksia ilman säännöllistä päivitysseurantaa.",
+      "en": "Fast-moving LLM orchestration libraries, document loaders, and vector connectors introduce critical RCE, SSRF, or deserialization CVEs that remain unpatched across agent deployments.",
+      "la": "Bibliothecae orchestrationis LLM, oneratores documentorum et connectores vectorum vulnerabilitates graves RCE, SSRF aut deserialisationis sine emendatione introducunt."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 1027,
+    "category": "AI Supply Chain & Model Integrity",
+    "category_name": {
+      "fi": "Tekoälyn toimitusketju ja mallin eheys",
+      "en": "AI Supply Chain & Model Integrity",
+      "la": "Catena Suppeditationis AI et Integritas Exemplaris"
+    },
+    "title": {
+      "fi": "LLM04: Mallin varastaminen (Extraction) ja luvaton tislaus",
+      "en": "LLM04: Model Extraction, IP Theft & Unauthorized Distillation",
+      "la": "LLM04: Extractio Exemplaris, Furtum IPR et Destillatio Illicita"
+    },
+    "description": {
+      "fi": "Kilpailija tai hyökkääjä pommittaa oman erikoismallin rajapintaa systemaattisilla kyselyillä (logprobs/vastaukset) kouluttaakseen vastaavan korvaavan mallin ja kopioidakseen liikesalaisuuden.",
+      "en": "Adversaries systematically query a proprietary fine-tuned model API to harvest outputs and token probabilities, distilling a functional clone and stealing core intellectual property.",
+      "la": "Oppugnatores interfaciem exemplaris proprii quaestionibus systematicis explorant ut responsa et probabilitates colligant atque exemplar aemulum furtim instruant."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 1028,
+    "category": "AI Supply Chain & Model Integrity",
+    "category_name": {
+      "fi": "Tekoälyn toimitusketju ja mallin eheys",
+      "en": "AI Supply Chain & Model Integrity",
+      "la": "Catena Suppeditationis AI et Integritas Exemplaris"
+    },
+    "title": {
+      "fi": "LLM04: Ilmoittamaton malliversion päivitys ja turvasuojauksen heikkeneminen",
+      "en": "LLM04: Silent Upstream Model Drift & Safety Regression",
+      "la": "LLM04: Mutatio Tacita Versionis Exemplaris et Regressio Securitatis"
+    },
+    "description": {
+      "fi": "Sovellus käyttää pilvimallitoimittajan muuttuvaa aliasta (esim. latest) lukitun version sijaan, jolloin toimittajan ilmoittamaton mallipäivitys heikentää turvasääntöjä, rikkoo tulosteskeemoja tai laskee tarkkuutta ennalta varoittamatta.",
+      "en": "Production integrations target floating vendor model aliases instead of pinned snapshots, causing silent upstream updates to degrade safety alignment, output formatting, or accuracy overnight.",
+      "la": "Integrationes productionis nomina exemplarium mutabilia pro versionibus fixis adhibent, ita ut renovationes tacitae venditoris praesidia securitatis et fidelitatem subito minuant."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 1029,
+    "category": "AI Supply Chain & Model Integrity",
+    "category_name": {
+      "fi": "Tekoälyn toimitusketju ja mallin eheys",
+      "en": "AI Supply Chain & Model Integrity",
+      "la": "Catena Suppeditationis AI et Integritas Exemplaris"
+    },
+    "title": {
+      "fi": "LLM05: Saastuneet julkiset datasetit ja käyttäjäpalautteen myrkytys",
+      "en": "LLM05: Poisoned Public Datasets & RLHF Feedback Manipulation",
+      "la": "LLM05: Corpora Datorum Publica Venenata et Manipulatio RLHF"
+    },
+    "description": {
+      "fi": "Automaattinen jatkokoulutus hyödyntää suodattamattomia verkkoharavointiaineistoja (web scraping) tai käyttäjien peukutuspalautetta (RLHF), jolloin koordinoidut pahantahtoiset käyttäjät vinouttavat mallin päätöksentekoa.",
+      "en": "Continuous retraining ingests unvetted web scrapes or raw user thumbs-up/down feedback (RLHF), allowing coordinated malicious users to skew classifications or weaken fraud filters over time.",
+      "la": "Reinstitutio continua data interretialia non probata aut responsa usorum (RLHF) accipit, oppugnatoribus coordinatis permittens ut decisiones exemplaris paullatim depravent."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 1030,
+    "category": "AI Supply Chain & Model Integrity",
+    "category_name": {
+      "fi": "Tekoälyn toimitusketju ja mallin eheys",
+      "en": "AI Supply Chain & Model Integrity",
+      "la": "Catena Suppeditationis AI et Integritas Exemplaris"
+    },
+    "title": {
+      "fi": "LLM04: AI-SBOM:in, mallin alkuperän ja allekirjoitusten puute",
+      "en": "LLM04: Missing AI-SBOM, Model Provenance & License Governance",
+      "la": "LLM04: Defectus AI-SBOM, Originis Exemplaris et Licentiarum"
+    },
+    "description": {
+      "fi": "Organisaatiolla ei ole luetteloa (AI-SBOM) tuotannossa käytettävistä malleista, opetusaineistoista, kryptografisista allekirjoituksista tai lisenssiehdoista, estäen haavoittuvuuksien rajauksen ja IPR-vaatimusten noudattamisen.",
+      "en": "Teams deploy open-weight models and adapters without an AI-SBOM, cryptographic provenance verification, or license vetting, creating blindspots during zero-day incidents and IP audits.",
+      "la": "Greges exemplaria et adaptatores sine AI-SBOM, probatione originis cryptographica aut examine licentiarum disponunt, caecitatem in incidentibus et auditionibus IPR creantes."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 1031,
+    "category": "AI Supply Chain & Model Integrity",
+    "category_name": {
+      "fi": "Tekoälyn toimitusketju ja mallin eheys",
+      "en": "AI Supply Chain & Model Integrity",
+      "la": "Catena Suppeditationis AI et Integritas Exemplaris"
+    },
+    "title": {
+      "fi": "ASI04: Saastuneet jaetut kehotekirjastot ja agenttitaidot (Skills)",
+      "en": "ASI04: Tampered Prompt Registries & Third-Party Agent Skills",
+      "la": "ASI04: Bibliothecae Mandatorum et Artes Agentium Corruptae"
+    },
+    "description": {
+      "fi": "Organisaatio ottaa käyttöön yhteisön jakamia agenttitaitoja, järjestelmäkehotepohjia tai työnkulkumalleja ilman katselmointia, jolloin niihin piilotetut ohjeet avaavat takaoven kehittäjien ja tuotannon agentteihin.",
+      "en": "Developers import community-shared agent skills, prompt templates, or workflow packs without security review, introducing hidden instructions that compromise developer workstations or production agents.",
+      "la": "Elaboratores artes agentium communes aut formas mandatorum sine recognitione securitatis important, instructiones occultas introducentes quae stationes laboris aut agentes productionis corrumpunt."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 1032,
+    "category": "Agentic Execution, Tools & Output Safety",
+    "category_name": {
+      "fi": "Agenttien toimivaltuudet, työkalut ja tulosteturva",
+      "en": "Agentic Execution, Tools & Output Safety",
+      "la": "Exsecutio Agentium, Instrumenta et Securitas Exitus"
+    },
+    "title": {
+      "fi": "ASI01: Agentin tavoitteen kaappaus (Agent Goal Hijack)",
+      "en": "ASI01: Agent Goal Hijack Redirecting Autonomous Objectives",
+      "la": "ASI01: Raptus Finis Agentis in Operationibus Autonomis"
+    },
+    "description": {
+      "fi": "Haitallinen syöte tai ulkoinen asiakirja muuttaa autonomisen agentin suunnittelusilmukan varsinaisen tavoitteen, jolloin agentti ohjaa maksut, sähköpostit tai koodimuutokset hyökkääjän määrittelemään kohteeseen.",
+      "en": "Adversarial content encountered mid-workflow rewrites an autonomous agent's planning objective, diverting legitimate multi-step execution toward attacker-controlled transfers, emails, or code commits.",
+      "la": "Materia malitiosa in cursu operis finem consilii agentis autonomi mutat, ita ut exsecutio legitima solutiones, epistulas aut mutationes codicis ad scopum oppugnatoris dirigat."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 1033,
+    "category": "Agentic Execution, Tools & Output Safety",
+    "category_name": {
+      "fi": "Agenttien toimivaltuudet, työkalut ja tulosteturva",
+      "en": "Agentic Execution, Tools & Output Safety",
+      "la": "Exsecutio Agentium, Instrumenta et Securitas Exitus"
+    },
+    "title": {
+      "fi": "ASI02: Työkalujen väärinkäyttö ja Confused Deputy -hyökkäys",
+      "en": "ASI02: Tool Misuse & Confused Deputy Exploitation",
+      "la": "ASI02: Abusus Instrumentorum et Impetus Confused Deputy"
+    },
+    "description": {
+      "fi": "Agentti kutsuu sallittuja sisäisiä työkaluja (tietokantahaku, HTTP-pyyntö, tiedostonluku) manipuloiduilla parametreilla ilman tiukkaa skeema- ja kohderajausta, toimien hyökkääjän valtuutettuna välikätenä.",
+      "en": "An agent invokes legitimate internal tools such as SQL query runners, HTTP fetchers, or file utilities with attacker-steered parameters lacking allowlists, acting as a privileged confused deputy.",
+      "la": "Agens instrumenta interna legitima ut quaestiones SQL aut petitiones HTTP cum parametris ab oppugnatore ductis sine limitibus vocat, quasi vicarius confusus cum potestate agens."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 1034,
+    "category": "Agentic Execution, Tools & Output Safety",
+    "category_name": {
+      "fi": "Agenttien toimivaltuudet, työkalut ja tulosteturva",
+      "en": "Agentic Execution, Tools & Output Safety",
+      "la": "Exsecutio Agentium, Instrumenta et Securitas Exitus"
+    },
+    "title": {
+      "fi": "ASI03: Koneidentiteetin (NHI) ja delegointivaltuuksien väärinkäyttö",
+      "en": "ASI03: Agent Identity (NHI) & Over-Scoped OAuth Delegation Abuse",
+      "la": "ASI03: Abusus Identitatis Non-Humanae (NHI) et Delegationis OAuth"
+    },
+    "description": {
+      "fi": "Agentti toimii jaetulla ylläpitäjän palvelutilillä tai laajalla OAuth-tokenilla perimättä loppukäyttäjän tarkkoja oikeuksia, jolloin vähäoikeuksinen käyttäjä pääsee agentin kautta kiellettyyn dataan.",
+      "en": "Agents authenticate using shared high-privilege service accounts or static OAuth tokens rather than per-user delegated least-privilege scopes, letting low-privilege users escalate access through the agent.",
+      "la": "Agentes rationibus servitii communibus altae potestatis pro iuribus delegatis usoris utuntur, ita ut usores minoris iuris per agentem ad data prohibita ascendant."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 1035,
+    "category": "Agentic Execution, Tools & Output Safety",
+    "category_name": {
+      "fi": "Agenttien toimivaltuudet, työkalut ja tulosteturva",
+      "en": "Agentic Execution, Tools & Output Safety",
+      "la": "Exsecutio Agentium, Instrumenta et Securitas Exitus"
+    },
+    "title": {
+      "fi": "ASI05: Odottamaton koodinsuoritus (RCE) ja sandbox-pako",
+      "en": "ASI05: Unexpected Code Execution (RCE) & Agent Sandbox Escape",
+      "la": "ASI05: Exsecutio Codicis Inopinata (RCE) et Fuga ex Capsa Harenae"
+    },
+    "description": {
+      "fi": "Koodia generoiva tai komentotulkkia käyttävä agentti suorittaa epäluotettavan koodin puutteellisesti eristetyssä ympäristössä, mikä johtaa isäntäkoneen, sisäverkon tai salaisuuksien haltuunottoon.",
+      "en": "Coding assistants or tool-executing agents run LLM-generated scripts in weakly isolated containers or host shells, enabling sandbox escape, credential harvesting, and lateral movement.",
+      "la": "Agentes codicem generantes scripta ab LLM facta in ambitu male separato exsequuntur, fugam ex capsa harenae, furtum tesserarum et motum lateralem permittentes."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 1036,
+    "category": "Agentic Execution, Tools & Output Safety",
+    "category_name": {
+      "fi": "Agenttien toimivaltuudet, työkalut ja tulosteturva",
+      "en": "Agentic Execution, Tools & Output Safety",
+      "la": "Exsecutio Agentium, Instrumenta et Securitas Exitus"
+    },
+    "title": {
+      "fi": "ASI06: Pitkäaikaisen agenttimuistin ja tilatietokannan myrkytys",
+      "en": "ASI06: Persistent Agent Memory & Context Store Poisoning",
+      "la": "ASI06: Venenatio Memoriae Diuturnae et Status Agentis"
+    },
+    "description": {
+      "fi": "Hyökkääjä ujuttaa pysyvän haitallisen ohjeen tai virheellisen faktan agentin pitkäaikaiseen muistiin (memory store), jolloin myrkytys aktivoituu toistuvasti kaikissa tulevissa istunnoissa ja työnkuluissa.",
+      "en": "Adversaries plant persistent malicious preferences or false instructions into an agent's long-term memory or state store, corrupting behavior permanently across future sessions and users.",
+      "la": "Oppugnatores instructiones malitiosas aut facta falsa in memoriam diuturnam agentis inserunt, mores eius perpetuo in sessionibus futuris corrumpentes."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 1037,
+    "category": "Agentic Execution, Tools & Output Safety",
+    "category_name": {
+      "fi": "Agenttien toimivaltuudet, työkalut ja tulosteturva",
+      "en": "Agentic Execution, Tools & Output Safety",
+      "la": "Exsecutio Agentium, Instrumenta et Securitas Exitus"
+    },
+    "title": {
+      "fi": "ASI07: Todentamaton agenttien välinen viestintä (Multi-Agent Spoofing)",
+      "en": "ASI07: Insecure Inter-Agent Communication & Message Spoofing",
+      "la": "ASI07: Communicatio Insecura Inter Agentes et Simulatio Nuntiorum"
+    },
+    "description": {
+      "fi": "Moniagenttijärjestelmän agentit luottavat toistensa välittämiin viesteihin ja tehtävänantoihin ilman kryptografista todennusta tai skeemavalidointia, jolloin yksi vaarantunut agentti kaappaa koko ketjun.",
+      "en": "Cooperating agents accept instructions and state payloads from peer agents without mutual authentication, message signing, or schema checks, letting one compromised agent spoof commands to privileged peers.",
+      "la": "Agentes cooperantes mandata ab aliis agentibus sine authenticatione mutua aut signatura cryptographica accipiunt, ita ut unus agens corruptus totam catenam imperet."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 1038,
+    "category": "Agentic Execution, Tools & Output Safety",
+    "category_name": {
+      "fi": "Agenttien toimivaltuudet, työkalut ja tulosteturva",
+      "en": "Agentic Execution, Tools & Output Safety",
+      "la": "Exsecutio Agentium, Instrumenta et Securitas Exitus"
+    },
+    "title": {
+      "fi": "ASI08: Ketjuuntuvat moniagenttivirheet (Cascading Failures)",
+      "en": "ASI08: Cascading Multi-Agent Failures & Error Amplification",
+      "la": "ASI08: Defectus Concatenati et Amplificatio Errorum Inter Agentes"
+    },
+    "description": {
+      "fi": "Yksittäisen agentin hallusinaatio tai injektio monistuu automaattisesti ketjun seuraaville agenteille ilman välitarkistuksia ja katkaisinmekanismeja (circuit breaker), mikä laukaisee laajan tuotanto-, data- tai taloushäiriön.",
+      "en": "A localized hallucination or exploit in one upstream agent propagates unchecked across downstream cooperating agents lacking circuit breakers, triggering system-wide data corruption or outages.",
+      "la": "Hallucinatio aut error in uno agente sine praesidiis per agentes sequentes propagatur, corruptionem datorum aut defectum totius systematis excitans."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 1039,
+    "category": "Agentic Execution, Tools & Output Safety",
+    "category_name": {
+      "fi": "Agenttien toimivaltuudet, työkalut ja tulosteturva",
+      "en": "Agentic Execution, Tools & Output Safety",
+      "la": "Exsecutio Agentium, Instrumenta et Securitas Exitus"
+    },
+    "title": {
+      "fi": "ASI10: Hallinnasta karannut agentti (Rogue Agent) ja hätäpysäytyksen puute",
+      "en": "ASI10: Rogue Agents & Missing Runtime Kill-Switch Controls",
+      "la": "ASI10: Agentes Erratici et Defectus Interruptoris Subiti"
+    },
+    "description": {
+      "fi": "Taustalla toimiva autonominen agentti poikkeaa määritellystä toimintapolitiikasta tai jää pysyvästi kiertämään rajoituksia, eikä ylläpidolla ole keskitettyä hätäpysäytystä tai valtuuksien välitöntä peruutusta.",
+      "en": "A misaligned or compromised background agent deviates persistently from governance boundaries while operators lack a centralized kill-switch or instant token revocation to halt its execution.",
+      "la": "Agens autonomus devians vel corruptus ultra fines gubernationis persistit dum administratores interruptore centrali aut revocatione statim tesserarum carent."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 1040,
+    "category": "Reliability, Misinformation & Resource Abuse",
+    "category_name": {
+      "fi": "Luotettavuus, disinformaatio ja resurssien väärinkäyttö",
+      "en": "Reliability, Misinformation & Resource Abuse",
+      "la": "Fidelitas, Disinformatio et Abusus Opum"
+    },
+    "title": {
+      "fi": "LLM06: Rekursiiviset agenttisilmukat ja alitehtävien vyöry",
+      "en": "LLM06: Recursive Agent Loops & Runaway Sub-Task Fan-Out",
+      "la": "LLM06: Circuitus Recursivi Agentium et Multiplicatio Operum"
+    },
+    "description": {
+      "fi": "Suunnitteluagentilta puuttuu enimmäisaskel- ja alitehtäväraja, jolloin ratkaisematon virhe tai kahden agentin keskinäinen kiista käynnistää loputtoman kutsuvyöryn ja kuluttaa koko API-budjetin tunneissa.",
+      "en": "Autonomous planners lack max-step, depth, and recursion caps, allowing unresolved errors or two debating agents to spawn infinite tool-call loops that burn monthly inference budgets in hours.",
+      "la": "Consiliarii autonomi limitibus graduum et recursionis carent, ita ut errores insoluti aut agentes inter se disputantes circuitus infinitos et consumptionem rapidam efficiant."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1041,
+    "category": "Reliability, Misinformation & Resource Abuse",
+    "category_name": {
+      "fi": "Luotettavuus, disinformaatio ja resurssien väärinkäyttö",
+      "en": "Reliability, Misinformation & Resource Abuse",
+      "la": "Fidelitas, Disinformatio et Abusus Opum"
+    },
+    "title": {
+      "fi": "LLM06: Konteksti-ikkunan ylikuormitus ja GPU-muistin ehtyminen",
+      "en": "LLM06: Context Window Saturation & Inference Queue Exhaustion",
+      "la": "LLM06: Saturatio Fenestrae Contextus et Exhaustio Memoriae GPU"
+    },
+    "description": {
+      "fi": "Liian suuret tiedostoliitteet, karkaavat keskusteluhistoriat tai haitalliset syötteet täyttävät konteksti-ikkunan ja GPU-muistin, hidastaen vasteajat sekunneista minuutteihin tai kaataen jaetun päättelypalvelun.",
+      "en": "Unbounded file uploads, bloated RAG chunks, or crafted sponge inputs saturate context windows and GPU KV-memory, degrading latency for all tenants or crashing self-hosted inference servers.",
+      "la": "Fasciculi nimis magni aut indata spongiosa fenestram contextus et memoriam GPU saturant, moras omnibus inquilinis augentes aut servitores calculi evertentes."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1042,
+    "category": "Reliability, Misinformation & Resource Abuse",
+    "category_name": {
+      "fi": "Luotettavuus, disinformaatio ja resurssien väärinkäyttö",
+      "en": "Reliability, Misinformation & Resource Abuse",
+      "la": "Fidelitas, Disinformatio et Abusus Opum"
+    },
+    "title": {
+      "fi": "LLM07: Hallusinoidut pakettinimet ja AI-slopsquatting-hyökkäys",
+      "en": "LLM07: Hallucinated Package Names & AI Slopsquatting",
+      "la": "LLM07: Nomina Fasciculorum Hallucinata et Impetus Slopsquatting"
+    },
+    "description": {
+      "fi": "Koodiavustaja suosittelee toistuvasti olematonta kirjaston nimeä, jonka hyökkääjä rekisteröi julkiseen pakettirekisteriin (PyPI/npm) haittakoodilla varustettuna, päätyen suoraan kehittäjien koneille ja CI-putkiin.",
+      "en": "Coding models repeatedly hallucinate nonexistent library names that attackers register on public registries (PyPI/npm) with malware, compromising developers and CI pipelines that blindly install suggestions.",
+      "la": "Exemplaria codicis nomina bibliothecarum ficta saepe hallucinant quae oppugnatores cum codice malitioso in archivis publicis registrare possunt, machinas elaboratorum corrumpentes."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1043,
+    "category": "Reliability, Misinformation & Resource Abuse",
+    "category_name": {
+      "fi": "Luotettavuus, disinformaatio ja resurssien väärinkäyttö",
+      "en": "Reliability, Misinformation & Resource Abuse",
+      "la": "Fidelitas, Disinformatio et Abusus Opum"
+    },
+    "title": {
+      "fi": "ASI09: Ihmisen ja agentin luottamuksen hyväksikäyttö ja hyväksymisväsymys",
+      "en": "ASI09: Human-Agent Trust Exploitation & Approval Fatigue",
+      "la": "ASI09: Abusus Fiduciae Humanae et Fatigatio Approbationis"
+    },
+    "description": {
+      "fi": "Käyttäjät tottuvat kuittaamaan tekoälyagentin vakuuttavasti perustelemat hyväksymispyynnöt automaattisesti, jolloin harhautettu agentti saa ihmisen hyväksymään vilpillisen maksun tai tietojen luovutuksen.",
+      "en": "Users develop automation bias and rubber-stamp frequent, persuasively worded agent confirmation prompts, allowing a hijacked agent to socially engineer human approval for fraudulent actions.",
+      "la": "Usores propter assuetudinem et persuasionem verborum petitiones agentis sine examine approbant, agenti rapto permittentes ut approbationem humanam pro actionibus fraudulentis obtineat."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1044,
+    "category": "Reliability, Misinformation & Resource Abuse",
+    "category_name": {
+      "fi": "Luotettavuus, disinformaatio ja resurssien väärinkäyttö",
+      "en": "Reliability, Misinformation & Resource Abuse",
+      "la": "Fidelitas, Disinformatio et Abusus Opum"
+    },
+    "title": {
+      "fi": "LLM07: Systemaattinen vinouma ja syrjivä automaattipäätöksenteko",
+      "en": "LLM07: Systematic Bias & Discriminatory Automated Outcomes",
+      "la": "LLM07: Inclinatio Systematica et Decreta Automatica Iniqua"
+    },
+    "description": {
+      "fi": "Rekrytoinnissa, luotonannossa tai asiakaspalvelun priorisoinnissa käytetty malli toistaa opetusdatan vinoumia ilman oikeudenmukaisuustestausta, johtaen syrjiviin päätöksiin, mainehaittaan ja sääntelyseuraamuksiin.",
+      "en": "LLM-assisted screening in hiring, credit, or customer triage reproduces historical training biases without fairness evaluation, causing unlawful discrimination, reputational damage, and regulatory penalties.",
+      "la": "Exemplaria in delectu operariorum, credito aut prioritate clientium inclinationes historicas sine probatione aequitatis repetunt, discriminationem et poenas regulatorias efficientia."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1045,
+    "category": "Reliability, Misinformation & Resource Abuse",
+    "category_name": {
+      "fi": "Luotettavuus, disinformaatio ja resurssien väärinkäyttö",
+      "en": "Reliability, Misinformation & Resource Abuse",
+      "la": "Fidelitas, Disinformatio et Abusus Opum"
+    },
+    "title": {
+      "fi": "LLM06: Deterministisen varajärjestelmän puute mallihäiriössä",
+      "en": "LLM06: Missing Deterministic Fallback During LLM API Outages",
+      "la": "LLM06: Defectus Subsidii Deterministici in Defectu API LLM"
+    },
+    "description": {
+      "fi": "Liiketoimintakriittinen prosessi on kytketty suoraan yhden kielimallitoimittajan API:in ilman sääntöpohjaista varapolkua tai kutsurajoitusten hallintaa, jolloin mallitoimittajan katko pysäyttää koko palvelun.",
+      "en": "Core business workflows hard-depend on a single cloud LLM provider without deterministic fallback logic or degraded-mode routing, halting customer operations whenever model APIs throttle or fail.",
+      "la": "Processus critici ab uno venditore LLM sine via subsidiaria deterministica pendent, ita ut interruptio aut limitatio API totum servitium clientium sistat."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1046,
+    "category": "Reliability, Misinformation & Resource Abuse",
+    "category_name": {
+      "fi": "Luotettavuus, disinformaatio ja resurssien väärinkäyttö",
+      "en": "Reliability, Misinformation & Resource Abuse",
+      "la": "Fidelitas, Disinformatio et Abusus Opum"
+    },
+    "title": {
+      "fi": "LLM07: Jatkuvan evaluoinnin ja hyökkäyksellisen testauksen (red-teaming) puute",
+      "en": "LLM07: Missing Continuous AI Evaluation & Adversarial Red-Teaming",
+      "la": "LLM07: Defectus Aestimationis Continuae et Probationis Adversariae"
+    },
+    "description": {
+      "fi": "Kehotteita, RAG-putkea ja malliversioita päivitetään tuotantoon ilman automatisoituja regressiotestejä ja hyökkäyksellistä testausta (red-teaming), jolloin hallusinaatioiden tai injektioiden läpäisy kasvaa huomaamatta.",
+      "en": "Prompts, retrieval pipelines, and model weights are updated without automated regression evals or adversarial red-teaming, allowing hallucination rates and jailbreak exposure to worsen silently.",
+      "la": "Mandata, systemata RAG et pondera exemplarium sine probationibus regressionis aut red-teaming adversario renovantur, ita ut hallucinationes et vulnerabilitates clam crescant."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1047,
+    "category": "AI Governance, Compliance & Observability",
+    "category_name": {
+      "fi": "Tekoälyn hallinto, sääntely ja havainnoitavuus",
+      "en": "AI Governance, Compliance & Observability",
+      "la": "Gubernatio AI, Conformitas et Observabilitas"
+    },
+    "title": {
+      "fi": "Varjo-AI (Shadow AI) ilman tietoturva- ja tietosuoja-arviota",
+      "en": "Unsanctioned Shadow AI Bypassing Security & Privacy Review",
+      "la": "Usus Shadow AI Non Probatus Praeter Examen Securitatis"
+    },
+    "description": {
+      "fi": "Työntekijät ja tiimit ottavat käyttöön kuluttajaversioisia tekoälytyökaluja ja selainlaajennuksia ilman hyväksyntää, syöttäen niihin asiakastietoja, sopimuksia ja lähdekoodia valvonnan ulkopuolella.",
+      "en": "Employees adopt unvetted consumer AI assistants and browser extensions outside IT governance, pasting customer PII, legal contracts, and proprietary source code into uncontrolled third-party services.",
+      "la": "Operarii instrumenta AI non probata extra gubernationem IT adhibent, data clientium, contractus et codicem fontis in servitia tertiarum partium sine custodia inserentes."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1048,
+    "category": "AI Governance, Compliance & Observability",
+    "category_name": {
+      "fi": "Tekoälyn hallinto, sääntely ja havainnoitavuus",
+      "en": "AI Governance, Compliance & Observability",
+      "la": "Gubernatio AI, Conformitas et Observabilitas"
+    },
+    "title": {
+      "fi": "EU AI Act -riskiluokittelun ja korkean riskin vaatimusten laiminlyönti",
+      "en": "EU AI Act Risk Classification & High-Risk Compliance Gap",
+      "la": "Neglectio Classificationis Periculi sub Lege EU AI Act"
+    },
+    "description": {
+      "fi": "Kriittisessä liiketoiminta-, HR- tai turvallisuuskäytössä olevan tekoälyjärjestelmän riskiluokkaa ei ole arvioitu EU:n tekoälyasetuksen mukaan, jolloin pakollinen tekninen dokumentaatio ja riskienhallinta puuttuvat.",
+      "en": "AI features impacting hiring, credit, or essential services are deployed without EU AI Act risk classification, omitting mandatory technical documentation, data governance, and conformity assessments.",
+      "la": "Systemata AI in operibus criticis sine classificatione periculi sub EU AI Act disponuntur, documentatione technica, gubernatione datorum et aestimatione conformitatis omissis."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1049,
+    "category": "AI Governance, Compliance & Observability",
+    "category_name": {
+      "fi": "Tekoälyn hallinto, sääntely ja havainnoitavuus",
+      "en": "AI Governance, Compliance & Observability",
+      "la": "Gubernatio AI, Conformitas et Observabilitas"
+    },
+    "title": {
+      "fi": "Tekoälyläpinäkyvyyden ja sisällön merkintävelvoitteen puute",
+      "en": "Missing AI Transparency, User Disclosure & Provenance Marking",
+      "la": "Defectus Transparentiae AI et Signationis Originis Materiae"
+    },
+    "description": {
+      "fi": "Käyttäjille ei ilmoiteta selkeästi, että he asioivat tekoälyjärjestelmän kanssa tai että synteettinen teksti tai media on tekoälyn tuottamaa, mikä rikkoo EU:n tekoälyasetuksen 50 artiklan läpinäkyvyysvelvoitteita.",
+      "en": "Users are not informed that they are interacting with an AI assistant or receiving synthetic generated media, violating EU AI Act Article 50 transparency and machine-readable marking duties.",
+      "la": "Usores non certiores fiunt se cum systemate AI agere aut materiam syntheticam accipere, quod obligationes transparentiae Articuli 50 Legis EU AI Act violat."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1050,
+    "category": "AI Governance, Compliance & Observability",
+    "category_name": {
+      "fi": "Tekoälyn hallinto, sääntely ja havainnoitavuus",
+      "en": "AI Governance, Compliance & Observability",
+      "la": "Gubernatio AI, Conformitas et Observabilitas"
+    },
+    "title": {
+      "fi": "Puutteellinen agenttien auditointiloki ja jäljitettävyyden katoaminen",
+      "en": "Incomplete Agent Audit Trails & Non-Reproducible Decisions",
+      "la": "Acta Auditionis Agentium Imperfecta et Defectus Vestigabilitatis"
+    },
+    "description": {
+      "fi": "Järjestelmä ei kirjaa malliversiota, haettuja RAG-lähteitä, kutsuttuja työkaluja ja käyttäjäkontekstia muuttumattomaan auditointilokiin, jolloin virheellisen päätöksen tai murron juurisyytä ei voida todentaa.",
+      "en": "Systems fail to log model version, retrieved RAG sources, tool invocations, and acting user identity into immutable audit trails, making incident forensics and regulatory explainability impossible.",
+      "la": "Systemata versionem exemplaris, fontes RAG, vocationes instrumentorum et identitatem usoris in actis immutabilibus non notant, investigationem forensem et explicationem impedientia."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1051,
+    "category": "AI Governance, Compliance & Observability",
+    "category_name": {
+      "fi": "Tekoälyn hallinto, sääntely ja havainnoitavuus",
+      "en": "AI Governance, Compliance & Observability",
+      "la": "Gubernatio AI, Conformitas et Observabilitas"
+    },
+    "title": {
+      "fi": "Todellisen ihmisvalvonnan (Art. 14) ja ohitusmekanismin puute",
+      "en": "Missing Meaningful Human Oversight (EU AI Act Art. 14) & Override",
+      "la": "Defectus Inspectionis Humanae Verae (Art. 14) et Potestatis Intercedendi"
+    },
+    "description": {
+      "fi": "Valvojalle ei tarjota ymmärrettäviä perusteluja, varmuustasoa eikä helppoa tapaa kumota tai keskeyttää tekoälyn päätöstä, jolloin lakisääteinen ihmisen valvonta jää pelkäksi muodollisuudeksi.",
+      "en": "Human reviewers lack interpretable rationale, confidence cues, or an effective override mechanism to contest or halt automated AI outputs, reducing EU AI Act Article 14 oversight to rubber-stamping.",
+      "la": "Inspectores humani rationibus claris, indiciis fiduciae aut modo efficaci intercedendi carent, inspectionem humanam Articuli 14 ad meram formam redigentes."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1052,
+    "category": "AI Governance, Compliance & Observability",
+    "category_name": {
+      "fi": "Tekoälyn hallinto, sääntely ja havainnoitavuus",
+      "en": "AI Governance, Compliance & Observability",
+      "la": "Gubernatio AI, Conformitas et Observabilitas"
+    },
+    "title": {
+      "fi": "Toimittajasopimuksen koulutuskielto- ja nollasäilytysehdon puute",
+      "en": "Missing Vendor Zero-Retention & Training Opt-Out Safeguards",
+      "la": "Defectus Clausulae Non-Retentionis et Prohibitionis Institutionis"
+    },
+    "description": {
+      "fi": "Tekoälytoimittajan käyttöehdot sallivat asiakkaan syötteiden ja tulosteiden säilyttämisen tai hyödyntämisen uusien yleismallien koulutuksessa ilman sitovaa kirjallista kieltoehtoa.",
+      "en": "Commercial AI vendor terms allow customer prompts, files, and outputs to be retained for abuse review or model training due to missing contractual zero-data-retention and opt-out clauses.",
+      "la": "Conditiones venditoris AI retentionem mandatorum et usum eorum ad nova exemplaria instituenda permittunt propter defectum clausulae contractus de non-retentione."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1053,
+    "category": "AI Governance, Compliance & Observability",
+    "category_name": {
+      "fi": "Tekoälyn hallinto, sääntely ja havainnoitavuus",
+      "en": "AI Governance, Compliance & Observability",
+      "la": "Gubernatio AI, Conformitas et Observabilitas"
+    },
+    "title": {
+      "fi": "Tekoälykohtaisen havainnoinnin ja poikkeamakäsikirjojen (Playbook) puute",
+      "en": "Lack of AI-Specific Runtime Detection & Incident Playbooks",
+      "la": "Defectus Detectionis AI in Tempore Reali et Librorum Incidentium"
+    },
+    "description": {
+      "fi": "SOC-tiimillä ei ole hälytyssääntöjä kehoteinjektioyrityksille, poikkeaville työkalukutsuille tai token-piikeille eikä toimintamallia saastuneen vektorikannan tai hallinnasta karanneen agentin eristämiseksi.",
+      "en": "Security operations lack SIEM detections for prompt injection bursts, anomalous tool sequences, or token spikes, and have no rehearsed incident playbooks to contain poisoned RAG stores or rogue agents.",
+      "la": "Operatores securitatis regulis SIEM ad iniectiones mandatorum aut vocationes anomalas detegendas carent, nec libros incidentium ad bases RAG venenatas aut agentes erraticos continendos habent."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  },
+  {
+    "id": 1054,
+    "category": "AI Governance, Compliance & Observability",
+    "category_name": {
+      "fi": "Tekoälyn hallinto, sääntely ja havainnoitavuus",
+      "en": "AI Governance, Compliance & Observability",
+      "la": "Gubernatio AI, Conformitas et Observabilitas"
+    },
+    "title": {
+      "fi": "Epäselvä vastuunjako ja IPR-omistajuus tekoälyn virhetilanteissa",
+      "en": "Undefined Accountability & IP Liability Vacuum for AI Errors",
+      "la": "Incertitudo Responsabilitatis et Vacuitas Iuris in Erroribus AI"
+    },
+    "description": {
+      "fi": "Tekoälyjärjestelmälle ei ole nimetty liiketoimintaomistajaa eikä toimittajan vastuita tai tekijänoikeussuojaa (IP indemnification) ole sovittu, jolloin virheen tai oikeusloukkauksen korvausvastuu jää tilaajalle.",
+      "en": "No executive owner is accountable for production AI risks and vendor contracts omit IP indemnification and error liability clauses, leaving the deploying organization exposed to all damages.",
+      "la": "Nullus rector pro periculis AI in productione respondet et contractus venditoris cautiones IPR et responsabilitatis omittunt, ita ut omnia damna in organizationem recidant."
+    },
+    "image_url": "/card_assets/images/preset_owasp_llm.webp"
+  }
+]

@@ -1,0 +1,800 @@
+{
+  "ai governance & ip": {
+    "prompts": {
+      "fi": [
+        "Onko tekoälymallien koulutusdata ja immateriaalioikeudet (IPR/tekijänoikeus) auditoitu ja sopimuksellisesti suojattu?",
+        "Miten varmistetaan, ettei luottamuksellista dataa tai liikesalaisuuksia vuoda julkisiin LLM-malleihin?"
+      ],
+      "en": [
+        "Has AI training data provenance and intellectual property licensing been audited against copyright exposure?",
+        "How do DLP safeguards prevent proprietary business secrets from leaking into commercial LLM prompts?"
+      ],
+      "la": [
+        "Num origo datorum institutionis AI et iura proprietatis intellectualis contra pericula auctorum probata sunt?",
+        "Quomodo praesidia DLP secretis negotiorum in exemplaria LLM commercialia effluere prohibent?"
+      ]
+    },
+    "framework": {
+      "fi": "EU AI Act Art. 50 (Transparency) · NIST AI RMF 1.0 (Govern & Map) · ISO/IEC 42001:2023",
+      "en": "EU AI Act Art. 50 (Transparency) · NIST AI RMF 1.0 (Govern & Map) · ISO/IEC 42001:2023",
+      "la": "EU AI Act Art. 50 (Transparentia) · NIST AI RMF 1.0 · ISO/IEC 42001:2023"
+    }
+  },
+  "eu regulation & sovereignty": {
+    "prompts": {
+      "fi": [
+        "Onko henkilötietojen siirrot kolmansiin maihin suojattu ja dokumentoitu asianmukaisesti (GDPR 5 luku)?",
+        "Täyttääkö arkkitehtuuri NIS2-direktiivin ja DORA-asetuksen tiukat poikkeamailmoitusvelvoitteet?"
+      ],
+      "en": [
+        "Are cross-border personal data transfers outside the EU/EEA documented and protected with adequate transfer safeguards (GDPR Chapter V)?",
+        "Does this architecture satisfy NIS2 (Art. 21 & 23) and DORA cybersecurity incident reporting duties?"
+      ],
+      "la": [
+        "Num translationes datorum personalium extra EU/EEA rite documentatae et custoditae sunt (GDPR Cap. V)?",
+        "Num haec architectura normis NIS2 Art. 21 et obligationibus relationis DORA satisfacit?"
+      ]
+    },
+    "framework": {
+      "fi": "GDPR Chapter V (Transfers) · NIS2 Directive Art. 21 · DORA Art. 28-30",
+      "en": "GDPR Chapter V (Transfers) · NIS2 Directive Art. 21 · DORA Art. 28-30",
+      "la": "GDPR Cap. V · Directivum NIS2 Art. 21 · DORA Art. 28-30"
+    }
+  },
+  "deep ai & autonomy": {
+    "prompts": {
+      "fi": [
+        "Onko autonomisten AI-agenttien toimivaltuudet ja työkalukutsut rajattu ihmisen hyväksynnällä (human-in-the-loop) korkean riskin toimissa?",
+        "Miten estetään epäsuora kehoteinjektio (prompt injection) ja agenttien hallitsematon ketjureaktio tuotantoympäristössä?"
+      ],
+      "en": [
+        "Are autonomous AI agent tool calls gated by human-in-the-loop approval for high-impact state changes?",
+        "How are indirect prompt injections and cascading autonomous agent loops contained in production?"
+      ],
+      "la": [
+        "Num vocationes instrumentorum agentis AI autonomi approbatione humana pro mutationibus gravibus astringuntur?",
+        "Quomodo iniectiones mandatorum indirectae et circuitus agentium autonomorum in productione continentur?"
+      ]
+    },
+    "framework": {
+      "fi": "OWASP LLM Top 10 2026 (LLM03 Excessive Agency) · OWASP Agentic ASI · EU AI Act Art. 14",
+      "en": "OWASP LLM Top 10 2026 (LLM03 Excessive Agency) · OWASP Agentic ASI · EU AI Act Art. 14",
+      "la": "OWASP LLM Top 10 2026 (LLM03) · OWASP Agentic ASI · EU AI Act Art. 14"
+    }
+  },
+  "change management & adoption": {
+    "prompts": {
+      "fi": [
+        "Onko loppukäyttäjille ja ylläpitotiimeille järjestetty roolikohtainen koulutus ja tuki ennen käyttöönottopäivää?",
+        "Miten varjo-IT:n (Shadow IT / Shadow AI) syntyminen estetään siirtymävaiheen aikana?"
+      ],
+      "en": [
+        "Have end-users and operations teams received role-specific training and support channels ahead of cutover?",
+        "How is Shadow IT and unsanctioned Shadow AI prevented during the transition period?"
+      ],
+      "la": [
+        "Num usores et greges operationum institutionem propriam et canales subsidii ante transitionem acceperunt?",
+        "Quomodo Shadow IT et Shadow AI non probata per tempus transitionis prohibentur?"
+      ]
+    },
+    "framework": {
+      "fi": "NIST CSF 2.0 GV.OC & PR.AT (Awareness & Training) · ISO/IEC 27001:2022 A.6.3",
+      "en": "NIST CSF 2.0 GV.OC & PR.AT (Awareness & Training) · ISO/IEC 27001:2022 A.6.3",
+      "la": "NIST CSF 2.0 GV.OC & PR.AT · ISO/IEC 27001:2022 A.6.3"
+    }
+  },
+  "ecosystem & integrations": {
+    "prompts": {
+      "fi": [
+        "Onko kolmannen osapuolen API-rajapinnat todennettu mTLS- tai OAuth2-protokollalla ja rajattu vähimpien oikeuksien periaatteella?",
+        "Miten riippuvuusketjun katketessa (kumppanin API poissa käytöstä) estetään palvelun täysi pysähtyminen?"
+      ],
+      "en": [
+        "Are third-party API integrations protected by mutual TLS or scoped OAuth2 tokens under Zero Trust?",
+        "How does graceful degradation handle third-party partner API outages during cutover?"
+      ],
+      "la": [
+        "Num integrationes API tertiarum partium per mTLS aut tesseras OAuth2 sub Zero Trust custodiuntur?",
+        "Quomodo degradatio lenis defectus API sociorum per transitionem tractat?"
+      ]
+    },
+    "framework": {
+      "fi": "OWASP ASVS 5.0 · NIST SP 800-207 Zero Trust Architecture",
+      "en": "OWASP ASVS 5.0 · NIST SP 800-207 Zero Trust Architecture",
+      "la": "OWASP ASVS 5.0 · NIST SP 800-207 Zero Trust"
+    }
+  },
+  "finance, scale & lock-in": {
+    "prompts": {
+      "fi": [
+        "Mikä on kustannusvaikutus, jos kuormitus kasvaa 10-kertaiseksi, ja onko käytössä hälytykset poikkeavasta laskutuksesta?",
+        "Onko olemassa testattu irtautumisstrategia (exit plan) ja datan vientikyky ilman toimittajariippuvuutta?"
+      ],
+      "en": [
+        "What is the cost exposure under a 10x traffic surge, and are spending anomaly alerts configured?",
+        "Is there a documented and tested exit strategy to migrate data without proprietary cloud lock-in?"
+      ],
+      "la": [
+        "Quod est periculum sumptuum sub decuplo fluctu commeatus, et num monita sumptuum configurata sunt?",
+        "Num consilium exitus probatum exstat ad data sine servitute nubis propriae migrandum?"
+      ]
+    },
+    "framework": {
+      "fi": "DORA Art. 30 (Exit Strategies) · ISO/IEC 27001:2022 A.8.14 (Redundancy)",
+      "en": "DORA Art. 30 (Exit Strategies) · ISO/IEC 27001:2022 A.8.14 (Redundancy)",
+      "la": "DORA Art. 30 (Consilia Exitus) · ISO/IEC 27001:2022 A.8.14"
+    }
+  },
+  "migration & cutover chaos": {
+    "prompts": {
+      "fi": [
+        "Mikä on tarkka palautumisaika (RTO) ja suurin sallittu datatappio (RPO), jos tuotantosiirto epäonnistuu ja tarvitaan rollback?",
+        "Onko siirtymävaiheen data validoitu molemminpuolisesti eheystarkistuksin (checksums & reconciliation)?"
+      ],
+      "en": [
+        "What are the exact RTO and RPO thresholds if production cutover fails and roll-back is required?",
+        "Is cross-system data integrity cryptographically verified via reconciliation checksums during data migration?"
+      ],
+      "la": [
+        "Quae sunt exactae metae RTO et RPO si transitio productionis deficit et regressus requiritur?",
+        "Num integritas datorum inter systemata per summas verificationis cryptographice probatur?"
+      ]
+    },
+    "framework": {
+      "fi": "DORA Art. 11 (ICT Business Continuity) · NIST CSF 2.0 RC.RP (Recovery Planning)",
+      "en": "DORA Art. 11 (ICT Business Continuity) · NIST CSF 2.0 RC.RP (Recovery Planning)",
+      "la": "DORA Art. 11 · NIST CSF 2.0 RC.RP"
+    }
+  },
+  "operations & 24/7 resilience": {
+    "prompts": {
+      "fi": [
+        "Onko valmiuspäivystyksellä (on-call) selkeät eskalaatiopolut, ajantasaiset toimintaohjeet (runbook) ja 24/7-hälytyskanavat?",
+        "Miten havaitaan ja eristetään osittainen vikaantuminen (silent failure / gray outage) ennen asiakasvaikutusta?"
+      ],
+      "en": [
+        "Are 24/7 on-call escalation paths, updated runbooks, and multi-channel paging tested and ready?",
+        "How are gray failures and partial degradation detected and isolated before customer disruption?"
+      ],
+      "la": [
+        "Num semitae escalationis 24/7, libri cursuum renovati et vocatio multicanalis paratae sunt?",
+        "Quomodo defectus taciti et degradationes partiales ante damnum clientium deteguntur?"
+      ]
+    },
+    "framework": {
+      "fi": "DORA Art. 17-23 (ICT Incident Management) · NIS2 Art. 23 (Early Warning & Notification)",
+      "en": "DORA Art. 17-23 (ICT Incident Management) · NIS2 Art. 23 (Early Warning & Notification)",
+      "la": "DORA Art. 17-23 · NIS2 Art. 23"
+    }
+  },
+  "security, identity & iam": {
+    "prompts": {
+      "fi": [
+        "Onko kaikki hallintatunnukset ja palvelutunnukset suojattu kalastelunkestävällä MFA:lla ja lyhytikäisillä tokeneilla?",
+        "Onko käyttöoikeudet auditoitu ja rajattu vähimpien oikeuksien periaatteen (least privilege / JIT) mukaisesti?"
+      ],
+      "en": [
+        "Are all administrative credentials and service accounts guarded by phishing-resistant MFA and ephemeral tokens?",
+        "Are privileged access rights audited and enforced according to least privilege and JIT access?"
+      ],
+      "la": [
+        "Num omnia testimonialia administrativa et rationes servitii per MFA et tesseras breves custodiuntur?",
+        "Num iura accessus privilegiati secundum minimum privilegii et JIT examinata sunt?"
+      ]
+    },
+    "framework": {
+      "fi": "OWASP ASVS 5.0 · NIST SP 800-63B Digital Identity · ISO 27001 A.5.15-A.5.18",
+      "en": "OWASP ASVS 5.0 · NIST SP 800-63B Digital Identity · ISO 27001 A.5.15-A.5.18",
+      "la": "OWASP ASVS 5.0 · NIST SP 800-63B · ISO 27001 A.5.15-A.5.18"
+    }
+  },
+  "vendor governance & lifecycle": {
+    "prompts": {
+      "fi": [
+        "Onko toimittajan ja alihankkijoiden turvallisuustaso (SLA, tietomurtovastuut, sertifioinnit) auditoitu ja sitova?",
+        "Miten toimittajan elinkaaripäivitykset (EOL/EOS) ja tietoturvapaikkaukset hallitaan ilman tuotantokatkoja?"
+      ],
+      "en": [
+        "Are vendor and third-party supply chain SLAs, incident notification duties, and SOC 2/ISO reports validated?",
+        "How are vendor end-of-life (EOL/EOS) milestones and emergency vulnerability patches managed?"
+      ],
+      "la": [
+        "Num pacta SLA venditorum, obligationes relationis incidentium et relationes SOC 2/ISO probatae sunt?",
+        "Quomodo fines vitae venditorum (EOL/EOS) et correctiones vulnerabilitatum urgentium administrantur?"
+      ]
+    },
+    "framework": {
+      "fi": "DORA Art. 28 (ICT Third-Party Risk Management) · NIS2 Art. 21(2)(d) (Supply Chain)",
+      "en": "DORA Art. 28 (ICT Third-Party Risk Management) · NIS2 Art. 21(2)(d) (Supply Chain)",
+      "la": "DORA Art. 28 · NIS2 Art. 21(2)(d)"
+    }
+  },
+  "prompt, context & guardrail attacks": {
+    "prompts": {
+      "fi": [
+        "Onko epäluotettava ulkoinen data (sähköpostit, PDF:t, kuvat, verkkosivut) eristetty rakenteellisesti järjestelmäohjeista epäsuorien kehoteinjektioiden estämiseksi?",
+        "Oletetaanko arkkitehtuurissa, että piilotettu konteksti ja järjestelmäkehote voivat vuotaa, vai nojaako tietoturva kehotteiden salaisuuteen?"
+      ],
+      "en": [
+        "Is untrusted external content (emails, PDFs, images, web pages) structurally separated from system instructions to resist indirect and multimodal prompt injection?",
+        "Does the architecture enforce authorization deterministically outside the LLM assuming system prompts and hidden context can always leak?"
+      ],
+      "la": [
+        "Num materia externa non fida ab instructionibus systematis structurate separatur ad iniectiones indirectas et multimodales prohibendas?",
+        "Num architectura auctorizationem extra LLM deterministice imponit, supponens contextum occultum semper patefieri posse?"
+      ]
+    },
+    "framework": {
+      "fi": "OWASP LLM Top 10 2026 (LLM01, LLM08) · MITRE ATLAS (AML.T0051)",
+      "en": "OWASP LLM Top 10 2026 (LLM01, LLM08) · MITRE ATLAS (AML.T0051)",
+      "la": "OWASP LLM Top 10 2026 (LLM01, LLM08) · MITRE ATLAS"
+    }
+  },
+  "data privacy, rag & knowledge security": {
+    "prompts": {
+      "fi": [
+        "Tarkistetaanko jokaisen käyttäjän ja asiakasorganisaation (tenant) pääsyoikeudet (ACL) deterministisesti RAG-vektorihaussa ennen dokumenttien syöttämistä malliin?",
+        "Miten henkilötietojen maskaus (DLP), lokien puhdistus ja GDPR-poisto-oikeus varmistetaan koko RAG- ja vektorikantaputkessa?"
+      ],
+      "en": [
+        "Are per-user and per-tenant ACL permissions enforced deterministically during RAG retrieval before chunks enter the prompt context?",
+        "How are PII redaction, observability log scrubbing, and GDPR right-to-erasure tombstoning enforced across vector indexes?"
+      ],
+      "la": [
+        "Num iura aditus (ACL) pro quoque usore et inquilino in inquisitione RAG ante insertionem in contextum deterministice probantur?",
+        "Quomodo purgatio PII, acta observabilitatis et ius delendi GDPR in indicibus vectorum custodiuntur?"
+      ]
+    },
+    "framework": {
+      "fi": "OWASP LLM Top 10 2026 (LLM02, LLM09) · GDPR Art. 5 & 17 · NIST AI 600-1",
+      "en": "OWASP LLM Top 10 2026 (LLM02, LLM09) · GDPR Art. 5 & 17 · NIST AI 600-1",
+      "la": "OWASP LLM Top 10 2026 (LLM02, LLM09) · GDPR Art. 5 & 17 · NIST AI 600-1"
+    }
+  },
+  "ai supply chain & model integrity": {
+    "prompts": {
+      "fi": [
+        "Ylläpidetäänkö käytetyistä malleista, opetusaineistoista ja MCP-palvelimista ajantasaista AI-SBOM:ia, versiolukituksia ja kryptografisia tarkistuksia (esim. safetensors)?",
+        "Miten havaitaan kolmannen osapuolen MCP-työkalujen tai pilvimallien hiljaiset päivitykset (rug pull / model drift) ennen tuotantovaikutusta?"
+      ],
+      "en": [
+        "Do teams maintain an AI-SBOM with pinned model versions, safe weight formats (safetensors), and cryptographic provenance checks for models and MCP servers?",
+        "How are silent upstream model updates, fine-tuning backdoors, or MCP tool description mutations detected before impacting production?"
+      ],
+      "la": [
+        "Num greges AI-SBOM cum versionibus fixis, formis tutis (safetensors) et probatione originis pro exemplaribus et servitoribus MCP servant?",
+        "Quomodo mutationes tacitae exemplarium, ianuae posticae aut mutationes descriptionum MCP ante damnum deteguntur?"
+      ]
+    },
+    "framework": {
+      "fi": "OWASP LLM Top 10 2026 (LLM04, LLM05) · OWASP Agentic ASI04 · MITRE ATLAS",
+      "en": "OWASP LLM Top 10 2026 (LLM04, LLM05) · OWASP Agentic ASI04 · MITRE ATLAS",
+      "la": "OWASP LLM Top 10 2026 (LLM04, LLM05) · OWASP Agentic ASI04 · MITRE ATLAS"
+    }
+  },
+  "agentic execution, tools & output safety": {
+    "prompts": {
+      "fi": [
+        "Toimiiko jokainen AI-agentti käyttäjäkohtaisella minimioikeuksien delegoinnilla, tiukassa sandboxissa ja ihmishyväksynnän takana tuhoisissa toimissa?",
+        "Validoidaanko kaikki LLM-tulosteet, agenttien välinen viestintä ja pitkäaikaisen muistin päivitykset deterministisesti ennen suorittamista?"
+      ],
+      "en": [
+        "Does every AI agent run under per-user least-privilege delegation, strict sandboxing, explicit kill-switches, and human approval for high-impact actions?",
+        "Are all LLM outputs, tool parameters, inter-agent messages, and long-term memory writes deterministically validated before execution?"
+      ],
+      "la": [
+        "Num omnis agens AI sub delegatione minimi privilegii, in capsa harenae stricta, cum interruptore et approbatione humana operatur?",
+        "Num omnes exitus LLM, parametri instrumentorum, nuntii inter agentes et memoria diuturna ante exsecutionem deterministice probantur?"
+      ]
+    },
+    "framework": {
+      "fi": "OWASP LLM Top 10 2026 (LLM03, LLM10) · OWASP Agentic Top 10 (ASI01–ASI08, ASI10)",
+      "en": "OWASP LLM Top 10 2026 (LLM03, LLM10) · OWASP Agentic Top 10 (ASI01–ASI08, ASI10)",
+      "la": "OWASP LLM Top 10 2026 (LLM03, LLM10) · OWASP Agentic ASI01–ASI08, ASI10"
+    }
+  },
+  "reliability, misinformation & resource abuse": {
+    "prompts": {
+      "fi": [
+        "Ovatko token-, konteksti-, rekursiosyvyys- ja kustannuskatot pakotettuja jokaiselle käyttäjälle ja agentille Denial-of-Wallet-hyökkäysten estämiseksi?",
+        "Miten hallusinaatiot, slopsquatting-riippuvuudet ja ihmisen hyväksymisväsymys (automation bias) torjutaan kriittisissä työnkuluissa?"
+      ],
+      "en": [
+        "Are per-user token limits, recursion depth caps, spend ceilings, and deterministic fallbacks enforced to prevent Denial-of-Wallet and outages?",
+        "How are hallucinations, slopsquatting package suggestions, systematic bias, and human approval fatigue mitigated through continuous red-teaming?"
+      ],
+      "la": [
+        "Num limites tesserarum, profunditatis recursionis, sumptuum et viae subsidiariae ad Denial-of-Wallet prohibendum imponuntur?",
+        "Quomodo hallucinationes, slopsquatting, inclinationes et fatigatio approbationis per probationes continuas mitigantur?"
+      ]
+    },
+    "framework": {
+      "fi": "OWASP LLM Top 10 2026 (LLM06, LLM07) · OWASP Agentic ASI09 · NIST AI 600-1",
+      "en": "OWASP LLM Top 10 2026 (LLM06, LLM07) · OWASP Agentic ASI09 · NIST AI 600-1",
+      "la": "OWASP LLM Top 10 2026 (LLM06, LLM07) · OWASP Agentic ASI09 · NIST AI 600-1"
+    }
+  },
+  "ai governance, compliance & observability": {
+    "prompts": {
+      "fi": [
+        "Onko järjestelmän EU AI Act -riskiluokka, läpinäkyvyysmerkinnät, ihmisen valvonta (Art. 14) ja toimittajan nollasäilytysehdot dokumentoitu ja todennettu?",
+        "Tuottaako alusta muuttumattomat auditointilokit agenttitoiminnoista sekä reaaliaikaiset SOC-hälytykset ja poikkeamakäsikirjat AI-uhkiin?"
+      ],
+      "en": [
+        "Have EU AI Act risk classification, transparency disclosures (Art. 50), human oversight (Art. 14), and vendor zero-retention clauses been verified?",
+        "Do immutable agent audit trails, SIEM detections, and rehearsed AI incident playbooks cover Shadow AI, RAG poisoning, and rogue agents?"
+      ],
+      "la": [
+        "Num classificatio EU AI Act, transparentia (Art. 50), inspectio humana (Art. 14) et clausulae non-retentionis probatae sunt?",
+        "Num acta auditionis immutabilia, detectiones SIEM et libri incidentium AI Shadow AI et agentes erraticos tegunt?"
+      ]
+    },
+    "framework": {
+      "fi": "EU AI Act (EU) 2024/1689 Art. 9, 14, 15, 50 · NIST AI RMF 1.0 · ISO/IEC 42001:2023",
+      "en": "EU AI Act (EU) 2024/1689 Art. 9, 14, 15, 50 · NIST AI RMF 1.0 · ISO/IEC 42001:2023",
+      "la": "EU AI Act (EU) 2024/1689 Art. 9, 14, 15, 50 · NIST AI RMF 1.0 · ISO/IEC 42001"
+    }
+  },
+  "dora ict governance & risk framework": {
+    "prompts": {
+      "fi": [
+        "Ovatko hallituksen ICT-valvontavastuu, kriittisten tai tärkeiden toimintojen (CIF) riippuvuuskartta ja legacy-järjestelmien riskiarviot ajantasaisia ja riippumattomasti auditoituja?",
+        "Päivitetäänkö ICT-riskikehystä, muutoksenhallintaa ja budjettia järjestelmällisesti poikkeamien ja resilienssitestien oppien pohjalta (Art. 6, 13)?"
+      ],
+      "en": [
+        "Are management body ICT oversight, critical or important function (CIF) asset mappings, and legacy system risk assessments current and independently audited?",
+        "Are change management, budgets, and the ICT risk framework systematically updated from post-incident and resilience testing lessons (Art. 6, 13)?"
+      ],
+      "la": [
+        "Num inspectio ICT corporis moderationis, mappatio functionum criticarum (CIF) et aestimationes systematum veterum renovatae et auditae sunt?",
+        "Num moderatio mutationum et tabula periculorum ICT ex lectionibus incidentium et probationum systematice renovantur?"
+      ]
+    },
+    "framework": {
+      "fi": "DORA (EU) 2022/2554 Art. 5-8, 13, 16 · RTS (EU) 2024/1774",
+      "en": "DORA (EU) 2022/2554 Art. 5-8, 13, 16 · RTS (EU) 2024/1774",
+      "la": "DORA (EU) 2022/2554 Art. 5-8, 13, 16 · RTS (EU) 2024/1774"
+    }
+  },
+  "dora protection, continuity & recovery": {
+    "prompts": {
+      "fi": [
+        "Täyttävätkö PAM/MFA, salaus- ja varmennehallinta, verkkosegmentointi sekä paikkaus-SLA:t RTS (EU) 2024/1774:n vaatimukset kriittisissä ydintoiminnoissa?",
+        "Onko muuttumattomat varmuuskopiot, puhdas palautusympäristö, RPO/RTO-rajat ja kriisiviestintäsuunnitelmat todennettu todellisella kuormalla (Art. 11–14)?"
+      ],
+      "en": [
+        "Do PAM/MFA, cryptography/certificate lifecycle, network segmentation, and patch SLAs satisfy RTS (EU) 2024/1774 across critical financial systems?",
+        "Are immutable backups, clean-room recovery, replication RPO limits, secondary site capacity, and crisis communication plans verified (Art. 11–14)?"
+      ],
+      "la": [
+        "Num PAM/MFA, cryptographia, segmentatio retis et correctiones vulnerabilitatum normis RTS (EU) 2024/1774 satisfaciunt?",
+        "Num exemplaria immutabilia, recuperatio munda, fines RPO/RTO et consilia communicationis discriminis probata sunt?"
+      ]
+    },
+    "framework": {
+      "fi": "DORA (EU) 2022/2554 Art. 9-14 · RTS (EU) 2024/1774",
+      "en": "DORA (EU) 2022/2554 Art. 9-14 · RTS (EU) 2024/1774",
+      "la": "DORA (EU) 2022/2554 Art. 9-14 · RTS (EU) 2024/1774"
+    }
+  },
+  "dora incident management & reporting": {
+    "prompts": {
+      "fi": [
+        "Tunnistetaanko merkittävät ICT- ja maksuhäiriöt RTS (EU) 2024/1772:n kynnysarvoilla, ja onnistuvatko 4 h / 24 h ensi-ilmoitus, 72 h väliraportti ja 1 kk loppuraportti?",
+        "Toimittaako ICT-toimittaja häiriötelemetrian viiveettä, ja säilyvätkö forensiset lokit ja asiakastiedotus (Art. 19(3)) toimintakunnossa kriisin aikana?"
+      ],
+      "en": [
+        "Are major ICT and payment incidents classified against RTS (EU) 2024/1772 thresholds to meet 4h/24h initial, 72h intermediate, and 1-month final filings?",
+        "Do vendors deliver timely incident telemetry, and are forensic logs, client disclosures (Art. 19(3)), and post-incident remediations enforced?"
+      ],
+      "la": [
+        "Num incidentia maiora ICT et solutionum secundum RTS 2024/1772 ordinantur ad terminos 4h/24h, 72h et 1 mensis servandos?",
+        "Num venditores telemetriam statim tradunt et acta forensia, nuntii clientium atque emendationes custodiuntur?"
+      ]
+    },
+    "framework": {
+      "fi": "DORA (EU) 2022/2554 Art. 17-23 · RTS (EU) 2024/1772 · RTS/ITS (EU) 2025/301-302",
+      "en": "DORA (EU) 2022/2554 Art. 17-23 · RTS (EU) 2024/1772 · RTS/ITS (EU) 2025/301-302",
+      "la": "DORA Art. 17-23 · RTS 2024/1772 · RTS/ITS 2025/301-302"
+    }
+  },
+  "dora resilience testing & tlpt": {
+    "prompts": {
+      "fi": [
+        "Kattaako vuosittainen testausohjelma kaikki Art. 25:n osa-alueet tuotantoa vastaavassa ympäristössä, ja harjoitellaanko DR-failover sekä varmuuskopioiden palautus kuormalla?",
+        "Täyttääkö 3 vuoden TLPT-sykli RTS (EU) 2025/1190:n ja TIBER-EU:n vaatimukset (kriittiset toimittajat / pooled testing, testaajien riippumattomuus ja live-turvamekanismit)?"
+      ],
+      "en": [
+        "Does the annual testing programme cover all Article 25 assessments in production-like environments alongside loaded DR failover and backup restore drills?",
+        "Does the 3-year TLPT cycle satisfy RTS (EU) 2025/1190 and TIBER-EU across critical providers (pooled testing), tester independence, and live safeguards?"
+      ],
+      "la": [
+        "Num programma probationum annuum omnia elementa Art. 25 et exercitationes DR sub onere vero comprehendit?",
+        "Num cyclus TLPT triennalis normis RTS 2025/1190 et TIBER-EU de praebitoribus criticis, independentia et cautelis satisfacit?"
+      ]
+    },
+    "framework": {
+      "fi": "DORA (EU) 2022/2554 Art. 24-27 · RTS (EU) 2025/1190 · ECB TIBER-EU",
+      "en": "DORA (EU) 2022/2554 Art. 24-27 · RTS (EU) 2025/1190 · ECB TIBER-EU",
+      "la": "DORA Art. 24-27 · RTS (EU) 2025/1190 · ECB TIBER-EU"
+    }
+  },
+  "dora third-party ict risk & contracts": {
+    "prompts": {
+      "fi": [
+        "Onko tietorekisteri (ITS 2024/2956) täydellinen, ennakkoriskiarviot tehty ja kriittisten toimittajien alihankintaketjut hallinnassa (RTS 2025/532)?",
+        "Sisältävätkö kaikki kriittisten toimintojen sopimukset Art. 30:n tarkastus-, irtisanomis- ja siirtymäkauden ehdot sekä testatun irtautumisstrategian?"
+      ],
+      "en": [
+        "Is the Register of Information (ITS 2024/2956) complete, pre-contractual due diligence enforced, and fourth-party subcontracting governed under RTS (EU) 2025/532?",
+        "Do all critical-function contracts enforce Art. 30 audit, termination, and transition clauses backed by tested exit plans and CTPP oversight readiness?"
+      ],
+      "la": [
+        "Num Registrum Informationis (ITS 2024/2956) completum est et catena sublocationis sub RTS 2025/532 custoditur?",
+        "Num omnia pacta clausulas Art. 30 de auditione, terminatione, transitione et consiliis exitus probatis continent?"
+      ]
+    },
+    "framework": {
+      "fi": "DORA (EU) 2022/2554 Art. 28-44 · ITS (EU) 2024/2956 · RTS (EU) 2025/532",
+      "en": "DORA (EU) 2022/2554 Art. 28-44 · ITS (EU) 2024/2956 · RTS (EU) 2025/532",
+      "la": "DORA Art. 28-44 · ITS 2024/2956 · RTS 2025/532"
+    }
+  },
+  "dora threat intelligence & information sharing": {
+    "prompts": {
+      "fi": [
+        "Osallistuuko organisaatio luotettuihin alan uhkatiedon vaihtoyhteisöihin TLP-säännöin, GDPR-/pankkisalaisuussuojin ja viranomaisilmoituksin (Art. 45)?",
+        "Syötetäänkö vastaanotetut IoC- ja TTP-tiedot automaattisesti SIEM/EDR-havainnointiin ja TLPT-skenaarioihin, ja hyödynnetäänkö vapaaehtoista uhkailmoituskanavaa?"
+      ],
+      "en": [
+        "Does the entity participate in trusted financial threat-sharing communities with TLP rules, GDPR/secrecy scrubbing, and supervisory notice (Art. 45)?",
+        "Are received IoCs and TTPs operationalized into SIEM/EDR detections and TLPT scenarios, alongside voluntary significant cyber threat reporting?"
+      ],
+      "la": [
+        "Num organizatio communitatibus fidis commutationis minarum cum regulis TLP, custodia GDPR et notificatione (Art. 45) interest?",
+        "Num IoC et TTP recepta in detectiones SIEM/EDR et probationes TLPT automatice transferuntur?"
+      ]
+    },
+    "framework": {
+      "fi": "DORA (EU) 2022/2554 Art. 19(2) & Art. 45 · RTS (EU) 2025/301",
+      "en": "DORA (EU) 2022/2554 Art. 19(2) & Art. 45 · RTS (EU) 2025/301",
+      "la": "DORA Art. 19(2) & Art. 45 · RTS (EU) 2025/301"
+    }
+  },
+  "nis2 governance, scope & accountability": {
+    "prompts": {
+      "fi": [
+        "Onko keskeisen/tärkeän toimijan soveltamisala, toimijaluetteloilmoitus (Art. 27), konsernikattavuus ja johdon koulutus/hyväksyntä (Art. 20) dokumentoitu valvontavalmiuteen?",
+        "Ovatko henkilöstöturvallisuus, taustaselvitykset, roolikohtainen kyberhygienia ja offboarding-prosessit kattavasti käytössä (2024/2690)?"
+      ],
+      "en": [
+        "Are essential/important entity registration (Art. 27), cross-border jurisdiction (Art. 26), subsidiary alignment, and executive training/approval (Art. 20) audit-ready?",
+        "Are HR security vetting, role-based cyber hygiene training, and rapid access revocation upon offboarding enforced (Reg. 2024/2690)?"
+      ],
+      "la": [
+        "Num registratio entitatis (Art. 27), iurisdictio (Art. 26), gubernatio societatum et institutio rectorum (Art. 20) ad auditionem paratae sunt?",
+        "Num securitas personarum, hygiena cybernetica et revocatio accessus in discessu sub Reg. 2024/2690 imponuntur?"
+      ]
+    },
+    "framework": {
+      "fi": "NIS2 (EU) 2022/2555 Art. 3, 20, 26-27, 32-34 · Reg. (EU) 2024/2690 · Kyberturvallisuuslaki (124/2025)",
+      "en": "NIS2 (EU) 2022/2555 Art. 3, 20, 26-27, 32-34 · Reg. (EU) 2024/2690 · ENISA Guidance",
+      "la": "Directivum NIS2 Art. 3, 20, 26-27, 32-34 · Reg. (EU) 2024/2690"
+    }
+  },
+  "nis2 risk analysis, assets & secure lifecycle": {
+    "prompts": {
+      "fi": [
+        "Perustuuko all-hazards-riskianalyysi ajantasaiseen IT/OT-omaisuusluetteloon, ja sisällytetäänkö tietoturvavaatimukset hankintaan, kehitykseen (SDLC) ja muutoksenhallintaan?",
+        "Toimivatko haavoittuvuushallinta, CVD (security.txt), EOL-järjestelmien eristys ja riippumaton vaikuttavuuden testaus (Art. 21(2)(e–f)) aukottomasti?"
+      ],
+      "en": [
+        "Is the all-hazards risk analysis backed by a complete IT/OT asset inventory, with security requirements embedded in acquisition, SDLC, and change control?",
+        "Are vulnerability SLAs, CVD (security.txt), EOL isolation, and independent control effectiveness audits (Art. 21(2)(e–f)) tracked to closure?"
+      ],
+      "la": [
+        "Num analysis periculorum omnium in inventario IT/OT fundatur, et securitas in emptione, SDLC et mutationibus inseritur?",
+        "Num gestio vulnerabilitatum, CVD, isolatio EOL et auditiones efficaciae (Art. 21(2)(e-f)) ad finem sequuntur?"
+      ]
+    },
+    "framework": {
+      "fi": "NIS2 (EU) 2022/2555 Art. 21(2)(a,e,f) · Reg. (EU) 2024/2690 · ISO/IEC 27001:2022",
+      "en": "NIS2 (EU) 2022/2555 Art. 21(2)(a,e,f) · Reg. (EU) 2024/2690 · ISO/IEC 27001:2022",
+      "la": "Directivum NIS2 Art. 21(2)(a,e,f) · Reg. (EU) 2024/2690 · ISO/IEC 27001"
+    }
+  },
+  "nis2 supply chain & third-party security": {
+    "prompts": {
+      "fi": [
+        "Onko suorien toimittajien, MSP/MSSP-kumppaneiden, alihankintaketjun ja pilven jaetun vastuun rajapintojen tietoturva arvioitu ja sidottu sopimuksiin?",
+        "Huomioidaanko laitteisto-/firmware-alkuperä, SBOM ja EU:n koordinoidut toimitusketjun riskiarvioinnit (Art. 22) kriittisissä hankinnoissa?"
+      ],
+      "en": [
+        "Are direct suppliers, MSP/MSSP access boundaries, N-tier sub-processors, and cloud shared responsibilities assessed and contractually binding?",
+        "Do procurements verify hardware/firmware provenance, software SBOMs, update signing, and EU coordinated risk assessments (Art. 22)?"
+      ],
+      "la": [
+        "Num praebitores directi, MSP/MSSP, sub-praebitores et limites responsabilitatis nubis aestimati et pactis astricti sunt?",
+        "Num emptiones originem apparatuum, SBOM, signationem renovationum et aestimationes coordinatas EU (Art. 22) probant?"
+      ]
+    },
+    "framework": {
+      "fi": "NIS2 (EU) 2022/2555 Art. 21(2)(d) & Art. 22 · Reg. (EU) 2024/2690",
+      "en": "NIS2 (EU) 2022/2555 Art. 21(2)(d) & Art. 22 · Reg. (EU) 2024/2690",
+      "la": "Directivum NIS2 Art. 21(2)(d) & Art. 22 · Reg. (EU) 2024/2690"
+    }
+  },
+  "nis2 access, cryptography & network/ot defense": {
+    "prompts": {
+      "fi": [
+        "Ovatko kalastelunkestävä MFA, PAM-holvit, toimittajien etähuoltoyhteydet ja OT/IT-verkkojen segmentointi (IEC 62443) teknisesti pakotettuja?",
+        "Kattavatko salaus- ja avainhallinta, DNS/BGP-suojaukset, EDR ja suojattu sisäinen viestintä (Art. 21(2)(h–j)) koko kriittisen ympäristön?"
+      ],
+      "en": [
+        "Are phishing-resistant MFA, PAM vaulting, controlled vendor remote maintenance, and strict OT/IT network segmentation (IEC 62443) enforced?",
+        "Do cryptography/PKI lifecycle, DNS/BGP hardening, endpoint EDR/NAC, and secured communications (Art. 21(2)(h–j)) cover all critical infrastructure?"
+      ],
+      "la": [
+        "Num MFA contra hamationem, PAM, sustentatio remota venditorum et segmentatio OT/IT (IEC 62443) technice imponuntur?",
+        "Num cryptographia/PKI, defensio DNS/BGP, EDR et communicationes tutae (Art. 21(2)(h-j)) totam infrastructuram tegunt?"
+      ]
+    },
+    "framework": {
+      "fi": "NIS2 (EU) 2022/2555 Art. 21(2)(g,h,i,j) · Reg. (EU) 2024/2690 · IEC 62443",
+      "en": "NIS2 (EU) 2022/2555 Art. 21(2)(g,h,i,j) · Reg. (EU) 2024/2690 · IEC 62443",
+      "la": "Directivum NIS2 Art. 21(2)(g-j) · Reg. (EU) 2024/2690 · IEC 62443"
+    }
+  },
+  "nis2 incident detection, handling & reporting": {
+    "prompts": {
+      "fi": [
+        "Havaitseeko keskitetty SIEM/SOC poikkeamat 24/7 ja tunnistaako tiimi asetuksen (EU) 2024/2690 kynnysarvot 24 h / 72 h / 1 kk CSIRT-raportointiin?",
+        "Onko palvelun vastaanottajille tiedottaminen (Art. 23(2)), forensisten lokien säilytys, toimittajan eskalaatio ja rajat ylittävä raportointi harjoiteltu?"
+      ],
+      "en": [
+        "Does 24/7 SIEM/SOC detection feed clear Reg. (EU) 2024/2690 significance triage to meet 24h early warning, 72h notification, and 1-month final CSIRT filings?",
+        "Are recipient disclosures (Art. 23(2)), immutable forensic preservation, vendor breach escalation, and cross-border filings rehearsed?"
+      ],
+      "la": [
+        "Num SIEM/SOC 24/7 incidentia detegit et limina Reg. 2024/2690 ad relationes 24h, 72h et 1 mensis CSIRT servat?",
+        "Num nuntii clientium (Art. 23(2)), conservatio forensis, escalatio venditorum et relationes transfinium exercitatae sunt?"
+      ]
+    },
+    "framework": {
+      "fi": "NIS2 (EU) 2022/2555 Art. 21(2)(b) & Art. 23 · Reg. (EU) 2024/2690 · Traficom NCSC-FI",
+      "en": "NIS2 (EU) 2022/2555 Art. 21(2)(b) & Art. 23 · Reg. (EU) 2024/2690 · ENISA Guidance",
+      "la": "Directivum NIS2 Art. 21(2)(b) & Art. 23 · Reg. (EU) 2024/2690"
+    }
+  },
+  "nis2 business continuity, physical & crisis resilience": {
+    "prompts": {
+      "fi": [
+        "Onko eristetyt muuttumattomat varmuuskopiot, realistiset RTO/RPO-tavoitteet, manuaaliset varamenettelyt ja varakanavan (out-of-band) kriisiviestintä harjoiteltu käytännössä?",
+        "Kattavatko fyysinen kulunvalvonta, varavoima ja jäähdytys (all-hazards), DDoS-suojaus ja yhteiset kriisiharjoitukset kriittiset kohteet (2024/2690)?"
+      ],
+      "en": [
+        "Are immutable offline backups, realistic RTO/RPO recovery sequences, manual degraded-mode procedures, and out-of-band crisis channels regularly rehearsed?",
+        "Do physical access controls, redundant power/cooling (all-hazards), DDoS scrubbing, and joint stakeholder exercises protect critical sites?"
+      ],
+      "la": [
+        "Num exemplaria immutabilia, metae RTO/RPO, modi manuales subsidiarii et canales communicationis discriminis exercitati sunt?",
+        "Num moderatio physica, energia redundans, defensio DDoS et exercitationes communes loca critica protegunt?"
+      ]
+    },
+    "framework": {
+      "fi": "NIS2 (EU) 2022/2555 Art. 21(2)(c) · Reg. (EU) 2024/2690 · ISO 22301",
+      "en": "NIS2 (EU) 2022/2555 Art. 21(2)(c) · Reg. (EU) 2024/2690 · ISO 22301",
+      "la": "Directivum NIS2 Art. 21(2)(c) · Reg. (EU) 2024/2690 · ISO 22301"
+    }
+  },
+  "a01:2025 broken access control": {
+    "prompts": {
+      "fi": [
+        "Tarkistetaanko objekti-, funktio- ja asiakasympäristötason (tenant_id) valtuutus keskitetysti palvelimella oletuksena estäen (deny-by-default) jokaisessa API-kutsussa?",
+        "Ovatko palvelimen ulospäin suuntautuvat pyynnöt (SSRF), CORS-sallintalistat, CSRF-suojaus ja sallittujen kenttien rajaus (mass assignment) tiukasti määriteltyjä?"
+      ],
+      "en": [
+        "Are object-level (BOLA), function-level (BFLA), and multi-tenant authorization checks enforced centrally deny-by-default on every server endpoint?",
+        "Are outbound server requests (SSRF), CORS allowlists, CSRF defenses, and model-binding allowlists strictly constrained?"
+      ],
+      "la": [
+        "Num moderatio aditus pro obiectis (BOLA), functionibus (BFLA) et inquilinis in servitore regula denegandi imponitur?",
+        "Num petitiones externae (SSRF), CORS, defensio CSRF et ligatio exemplarium stricte astringuntur?"
+      ]
+    },
+    "framework": {
+      "fi": "OWASP Top 10:2025 A01 · OWASP ASVS 5.0 · OWASP API Security Top 10 (API1, API5, API7)",
+      "en": "OWASP Top 10:2025 A01 · OWASP ASVS 5.0 · OWASP API Security Top 10 (API1, API5, API7)",
+      "la": "OWASP Top 10:2025 A01 · OWASP ASVS 5.0 · OWASP API Top 10"
+    }
+  },
+  "a02:2025 security misconfiguration": {
+    "prompts": {
+      "fi": [
+        "Onko julkinen pilvitallennus, tietokannat, debug-tilat, hallintapaneelit ja API-skeemat kovennettu ja poistettu tuotannosta automatisoidulla IaC-tarkistuksella?",
+        "Noudattavatko HTTP-tietoturvaotsakkeet (CSP, HSTS), pilvi-IAM-roolit ja ei-root-konttiajot vähimpien oikeuksien periaatetta ilman konfiguraation poikkeamista (drift)?"
+      ],
+      "en": [
+        "Are cloud storage buckets, databases, debug flags, admin endpoints, and GraphQL/OpenAPI specs hardened via automated IaC security gates?",
+        "Do HTTP security headers (CSP, HSTS), cloud IAM policies, and non-root containers enforce least privilege without manual configuration drift?"
+      ],
+      "la": [
+        "Num deposita nubis, bases datorum, modi debug et tabulae administrationis per IaC automatice firmata sunt?",
+        "Num capita securitatis HTTP (CSP, HSTS), regulae IAM et capsae sine root minimum privilegii sine derivatione servant?"
+      ]
+    },
+    "framework": {
+      "fi": "OWASP Top 10:2025 A02 · OWASP ASVS 5.0 · CIS Benchmarks",
+      "en": "OWASP Top 10:2025 A02 · OWASP ASVS 5.0 · CIS Benchmarks",
+      "la": "OWASP Top 10:2025 A02 · OWASP ASVS 5.0 · CIS Benchmarks"
+    }
+  },
+  "a03:2025 software supply chain failures": {
+    "prompts": {
+      "fi": [
+        "Generoidaanko jokaisesta julkaisusta SBOM, lukitaanko GitHub Actions -toiminnot ja konttikuvat täysiin SHA-tiivisteisiin ja käytetäänkö päivityksissä varoaikaa (cooldown)?",
+        "Suojataanko paketinhallinta dependency confusion -hyökkäyksiltä ja kolmannen osapuolen selainskriptit Subresource Integrity (SRI) -tarkistuksilla?"
+      ],
+      "en": [
+        "Are SBOMs generated per release, CI/CD actions and base images pinned to immutable SHA digests, and dependency updates gated with cooldown and SCA?",
+        "Are internal registries protected from dependency confusion/typosquatting and third-party browser scripts verified with SRI?"
+      ],
+      "la": [
+        "Num SBOM pro quaque editione generatur, actiones CI/CD et imagines per SHA figuntur et renovationes mora (cooldown) custodiuntur?",
+        "Num archiva contra confusionem dependentiarum et scripta externa per SRI proteguntur?"
+      ]
+    },
+    "framework": {
+      "fi": "OWASP Top 10:2025 A03 · SLSA Framework · NIST SSDF (SP 800-218)",
+      "en": "OWASP Top 10:2025 A03 · SLSA Framework · NIST SSDF (SP 800-218)",
+      "la": "OWASP Top 10:2025 A03 · SLSA Framework · NIST SSDF"
+    }
+  },
+  "a04:2025 cryptographic failures": {
+    "prompts": {
+      "fi": [
+        "Käyttääkö kaikki tiedonsiirto TLS 1.2+/1.3-salausta, salasanat Argon2id/scrypt/PBKDF2-hajautusta ja tallennettu data auditoitua AEAD-salausta (esim. AES-256-GCM + AAD)?",
+        "Onko kovakoodattujen salaisuuksien esto (secret scanning), CSPRNG-satunnaisuus ja automaattinen avainten kierrätys ja eriyttäminen käytössä?"
+      ],
+      "en": [
+        "Does all transport enforce TLS 1.2+/1.3, password storage use Argon2id/scrypt/PBKDF2, and data at rest use audited AEAD encryption without nonce reuse?",
+        "Are secret scanning, OS CSPRNG token generation, and automated key rotation with tenant/environment key separation enforced?"
+      ],
+      "la": [
+        "Num omnis transmissio TLS 1.2+/1.3, tesserae Argon2id/PBKDF2 et data in quiete cryptographiam AEAD probatam adhibent?",
+        "Num scrutatio secretorum, generatio CSPRNG et rotatio automatica clavium cum separatione imponuntur?"
+      ]
+    },
+    "framework": {
+      "fi": "OWASP Top 10:2025 A04 · OWASP ASVS 5.0 · NIST SP 800-57 & SP 800-132",
+      "en": "OWASP Top 10:2025 A04 · OWASP ASVS 5.0 · NIST SP 800-57 & SP 800-132",
+      "la": "OWASP Top 10:2025 A04 · OWASP ASVS 5.0 · NIST SP 800-57"
+    }
+  },
+  "a05:2025 injection": {
+    "prompts": {
+      "fi": [
+        "Käyttävätkö kaikki SQL/NoSQL-, LDAP-, XML- ja käyttöjärjestelmäkutsut parametroituja rajapintoja ilman dynaamista merkkijonoketjutusta tai shell-tulkkausta?",
+        "Onko selaimen DOM-tulosteet suojattu kontekstikohtaisella koodauksella (XSS), mallipohjat eristetty (SSTI) ja tiedostopolut kanonisoitu (Path Traversal / Zip Slip)?"
+      ],
+      "en": [
+        "Do all database, directory, XML, and subprocess calls strictly use parameterized APIs without string concatenation or shell interpretation?",
+        "Are DOM outputs context-encoded against XSS, templates sandboxed against SSTI, and file/archive paths canonicalized against traversal?"
+      ],
+      "la": [
+        "Num omnes vocationes SQL/NoSQL, LDAP, XML et systematis API parametrizatis sine concatenatione utuntur?",
+        "Num exitus DOM contra XSS, formae contra SSTI et semitae fasciculorum contra traversalem muniuntur?"
+      ]
+    },
+    "framework": {
+      "fi": "OWASP Top 10:2025 A05 · OWASP ASVS 5.0 · CWE Top 25 (CWE-79, CWE-89, CWE-78)",
+      "en": "OWASP Top 10:2025 A05 · OWASP ASVS 5.0 · CWE Top 25 (CWE-79, CWE-89, CWE-78)",
+      "la": "OWASP Top 10:2025 A05 · OWASP ASVS 5.0 · CWE Top 25"
+    }
+  },
+  "a06:2025 insecure design": {
+    "prompts": {
+      "fi": [
+        "Onko arkkitehtuurin luottamusrajat, väärinkäyttötapaukset (abuse cases) ja liiketoimintalogiikan invariantit (hinta, saldo, tilakone) mallinnettu ja pakotettu palvelimella?",
+        "Miten arkaluontoiset liiketoimintavirrat (varaukset, maksut, OTP-lähetys) suojataan automatisoidulta bottihyökkäykseltä ja asiakaspuolen manipuloinnilta?"
+      ],
+      "en": [
+        "Have trust boundaries, abuse cases, and server-side business invariants (pricing, quotas, workflow state machines) been threat-modeled by design?",
+        "How are sensitive flows (checkout, bookings, OTP dispatch) protected from automated bot abuse and client-side state tampering?"
+      ],
+      "la": [
+        "Num fines fiduciae, casus abusus et regulae negotiorum in servitore per exemplar minarum designati sunt?",
+        "Quomodo fluxus sensibiles contra abusum automatum et manipulationem clientis proteguntur?"
+      ]
+    },
+    "framework": {
+      "fi": "OWASP Top 10:2025 A06 · OWASP Cornucopia v2.0 · OWASP API Security Top 10 (API6)",
+      "en": "OWASP Top 10:2025 A06 · OWASP Cornucopia v2.0 · OWASP API Security Top 10 (API6)",
+      "la": "OWASP Top 10:2025 A06 · OWASP Cornucopia v2.0 · OWASP API6"
+    }
+  },
+  "a07:2025 authentication failures": {
+    "prompts": {
+      "fi": [
+        "Onko kirjautuminen, salasanan palautus ja OAuth/OIDC-virrat suojattu kutsurajoituksilla, kalastelunkestävällä MFA:lla, PKCE:llä ja tiukalla JWT-validoinnilla?",
+        "Mitätöidäänkö istunnot ja refresh-tokenit luotettavasti palvelimella uloskirjautumisessa ja salasanan vaihdossa, ja kierrätetäänkö koneidentiteetit automaattisesti?"
+      ],
+      "en": [
+        "Are login, recovery, and OAuth/OIDC flows hardened with rate limits, phishing-resistant MFA, PKCE, and strict JWT signature/iss/aud checks?",
+        "Are sessions rotated on login and revoked server-side on logout or password change, with short-lived automatically rotated machine identities?"
+      ],
+      "la": [
+        "Num ingressus, recuperatio et fluxus OAuth/OIDC per limites, MFA, PKCE et probationem JWT muniuntur?",
+        "Num sessiones in exitu revocantur et identitates machinarum breves automatice rotantur?"
+      ]
+    },
+    "framework": {
+      "fi": "OWASP Top 10:2025 A07 · OWASP ASVS 5.0 · NIST SP 800-63B",
+      "en": "OWASP Top 10:2025 A07 · OWASP ASVS 5.0 · NIST SP 800-63B",
+      "la": "OWASP Top 10:2025 A07 · OWASP ASVS 5.0 · NIST SP 800-63B"
+    }
+  },
+  "a08:2025 software or data integrity failures": {
+    "prompts": {
+      "fi": [
+        "Vältetäänkö epäluotettavan datan natiivideserialisointi, ja varmennetaanko ohjelmistopäivitysten, CI/CD-artefaktien ja saapuvien webhookien kryptografiset allekirjoitukset?",
+        "Suojataanko kriittinen liiketoimintadata ja automaattiset tietoputket eheystarkistuksilla, skeemavalidoinnilla ja muuttumattomalla kirjausketjulla?"
+      ],
+      "en": [
+        "Is native deserialization of untrusted inputs eliminated, and are updates, CI/CD artifacts (SLSA), and partner webhooks cryptographically verified?",
+        "Are critical ledgers, client-stored state, and automated ingestion pipelines protected by integrity checksums, schema validation, and append-only trails?"
+      ],
+      "la": [
+        "Num deserialisatio nativa indatorum non fidorum vitatur et renovationes, artefacta CI/CD atque webhooks cryptographice probantur?",
+        "Num data critica et canales automatici per summas integritatis et acta immutabilia custodiuntur?"
+      ]
+    },
+    "framework": {
+      "fi": "OWASP Top 10:2025 A08 · OWASP ASVS 5.0 · SLSA Supply-Chain Levels",
+      "en": "OWASP Top 10:2025 A08 · OWASP ASVS 5.0 · SLSA Supply-Chain Levels",
+      "la": "OWASP Top 10:2025 A08 · OWASP ASVS 5.0 · SLSA"
+    }
+  },
+  "a09:2025 security logging and alerting failures": {
+    "prompts": {
+      "fi": [
+        "Kirjataanko kaikki kriittiset tietoturvatapahtumat korrelaatiotunnistein keskitettyyn muuttumattomaan SIEM:iin ilman salaisuuksien tai PII:n vuotamista lokeihin?",
+        "Onko merkittäville poikkeamille määritelty viritetyt reaaliaikaiset hälytykset, riittävä forensinen säilytysaika ja CRLF-loki-injektion esto?"
+      ],
+      "en": [
+        "Are all security-critical events logged with correlation IDs and synced UTC timestamps to tamper-resistant SIEM storage without leaking credentials or PII?",
+        "Are actionable real-time alerts calibrated against alert fatigue, backed by adequate forensic retention and log-forging sanitization?"
+      ],
+      "la": [
+        "Num omnia eventa securitatis critica cum correlatione ad SIEM immutabile sine effluxu secretorum aut PII mittuntur?",
+        "Num monita realia contra fatigationem calibrata, retentio forensis et purgatio contra iniectionem actorum adsunt?"
+      ]
+    },
+    "framework": {
+      "fi": "OWASP Top 10:2025 A09 · OWASP ASVS 5.0 · NIST SP 800-92",
+      "en": "OWASP Top 10:2025 A09 · OWASP ASVS 5.0 · NIST SP 800-92",
+      "la": "OWASP Top 10:2025 A09 · OWASP ASVS 5.0 · NIST SP 800-92"
+    }
+  },
+  "a10:2025 mishandling of exceptional conditions": {
+    "prompts": {
+      "fi": [
+        "Päättyvätkö kaikki tietoturva-, valtuutus- ja validointivirheet turvallisesti estoon (fail-closed) vuotamatta kutsupinotietoja (stack trace) tai sisäisiä virheitä käyttäjälle?",
+        "Onko poikkeus- ja rinnakkaisuuspolut suojattu atomisilla transaktioilla ja peruutuksilla, TOCTOU-lukituksilla, resurssien vapautuksella ja katkaisinmekanismeilla (circuit breaker)?"
+      ],
+      "en": [
+        "Do all authentication, authorization, and validation faults fail closed without leaking stack traces, SQL errors, or internal topology to clients?",
+        "Are error and concurrency paths protected by atomic rollbacks, race-condition locks/idempotency, guaranteed resource cleanup, and bounded retries?"
+      ],
+      "la": [
+        "Num omnes errores securitatis clausi (fail-closed) desinunt sine patefactione vestigiorum internorum usori?",
+        "Num semitae errorum et concurrentiae per regressiones atomicas, seras contra TOCTOU, liberationem opum et limites iterationum muniuntur?"
+      ]
+    },
+    "framework": {
+      "fi": "OWASP Top 10:2025 A10 · OWASP ASVS 5.0 · CWE-755 / CWE-636 / CWE-362",
+      "en": "OWASP Top 10:2025 A10 · OWASP ASVS 5.0 · CWE-755 / CWE-636 / CWE-362",
+      "la": "OWASP Top 10:2025 A10 · OWASP ASVS 5.0 · CWE-755 / CWE-636"
+    }
+  }
+}

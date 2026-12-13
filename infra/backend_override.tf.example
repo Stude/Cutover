@@ -1,0 +1,9 @@
+# Copy this file to backend_override.tf (gitignored via *_override.tf)
+# to store OpenTofu/Terraform state in a remote Google Cloud Storage bucket.
+# Alternatively, run: STATE_BUCKET=<your-unique-state-bucket> make tofu-init
+terraform {
+  backend "gcs" {
+    bucket = "your-unique-state-bucket"
+    prefix = "cutover/state"
+  }
+}

@@ -1,0 +1,46 @@
+name: "🐛 Bug Report"
+description: "Report a bug or unexpected behavior in Cutover"
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report an issue! Please ensure you have read [SECURITY.md](../../SECURITY.md) if this involves a potential vulnerability.
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: A clear and concise description of what the bug is.
+      placeholder: Describe the problem...
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Exact steps to reproduce the behavior.
+      placeholder: |
+        1. Create a game with settings...
+        2. Open player link...
+        3. Attempt to...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What you expected to happen instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - "Local run (scripts/run_local.sh / standalone)"
+        - "Docker container"
+        - "Google Cloud Run / GCS"
+        - "Other"
+    validations:
+      required: true

@@ -1,0 +1,3566 @@
+openapi: 3.1.0
+info:
+  title: Cutover – SaaS Migration Threat Modeling Game API
+  version: 1.0.0
+  description: |
+    Zero-dependency REST API and asset server for **Cutover: The SaaS Migration Threat Modeling Game**.
+
+    ### Security & Privacy Architecture
+    - **Envelope Encryption at Rest**: Facilitator master records are encrypted with AES-256-GCM using PBKDF2-HMAC-SHA256 (`PBKDF2_ITERATIONS`, default `600000`) for password access (`master_pw` AAD) and HKDF-SHA256 for high-entropy `master_token` access (`master_token` AAD). Each player package is encrypted with the player's 128-bit `X-Player-Token` (`player:<sha256(token)>` AAD).
+    - **Mandatory Client-Side E2EE for Cloud Sync**: When `allow_server_sync` is enabled, player triage writes (`POST /api/games/{game_id}/player/triage`) strictly require client-side AES-256-GCM encryption (`e2ee: true`, `aad_bound: true`) using a per-player key derived via `HKDF-SHA256(rootKey, salt=game_id, info="player:" + player_id)` and AAD `"{game_id}:{player_id}"`. Plaintext triage uploads are rejected with `400`.
+    - **Zero-Knowledge Local Mode**: When `allow_server_sync` is `false` (either per-session or globally via `ALLOW_SERVER_SYNC=false`), the server rejects triage, avatar, and master-state writes with `403` (`server_sync_disabled`) and clients persist state only in browser storage.
+    - **Header-Only Player Credentials**: Player tokens are accepted strictly via the `X-Player-Token` request header and never in URL paths or query strings.
+    - **CSRF & Transport Defense**: All `POST` endpoints require `Content-Type: application/json`, enforce `Origin` / `Referer` validation (`403 forbidden`), cap request bodies at `MAX_PAYLOAD_BYTES` (default 256 KiB, `413 payload_too_large`), cap JSON nesting depth at 16, reject non-finite numbers (`NaN`/`Infinity`), and fail closed with `503 storage_unavailable` on storage backend outages.
+    - **GDPR Art. 17 Right to Erasure**: `POST /api/games/{game_id}/delete` permanently purges the game record and all encrypted envelopes from local or GCS storage.
+
+    ### HTTP Transport Conventions
+    - **Conditional Polling (`ETag` / `304`)**: Read endpoints supporting `ETag` honor `If-None-Match` (including weak `W/` tags and comma-separated lists) and return `304 Not Modified` with an empty body.
+    - **Compression**: JSON and compressible static responses larger than 1024 bytes are gzip-encoded when the client sends `Accept-Encoding: gzip` (`Vary: Accept-Encoding`).
+    - **Universal `HEAD` & `OPTIONS`**: Every `GET` route supports `HEAD` (identical status and headers, empty body). Every route supports `OPTIONS` CORS preflight returning `204 No Content` (CORS headers emitted when `CORS_ALLOWED_ORIGINS` is configured).
+    - **Dynamic Localization**: Localized text maps (`title`, `description`, `category_name`, `name`, `badge`, etc.) are filtered dynamically to the server's configured `SUPPORTED_LANGUAGES` (default `["en", "fi"]`, extensible with any ISO-639-1 code such as `la`).
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: http://localhost:8080
+    description: Local development server (HTTP)
+  - url: https://localhost:8080
+    description: Local TLS server (`--https` or `TLS_ENABLED=true`)
+  - url: https://{service}.a.run.app
+    description: Google Cloud Run deployment (managed HTTPS)
+    variables:
+      service:
+        default: cutover-example-ew
+        description: Cloud Run service hostname prefix
+
+tags:
+  - name: System & Catalog
+    description: Health checks, runtime configuration, core threat catalog, and built-in compliance/AI deck presets.
+  - name: Facilitator
+    description: Workshop creation, password/token unlock, live facilitator dashboard, master state persistence, and GDPR erasure.
+  - name: Timer
+    description: LAN- and cloud-synchronized countdown timer polling and facilitator controls.
+  - name: Player
+    description: Player workspace loading, mandatory E2EE triage sync, and avatar selection (`X-Player-Token`).
+  - name: Static & Metadata
+    description: Single-page web application shell, versioned static assets, card artwork, and RFC 9116 / crawler metadata routes.
+
+components:
+  securitySchemes:
+    MasterTokenHeader:
+      type: apiKey
+      in: header
+      name: X-Master-Token
+      description: |
+        256-bit facilitator master token returned by `POST /api/games` and `POST /api/games/{game_id}/unlock`.
+        Write endpoints and `/unlock` also accept `master_token` or `password` inside the JSON request body.
+    PlayerTokenHeader:
+      type: apiKey
+      in: header
+      name: X-Player-Token
+      description: |
+        128-bit player access token issued per participant in `POST /api/games` (`player_links[].token`).
+        Must be passed strictly in the `X-Player-Token` header.
+
+  parameters:
+    GameIdPath:
+      name: game_id
+      in: path
+      required: true
+      description: Unique workshop session identifier (`^[a-zA-Z0-9_-]{1,64}$`).
+      schema:
+        type: string
+        pattern: "^[a-zA-Z0-9_-]{1,64}$"
+      example: game_a1B2c3D4e5F6g7H8i9J0kL
+    PresetIdPath:
+      name: preset_id
+      in: path
+      required: true
+      description: Built-in preset deck identifier (`core`, `owasp_top10`, `owasp_llm`, `dora`, `nis2`).
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 64
+      examples:
+        core:
+          summary: Cutover Core (general-purpose starter example deck)
+          value: core
+        owaspTop10:
+          summary: OWASP Top 10:2025 Web & App Security
+          value: owasp_top10
+        owaspLlm:
+          summary: OWASP LLM & Agentic AI Security
+          value: owasp_llm
+        dora:
+          summary: DORA Financial Sector Resilience
+          value: dora
+        nis2:
+          summary: NIS2 Critical Infrastructure
+          value: nis2
+    IfNoneMatchHeader:
+      name: If-None-Match
+      in: header
+      required: false
+      description: Previously received `ETag` value for conditional polling (`304 Not Modified` on match).
+      schema:
+        type: string
+      example: '"9f86d081884c7d65"'
+    AssetVersionQuery:
+      name: v
+      in: query
+      required: false
+      description: Cache-busting `asset_version` hash from `/api/config`. When present on `/static/*`, enables 7-day immutable caching (`max-age=604800, immutable`).
+      schema:
+        type: string
+      example: a1b2c3d4e5
+
+  headers:
+    ETag:
+      description: Quoted 16-character SHA-256 content digest used with `If-None-Match`.
+      schema:
+        type: string
+      example: '"9f86d081884c7d65"'
+    CacheControl:
+      description: Cache-Control directive governing browser and proxy caching.
+      schema:
+        type: string
+      example: no-store, no-cache, must-revalidate, max-age=0
+
+  responses:
+    NotModified304:
+      description: Resource has not changed since the `ETag` supplied in `If-None-Match`. Empty response body.
+      headers:
+        ETag:
+          $ref: "#/components/headers/ETag"
+        Cache-Control:
+          $ref: "#/components/headers/CacheControl"
+    CorsPreflight204:
+      description: CORS preflight acknowledged with security headers (and `Access-Control-*` headers when `CORS_ALLOWED_ORIGINS` allows the request `Origin`).
+    BadRequest400:
+      description: Invalid path parameter, malformed JSON, or schema validation failure.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            invalidGameId:
+              summary: Malformed game_id path parameter
+              value:
+                error: Invalid game ID format.
+                error_code: invalid_game_id
+            validationError:
+              summary: Request payload validation failure
+              value:
+                error: Password must be at least 8 characters long.
+                error_code: bad_request
+            invalidJson:
+              summary: Malformed or deeply nested JSON body
+              value:
+                error: Invalid JSON payload.
+                error_code: bad_request
+    Unauthorized401:
+      description: Missing or invalid facilitator credentials or player token.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            invalidCredentials:
+              summary: Wrong facilitator password or master token
+              value:
+                error: Invalid password or master token.
+                error_code: invalid_credentials
+            invalidPlayerToken:
+              summary: Missing or mismatched X-Player-Token
+              value:
+                error: Invalid player token.
+                error_code: invalid_player_token
+    Forbidden403:
+      description: Server-side sync is disabled for this session/instance, or CSRF `Origin` check failed.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            serverSyncDisabled:
+              summary: Zero-Knowledge / server sync disabled
+              value:
+                error: Server synchronization is disabled for this game.
+                error_code: server_sync_disabled
+            csrfOriginRejected:
+              summary: Untrusted cross-site Origin header
+              value:
+                error: Untrusted Origin rejected.
+                error_code: forbidden
+    NotFound404:
+      description: Requested game session, player token record, preset deck, or endpoint was not found.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            gameNotFound:
+              summary: Game not found or expired
+              value:
+                error: Game not found or has expired.
+                error_code: game_not_found
+            sessionNotFound:
+              summary: Unknown game_id or player token hash
+              value:
+                error: Session not found or invalid credentials.
+                error_code: session_not_found
+            presetNotFound:
+              summary: Unknown or disabled preset deck
+              value:
+                error: Preset deck not found.
+                error_code: preset_not_found
+            endpointNotFound:
+              summary: Unknown API path
+              value:
+                error: Endpoint not found.
+                error_code: endpoint_not_found
+    RequestTimeout408:
+      description: Socket timed out while reading the HTTP request body (5-second deadline).
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error: Request body read timeout.
+            error_code: request_timeout
+    Conflict409:
+      description: Optimistic concurrency conflict (e.g., GCS generation precondition mismatch) persisted across retries; client should retry.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error: Concurrent update conflict. Please retry.
+            error_code: conflict_retry
+    PayloadTooLarge413:
+      description: Request body exceeds `MAX_PAYLOAD_BYTES` (default 256 KiB), E2EE ciphertext exceeds 65,536 chars, or encrypted storage bundle exceeds 2 MiB.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            maxPayloadBytes:
+              summary: HTTP body exceeds MAX_PAYLOAD_BYTES
+              value:
+                error: Payload exceeds maximum allowed size of 262144 bytes.
+                error_code: payload_too_large
+            e2eeCiphertextLimit:
+              summary: Per-player E2EE ciphertext exceeds 65,536 characters
+              value:
+                error: E2EE ciphertext exceeds per-player size limit.
+                error_code: payload_too_large
+            bundleStorageLimit:
+              summary: Serialized game bundle exceeds 2 MiB storage cap
+              value:
+                error: Game bundle exceeds maximum storage size.
+                error_code: payload_too_large
+    UnsupportedMediaType415:
+      description: Request `Content-Type` header is not `application/json`.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error: Content-Type must be application/json.
+            error_code: unsupported_media_type
+    TooManyRequests429:
+      description: Per-IP, per-game, global creation rate limit exceeded, or PBKDF2 worker semaphore saturated.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            rateLimited:
+              summary: General / session / creation / timer / static rate limit exceeded
+              value:
+                error: Too many requests. Please wait a moment.
+                error_code: rate_limited
+            authRateLimited:
+              summary: Authentication failure rate limit exceeded
+              value:
+                error: Too many authentication attempts. Please wait a moment.
+                error_code: auth_rate_limited
+            cryptoBusy:
+              summary: Concurrent PBKDF2 key-derivation slots busy
+              value:
+                error: Server busy processing cryptographic operations. Please retry shortly.
+                error_code: crypto_busy
+    InternalError500:
+      description: Unexpected server error, storage write failure, or corrupted encrypted record.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            internalError:
+              summary: Generic internal error
+              value:
+                error: Internal server error.
+                error_code: internal_error
+            corruptedRecord:
+              summary: Missing or malformed encrypted envelope in stored game bundle
+              value:
+                error: Corrupted game record.
+                error_code: corrupted_record
+    StorageUnavailable503:
+      description: Fail-closed response when the storage backend (local filesystem or Google Cloud Storage) is temporarily unavailable, or when the HTTP worker pool is saturated.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error: Storage backend temporarily unavailable.
+            error_code: storage_unavailable
+
+  schemas:
+    LocalizedText:
+      type: object
+      description: Map of ISO language codes (filtered to configured `SUPPORTED_LANGUAGES`, e.g., `en`, `fi`, `la`) to localized text strings.
+      additionalProperties:
+        type: string
+      example:
+        en: Migration & Cutover Chaos
+        la: Migratio et Chaos Transitus
+
+    LocalizedOrString:
+      description: Either a flat single-language string or a localized dictionary keyed by ISO language code.
+      oneOf:
+        - type: string
+        - $ref: "#/components/schemas/LocalizedText"
+
+    CardId:
+      description: Unique card identifier (non-negative integer or alphanumeric string up to 64 characters; prototype-pollution keys forbidden).
+      oneOf:
+        - type: integer
+          minimum: 0
+        - type: string
+          minLength: 1
+          maxLength: 64
+
+    ErrorResponse:
+      type: object
+      required: [error, error_code]
+      properties:
+        error:
+          type: string
+          description: Technical English diagnostic message.
+        error_code:
+          type: string
+          description: |
+            Stable machine-readable error code mapped to localized UI error messages.
+            Includes 18 explicit domain codes plus 10 generic HTTP-status fallback codes (`bad_request`, `unauthorized`, `forbidden`, `not_found`, `request_timeout`, `conflict_retry`, `payload_too_large`, `unsupported_media_type`, `internal_error`, `api_error`; `rate_limited` is shared).
+          enum:
+            - api_error
+            - auth_rate_limited
+            - bad_request
+            - conflict_retry
+            - corrupted_record
+            - crypto_busy
+            - deck_no_supported_languages
+            - endpoint_not_found
+            - forbidden
+            - game_not_found
+            - internal_error
+            - invalid_avatar_id
+            - invalid_credentials
+            - invalid_game_id
+            - invalid_player_token
+            - invalid_preset_id
+            - not_found
+            - payload_too_large
+            - preset_disabled
+            - preset_not_found
+            - rate_limited
+            - request_timeout
+            - server_sync_disabled
+            - session_not_found
+            - storage_unavailable
+            - unauthorized
+            - unknown_preset_id
+            - unsupported_media_type
+
+    HealthResponse:
+      type: object
+      required: [status, storage, cards_loaded, version, allow_server_sync, default_server_sync]
+      properties:
+        status:
+          type: string
+          enum: [healthy]
+          example: healthy
+        storage:
+          type: string
+          enum: [local, gcs]
+          example: local
+        cards_loaded:
+          type: integer
+          minimum: 0
+          description: Number of threat cards loaded from the core deck catalog.
+          example: 108
+        version:
+          type: string
+          example: 1.0.0
+        allow_server_sync:
+          type: boolean
+          description: Master instance toggle (`ALLOW_SERVER_SYNC`) controlling whether server-side triage/master sync is permitted.
+          example: true
+        default_server_sync:
+          type: boolean
+          description: Default sync setting (`DEFAULT_SERVER_SYNC`) pre-selected in the game creation wizard.
+          example: false
+
+    AvatarId:
+      type: string
+      description: Built-in mythological guardian avatar identifier.
+      enum:
+        - fenrir
+        - garuda
+        - anubis
+        - qilin
+        - kitsune
+        - quetzalcoatl
+        - huginn
+        - phoenix
+        - baku
+        - sobek
+
+    AvatarDefinition:
+      type: object
+      required: [id, name, mythology, title, description, symbol, colors]
+      properties:
+        id:
+          $ref: "#/components/schemas/AvatarId"
+        name:
+          $ref: "#/components/schemas/LocalizedText"
+        mythology:
+          $ref: "#/components/schemas/LocalizedText"
+        title:
+          $ref: "#/components/schemas/LocalizedText"
+        description:
+          $ref: "#/components/schemas/LocalizedText"
+        symbol:
+          type: string
+          example: "🐺"
+        colors:
+          type: array
+          minItems: 2
+          maxItems: 2
+          items:
+            type: string
+            pattern: "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+          example: ["#38bdf8", "#6366f1"]
+
+    BucketDefinition:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
+          description: Stable triage column identifier.
+          example: testing
+        name:
+          $ref: "#/components/schemas/LocalizedOrString"
+          description: Localized dictionary (max 10 keys, 80 chars/value) or flat string (max 80 chars).
+          example:
+            en: Requires Testing
+            la: Probandum Est
+        color:
+          type: string
+          pattern: "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+          default: "#0072B2"
+          description: Hex accent color (invalid values fall back to `#0072B2`).
+          example: "#0072B2"
+        symbol:
+          type: string
+          maxLength: 10
+          description: Optional short Unicode symbol or badge glyph for color-blind accessibility.
+          example: "◆"
+
+    CategoryOption:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+          description: Canonical category identifier.
+          example: Security, Identity & IAM
+        name:
+          $ref: "#/components/schemas/LocalizedText"
+          example:
+            en: Security, Identity & IAM
+            la: Securitas, Identitas et IAM
+
+    CategoryVisualMeta:
+      type: object
+      required: [symbol, color, border, bg, textDark, textLight]
+      properties:
+        symbol:
+          type: string
+          example: "★"
+        color:
+          type: string
+          example: "#D55E00"
+        border:
+          type: string
+          example: "#9E4500"
+        bg:
+          type: string
+          example: "rgba(213, 94, 0, 0.15)"
+        textDark:
+          type: string
+          example: "#fb923c"
+        textLight:
+          type: string
+          example: "#9e4500"
+
+    FacilitatorPromptEntry:
+      type: object
+      required: [prompts, framework]
+      properties:
+        prompts:
+          type: object
+          description: Map of language code to guiding discussion questions for the facilitator.
+          additionalProperties:
+            type: array
+            items:
+              type: string
+          example:
+            en:
+              - Has AI training data provenance and intellectual property licensing been audited against copyright exposure?
+            la:
+              - Num origo datorum institutionis AI et iura proprietatis intellectualis probata sunt?
+        framework:
+          $ref: "#/components/schemas/LocalizedOrString"
+          example:
+            en: "EU AI Act Art. 50 (Transparency) · NIST AI RMF 1.0 (Govern & Map) · ISO/IEC 42001:2023"
+            la: "EU AI Act Art. 50 (Transparentia) · NIST AI RMF 1.0 · ISO/IEC 42001:2023"
+
+    Card:
+      type: object
+      required: [id, category, title, description, image_url]
+      properties:
+        id:
+          $ref: "#/components/schemas/CardId"
+        category:
+          type: string
+          maxLength: 100
+          example: Migration & Cutover Chaos
+        category_name:
+          $ref: "#/components/schemas/LocalizedOrString"
+          example:
+            en: Migration & Cutover Chaos
+            la: Migratio et Chaos Transitus
+        title:
+          $ref: "#/components/schemas/LocalizedOrString"
+          example:
+            en: The Parallel Run Split-Brain
+            la: Divisio Cursus Paralleli
+        description:
+          $ref: "#/components/schemas/LocalizedOrString"
+          example:
+            en: Running both the legacy system and the new SaaS simultaneously splits incoming updates, leaving teams confused.
+            la: Systema vetus et novum SaaS simul currere renovationes dividit et turmas perturbat.
+        image_url:
+          type: string
+          description: Preferred WebP or PNG card illustration path (`/card_assets/images/...` or `/static/...`).
+          example: /card_assets/images/card_001.webp
+        image_prompt:
+          type: string
+          description: Optional illustration generation prompt metadata present on core catalog cards.
+        custom:
+          type: boolean
+          description: Present and `true` on user-created or custom-imported cards.
+        is_custom:
+          type: boolean
+          description: Present and `true` on user-created or custom-imported cards.
+        created_by:
+          type: string
+          maxLength: 100
+          description: Optional author display name for facilitator- or player-authored custom threat cards.
+        severity:
+          type: string
+          maxLength: 50
+          description: Optional severity tag supplied on custom cards.
+
+    CustomCardInput:
+      type: object
+      required: [id, category]
+      description: |
+        Custom threat card accepted in `POST /api/games` (`custom_cards`, up to 500 cards) or `POST /api/games/{game_id}/master-state` (`master_state.custom_cards`, up to 50 cards).
+        `title`, `description`, and `category_name` may be either flat single-language strings or ISO-keyed localized dictionaries.
+        `image_url` must match `^/(?:card_assets/images|static)/[a-z0-9._/-]+\.(?:png|webp|svg|jpg|jpeg)$` without `..`; otherwise it defaults to `/card_assets/images/card_back.webp`.
+      properties:
+        id:
+          $ref: "#/components/schemas/CardId"
+        category:
+          type: string
+          minLength: 1
+          maxLength: 100
+        category_name:
+          $ref: "#/components/schemas/LocalizedOrString"
+        title:
+          $ref: "#/components/schemas/LocalizedOrString"
+        description:
+          $ref: "#/components/schemas/LocalizedOrString"
+        image_url:
+          type: string
+          maxLength: 300
+          pattern: "^/(?:card_assets/images|static)/[a-zA-Z0-9._/-]+\\.(?:png|webp|svg|jpg|jpeg)$"
+        created_by:
+          type: string
+          maxLength: 100
+        severity:
+          type: string
+          maxLength: 50
+        is_custom:
+          type: boolean
+        custom:
+          type: boolean
+
+    SandboxDemoConfig:
+      type: object
+      required: [fallback_cards, buckets]
+      properties:
+        fallback_cards:
+          type: array
+          items:
+            $ref: "#/components/schemas/Card"
+        buckets:
+          type: array
+          items:
+            $ref: "#/components/schemas/BucketDefinition"
+
+    PresetMetadata:
+      type: object
+      required:
+        - id
+        - name
+        - description
+        - card_count
+        - badge
+        - categories
+        - available_languages
+        - missing_languages
+        - is_compatible
+      properties:
+        id:
+          type: string
+          example: owasp_llm
+        name:
+          $ref: "#/components/schemas/LocalizedText"
+        description:
+          $ref: "#/components/schemas/LocalizedText"
+        card_count:
+          type: integer
+          minimum: 1
+          example: 54
+        badge:
+          $ref: "#/components/schemas/LocalizedText"
+        categories:
+          type: integer
+          minimum: 1
+          description: Total number of threat categories in this preset deck.
+          example: 6
+        default_categories:
+          type: array
+          description: Pre-extracted category list with localized names (present on non-`core` presets).
+          items:
+            $ref: "#/components/schemas/CategoryOption"
+        available_languages:
+          type: array
+          items:
+            type: string
+          description: Subset of `SUPPORTED_LANGUAGES` completely covered by every card in this preset.
+          example: ["en", "la"]
+        missing_languages:
+          type: array
+          items:
+            type: string
+          description: Configured `SUPPORTED_LANGUAGES` lacking full translation coverage in this preset.
+          example: []
+        is_compatible:
+          type: boolean
+          description: "`true` if at least one configured supported language is fully available."
+          example: true
+
+    ConfigResponse:
+      type: object
+      required:
+        - asset_version
+        - allow_server_sync
+        - default_server_sync
+        - game_ttl_days
+        - supported_languages
+        - default_language
+        - total_cards
+        - avatars
+        - default_buckets
+        - standard_categories
+        - category_meta
+        - facilitator_prompts
+        - sandbox_demo
+        - presets
+      properties:
+        asset_version:
+          type: string
+          description: Deterministic 10-char SHA-256 hash across static assets for cache-busting `?v=` queries.
+          example: 8a3f9c21b0
+        allow_server_sync:
+          type: boolean
+          example: true
+        default_server_sync:
+          type: boolean
+          example: false
+        game_ttl_days:
+          type: integer
+          minimum: 1
+          example: 7
+        supported_languages:
+          type: array
+          minItems: 1
+          maxItems: 10
+          items:
+            type: string
+          example: ["en", "la"]
+        default_language:
+          type: string
+          example: en
+        total_cards:
+          type: integer
+          minimum: 0
+          description: Total number of cards in the active core deck catalog.
+          example: 108
+        avatars:
+          type: array
+          items:
+            $ref: "#/components/schemas/AvatarDefinition"
+        default_buckets:
+          type: array
+          items:
+            $ref: "#/components/schemas/BucketDefinition"
+        standard_categories:
+          type: array
+          items:
+            $ref: "#/components/schemas/CategoryOption"
+        category_meta:
+          type: object
+          description: Visual styling metadata keyed by canonical category name.
+          additionalProperties:
+            $ref: "#/components/schemas/CategoryVisualMeta"
+        facilitator_prompts:
+          type: object
+          description: Discussion prompts and compliance references keyed by lowercase category identifier.
+          additionalProperties:
+            $ref: "#/components/schemas/FacilitatorPromptEntry"
+        sandbox_demo:
+          $ref: "#/components/schemas/SandboxDemoConfig"
+        presets:
+          type: array
+          items:
+            $ref: "#/components/schemas/PresetMetadata"
+
+    CardsCatalogResponse:
+      type: object
+      required: [total_cards, categories, cards, available_languages, missing_languages, is_compatible]
+      properties:
+        total_cards:
+          type: integer
+          minimum: 0
+          example: 108
+        categories:
+          type: array
+          items:
+            $ref: "#/components/schemas/CategoryOption"
+        cards:
+          type: array
+          items:
+            $ref: "#/components/schemas/Card"
+        available_languages:
+          type: array
+          items:
+            type: string
+          example: ["en"]
+        missing_languages:
+          type: array
+          items:
+            type: string
+          example: []
+        is_compatible:
+          type: boolean
+          example: true
+
+    PresetListResponse:
+      type: object
+      required: [presets]
+      properties:
+        presets:
+          type: array
+          items:
+            $ref: "#/components/schemas/PresetMetadata"
+
+    PresetDeckResponse:
+      type: object
+      required: [preset_id, total_cards, cards, available_languages, missing_languages, is_compatible]
+      properties:
+        preset_id:
+          type: string
+          example: owasp_llm
+        total_cards:
+          type: integer
+          minimum: 0
+          example: 54
+        cards:
+          type: array
+          items:
+            $ref: "#/components/schemas/Card"
+        available_languages:
+          type: array
+          items:
+            type: string
+          example: ["en", "la"]
+        missing_languages:
+          type: array
+          items:
+            type: string
+          example: []
+        is_compatible:
+          type: boolean
+          example: true
+
+    TimerState:
+      type: object
+      required: [duration_seconds, remaining_seconds, is_running, updated_at]
+      properties:
+        duration_seconds:
+          type: integer
+          minimum: 1
+          maximum: 86400
+          description: Total configured workshop round duration in seconds.
+          example: 900
+        remaining_seconds:
+          type: integer
+          minimum: 0
+          maximum: 86400
+          description: Live remaining seconds computed against `server_time` when running.
+          example: 542
+        is_running:
+          type: boolean
+          description: Whether the countdown timer is actively ticking (`false` automatically when `remaining_seconds == 0`).
+          example: true
+        updated_at:
+          type: number
+          description: Unix epoch timestamp (seconds, float) when the timer state was last updated or evaluated.
+          example: 1765548000.25
+
+    TimerResponse:
+      type: object
+      required: [game_id, timer_state, server_time]
+      properties:
+        game_id:
+          type: string
+          example: game_a1B2c3D4e5F6g7H8i9J0kL
+        timer_state:
+          $ref: "#/components/schemas/TimerState"
+        server_time:
+          type: number
+          description: Current server Unix epoch timestamp (seconds) for client clock-skew compensation.
+          example: 1765548000.25
+
+    TimerUpdateRequest:
+      type: object
+      description: |
+        Updates the live workshop timer state. Facilitator authentication must be supplied via `X-Master-Token` header, `master_token` in body, or `password` in body.
+        The frontend sends the complete desired timer snapshot on start, pause, reset, and duration changes.
+      properties:
+        remaining_seconds:
+          type: integer
+          minimum: 0
+          maximum: 86400
+          default: 900
+          description: Desired remaining time in seconds (clamped to `0..86400`). Boolean values are rejected with `400`.
+        duration_seconds:
+          type: integer
+          minimum: 1
+          maximum: 86400
+          description: Total round duration in seconds (defaults to `remaining_seconds` if > 0, else `900`; clamped to `1..86400`). Boolean values are rejected with `400`.
+        is_running:
+          type: boolean
+          default: false
+          description: Whether the timer should run (automatically forced to `false` if `remaining_seconds == 0`).
+        master_token:
+          type: string
+          description: Optional 256-bit facilitator master token (alternative to `X-Master-Token` header or `password`).
+        password:
+          type: string
+          minLength: 1
+          maxLength: 128
+          description: Optional facilitator master password (alternative to `master_token`).
+
+    TimerUpdateResponse:
+      type: object
+      required: [status, timer_state, server_time]
+      properties:
+        status:
+          type: string
+          enum: [ok]
+          example: ok
+        timer_state:
+          $ref: "#/components/schemas/TimerState"
+        server_time:
+          type: number
+          example: 1765548015.42
+
+    CreateGamePlayerInput:
+      description: Player entry inside a group — either a plain display name string or an object `{ name }` (empty/null falls back to `"Player N"`).
+      oneOf:
+        - type: string
+          maxLength: 80
+        - type: object
+          properties:
+            name:
+              type: ["string", "null"]
+              maxLength: 80
+
+    CreateGameGroupInput:
+      type: object
+      required: [categories, players]
+      properties:
+        id:
+          type: string
+          description: Optional client-side group hint (server assigns canonical sequential IDs `g_1`, `g_2`, ...).
+          example: g_1
+        name:
+          type: string
+          maxLength: 80
+          description: Display name for the workshop team (defaults to `"Group N"` if omitted or blank).
+          example: Platform Engineering
+        categories:
+          type: array
+          maxItems: 50
+          description: Threat categories assigned to this group (exact or localized category names; each max 100 chars).
+          items:
+            type: string
+            maxLength: 100
+        players:
+          type: array
+          minItems: 1
+          description: Participants in this group (max 100 players total across all groups).
+          items:
+            $ref: "#/components/schemas/CreateGamePlayerInput"
+        forced_card_ids:
+          type: array
+          maxItems: 200
+          description: Optional card IDs (integers or alphanumeric strings, leading `#` stripped) guaranteed to be dealt to this group before random dealing.
+          items:
+            $ref: "#/components/schemas/CardId"
+
+    CreateGameRequest:
+      type: object
+      required: [password, groups]
+      properties:
+        name:
+          type: string
+          maxLength: 100
+          default: SaaS Migration Threat Model
+          description: Workshop session title.
+        facilitator_name:
+          type: string
+          maxLength: 100
+          description: Optional facilitator display name saved on the master record and attached to facilitator notes.
+        password:
+          type: string
+          minLength: 8
+          maxLength: 128
+          description: Facilitator master password used for PBKDF2-HMAC-SHA256 AES-256-GCM encryption.
+        deck_size:
+          type: integer
+          minimum: 1
+          maximum: 200
+          default: 54
+          description: Target number of cards to deal across all players (clamped to deck length when `custom_cards` or a preset deck is smaller).
+        duration_seconds:
+          type: integer
+          minimum: 1
+          maximum: 86400
+          default: 900
+          description: Initial workshop countdown timer duration in seconds.
+        preset_id:
+          type: string
+          description: Built-in preset deck ID (`core`, `owasp_top10`, `owasp_llm`, `dora`, `nis2`). Ignored when non-empty `custom_cards` is provided.
+          example: core
+        allow_server_sync:
+          type: boolean
+          description: Requests server-side storage for E2EE triage and facilitator state (defaults to `DEFAULT_SERVER_SYNC`; forced `false` if server `ALLOW_SERVER_SYNC=false`).
+        categories:
+          type: array
+          maxItems: 50
+          description: Optional list of active workshop category names stored on the session metadata.
+          items:
+            type: string
+            maxLength: 100
+        buckets:
+          type: array
+          maxItems: 15
+          description: Custom triage columns (defaults to server `default_buckets` if omitted or empty).
+          items:
+            $ref: "#/components/schemas/BucketDefinition"
+        groups:
+          type: array
+          minItems: 1
+          maxItems: 20
+          description: Workshop participant groups (1–20 groups, max 100 players combined).
+          items:
+            $ref: "#/components/schemas/CreateGameGroupInput"
+        custom_cards:
+          type: array
+          maxItems: 500
+          description: Optional custom deck replacing the built-in deck (e.g., imported from JSON or CSV in the wizard).
+          items:
+            $ref: "#/components/schemas/CustomCardInput"
+
+    ProcessedGroupPlayer:
+      type: object
+      required: [id, name, token, avatar, player_index]
+      properties:
+        id:
+          type: string
+          example: p_g_1_1
+        name:
+          type: string
+          example: Alice
+        token:
+          type: string
+          description: 128-bit player access token.
+          example: 0123456789abcdef0123456789abcdef
+        avatar:
+          $ref: "#/components/schemas/AvatarId"
+        player_index:
+          type: integer
+          minimum: 1
+          example: 1
+
+    ProcessedGroup:
+      type: object
+      required: [id, name, categories, players, forced_card_ids]
+      properties:
+        id:
+          type: string
+          example: g_1
+        name:
+          type: string
+          example: Platform Engineering
+        categories:
+          type: array
+          items:
+            type: string
+        players:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProcessedGroupPlayer"
+        forced_card_ids:
+          type: array
+          items:
+            $ref: "#/components/schemas/CardId"
+
+    PlayerLink:
+      type: object
+      required: [player_id, player_name, group_name, avatar, player_index, token, url]
+      properties:
+        player_id:
+          type: string
+          example: p_g_1_1
+        player_name:
+          type: string
+          example: Alice
+        group_name:
+          type: string
+          example: Platform Engineering
+        avatar:
+          $ref: "#/components/schemas/AvatarId"
+        player_index:
+          type: integer
+          minimum: 1
+          example: 1
+        token:
+          type: string
+          description: 128-bit hexadecimal player access token (32 hex characters).
+          example: 0123456789abcdef0123456789abcdef
+        url:
+          type: string
+          description: Relative SPA hash link for joining the player view (the browser appends `:<e2ee_key>` client-side when E2EE cloud sync is active).
+          example: /#player:game_a1B2c3D4e5F6g7H8i9J0kL:0123456789abcdef0123456789abcdef
+
+    E2EETriageEnvelope:
+      type: object
+      required: [e2ee, aad_bound, iv, ciphertext]
+      description: Client-side AES-256-GCM encrypted triage payload stored opaquely by the server.
+      properties:
+        e2ee:
+          type: boolean
+          const: true
+        aad_bound:
+          type: boolean
+          const: true
+        iv:
+          type: string
+          maxLength: 100
+          description: Strict Base64-encoded 12-byte AES-GCM initialization vector.
+          example: AAAAAAAAAAAAAAAA
+        ciphertext:
+          type: string
+          maxLength: 65536
+          description: Strict Base64-encoded AES-256-GCM ciphertext + 16-byte authentication tag (min 16 decoded bytes).
+          example: U2FsdGVkX19DbGllbnRTaWRlRTJFRUNpcGhlcnRleHRXaXRoVGFn
+
+    PlayerTriageState:
+      description: Empty object `{}` before the first E2EE cloud sync, or an `E2EETriageEnvelope` once synced.
+      oneOf:
+        - $ref: "#/components/schemas/E2EETriageEnvelope"
+        - type: object
+          maxProperties: 0
+          additionalProperties: false
+
+    NoteItem:
+      type: object
+      required: [text, author, timestamp]
+      properties:
+        id:
+          type: string
+          maxLength: 50
+          example: note_1765548120_a1
+        text:
+          type: string
+          maxLength: 5000
+          example: Add automated secret scanning and short-lived OIDC tokens before cutover.
+        author:
+          type: string
+          maxLength: 100
+          example: Lead Facilitator
+        timestamp:
+          description: Unix timestamp (seconds or milliseconds) or ISO-8601 string (max 64 chars).
+          oneOf:
+            - type: number
+            - type: string
+              maxLength: 64
+          example: 1765548120000
+        priority:
+          type: string
+          enum: [P1, P2, P3]
+          description: Optional risk action priority badge.
+          example: P1
+        owner:
+          type: string
+          maxLength: 64
+          description: Optional accountable team or owner label.
+          example: Security Architecture
+
+    DecryptedPlayerTriagePlaintext:
+      type: object
+      description: |
+        Reference schema for the JSON plaintext encrypted client-side into `E2EETriageEnvelope.ciphertext`
+        (and persisted locally in Zero-Knowledge mode). Never sent in plaintext to the server.
+        Derived key: `HKDF-SHA256(rootKey, salt=game_id, info="player:" + player_id)`; AAD: `"{game_id}:{player_id}"`.
+      required: [placements, orders, handled, notes, custom_cards]
+      properties:
+        placements:
+          type: object
+          description: Map of stringified card ID to assigned bucket ID.
+          additionalProperties:
+            type: string
+          example:
+            "1": code_changes
+            "14": testing
+        orders:
+          type: object
+          description: Map of bucket ID (including `"unassigned"`) to ordered array of stringified card IDs.
+          additionalProperties:
+            type: array
+            items:
+              $ref: "#/components/schemas/CardId"
+          example:
+            code_changes: ["1"]
+            testing: ["14"]
+        handled:
+          type: object
+          description: Map of stringified card ID to boolean handled/discussed flag.
+          additionalProperties:
+            type: boolean
+          example:
+            "1": true
+        notes:
+          type: object
+          description: Map of stringified card ID to player note entries.
+          additionalProperties:
+            type: array
+            items:
+              $ref: "#/components/schemas/NoteItem"
+        custom_cards:
+          type: array
+          items:
+            $ref: "#/components/schemas/CustomCardInput"
+
+    PlayerProgress:
+      type: object
+      required:
+        - token
+        - player_id
+        - player_name
+        - group_name
+        - avatar
+        - total_cards
+        - triaged_count
+        - handled_count
+        - notes_count
+        - cards
+        - triage_state
+      properties:
+        token:
+          type: string
+          example: 0123456789abcdef0123456789abcdef
+        player_id:
+          type: string
+          example: p_g_1_1
+        player_name:
+          type: string
+          example: Alice
+        group_name:
+          type: string
+          example: Platform Engineering
+        avatar:
+          $ref: "#/components/schemas/AvatarId"
+        total_cards:
+          type: integer
+          minimum: 0
+          example: 6
+        triaged_count:
+          type: integer
+          minimum: 0
+          maximum: 1000
+          example: 4
+        handled_count:
+          type: integer
+          minimum: 0
+          maximum: 1000
+          example: 2
+        notes_count:
+          type: integer
+          minimum: 0
+          maximum: 1000
+          example: 3
+        cards:
+          type: array
+          items:
+            $ref: "#/components/schemas/Card"
+        triage_state:
+          $ref: "#/components/schemas/PlayerTriageState"
+
+    GroupStatsMap:
+      type: object
+      description: Map of group ID (`g_1`, `g_2`, ...) to per-category dealt card counts.
+      additionalProperties:
+        type: object
+        additionalProperties:
+          type: integer
+          minimum: 0
+      example:
+        g_1:
+          Migration & Cutover Chaos: 3
+          Security, Identity & IAM: 3
+
+    CreateGameResponse:
+      type: object
+      required:
+        - game_id
+        - game_name
+        - master_token
+        - total_dealt
+        - group_stats
+        - player_links
+        - player_progress
+        - allow_server_sync
+        - server_sync_supported
+        - lan_ip
+        - port
+      properties:
+        game_id:
+          type: string
+          example: game_a1B2c3D4e5F6g7H8i9J0kL
+        game_name:
+          type: string
+          example: Q3 Cloud Cutover Workshop
+        master_token:
+          type: string
+          description: 256-bit facilitator master token for subsequent dashboard, timer, master-state, and delete calls.
+          example: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+        total_dealt:
+          type: integer
+          minimum: 1
+          example: 12
+        group_stats:
+          $ref: "#/components/schemas/GroupStatsMap"
+        player_links:
+          type: array
+          items:
+            $ref: "#/components/schemas/PlayerLink"
+        player_progress:
+          type: array
+          items:
+            $ref: "#/components/schemas/PlayerProgress"
+        allow_server_sync:
+          type: boolean
+          example: true
+        server_sync_supported:
+          type: boolean
+          example: true
+        lan_ip:
+          type: string
+          description: Detected local Wi-Fi/LAN IPv4 address for in-room sharing (`127.0.0.1` on Cloud Run or offline hosts).
+          example: 192.168.1.42
+        port:
+          type: integer
+          example: 8080
+
+    MasterState:
+      type: object
+      description: Facilitator's persisted workshop state (`handled` flags, `notes`, facilitator-created `custom_cards`, and `facilitator_name`).
+      properties:
+        handled:
+          type: object
+          maxProperties: 200
+          description: Map of card ID (max 50 chars) to boolean discussed/handled state.
+          additionalProperties:
+            type: boolean
+          example:
+            "1": true
+            "501": false
+        notes:
+          type: object
+          maxProperties: 200
+          description: |
+            Map of card ID (max 50 chars) to facilitator notes. The UI sends an array of `NoteItem` objects (max 100 items per card);
+            the backend sanitizer also accepts a string array, a string-to-string dict (max 50 entries), or a single string (max 5000 chars).
+          additionalProperties:
+            oneOf:
+              - type: array
+                maxItems: 100
+                items:
+                  oneOf:
+                    - $ref: "#/components/schemas/NoteItem"
+                    - type: string
+                      maxLength: 5000
+              - type: object
+                maxProperties: 50
+                additionalProperties:
+                  type: string
+                  maxLength: 5000
+              - type: string
+                maxLength: 5000
+        custom_cards:
+          type: array
+          maxItems: 50
+          description: Custom threat cards added live by the facilitator during the workshop.
+          items:
+            $ref: "#/components/schemas/CustomCardInput"
+        facilitator_name:
+          type: string
+          maxLength: 100
+          example: Lead Facilitator
+
+    MasterStateSaveRequest:
+      type: object
+      required: [master_state]
+      description: Persists facilitator `master_state`. Authenticate via `X-Master-Token` header, `master_token` in body, or `password` in body.
+      properties:
+        master_token:
+          type: string
+          description: Optional 256-bit facilitator master token (alternative to `X-Master-Token` header or `password`).
+        password:
+          type: string
+          minLength: 1
+          maxLength: 128
+          description: Optional facilitator password (alternative to `master_token`).
+        facilitator_name:
+          type: string
+          maxLength: 100
+          description: Optional top-level fallback used when `master_state.facilitator_name` is omitted.
+        master_state:
+          $ref: "#/components/schemas/MasterState"
+
+    MasterStateSaveResponse:
+      type: object
+      required: [status, master_state]
+      properties:
+        status:
+          type: string
+          enum: [saved]
+          example: saved
+        master_state:
+          $ref: "#/components/schemas/MasterState"
+
+    UnlockRequest:
+      type: object
+      description: Facilitator credentials for unlocking the dashboard. Supply `password`, `master_token`, or an empty object `{}` together with the `X-Master-Token` header.
+      properties:
+        password:
+          type: string
+          minLength: 1
+          maxLength: 128
+          description: Facilitator master password (verified via PBKDF2-HMAC-SHA256).
+        master_token:
+          type: string
+          description: 256-bit facilitator master token (verified via HKDF-SHA256).
+
+    FacilitatorDashboardResponse:
+      type: object
+      required:
+        - game_id
+        - game_name
+        - master_token
+        - created_at
+        - ttl_days
+        - expires_at
+        - deck_size
+        - categories
+        - total_dealt
+        - buckets
+        - groups
+        - group_stats
+        - deck_card_ids
+        - deck_cards
+        - player_links
+        - player_progress
+        - master_state
+        - timer_state
+        - server_time
+        - lan_ip
+        - port
+        - allow_server_sync
+        - server_sync_supported
+      properties:
+        game_id:
+          type: string
+          example: game_a1B2c3D4e5F6g7H8i9J0kL
+        game_name:
+          type: string
+          example: Q3 Cloud Cutover Workshop
+        master_token:
+          type: string
+          example: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+        facilitator_name:
+          type: string
+          example: Lead Facilitator
+        created_at:
+          type: number
+          example: 1765547000
+        ttl_days:
+          type: integer
+          example: 7
+        expires_at:
+          type: integer
+          example: 1766151800
+        deck_size:
+          type: integer
+          example: 54
+        categories:
+          type: array
+          items:
+            type: string
+        total_dealt:
+          type: integer
+          example: 12
+        buckets:
+          type: array
+          items:
+            $ref: "#/components/schemas/BucketDefinition"
+        groups:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProcessedGroup"
+        group_stats:
+          $ref: "#/components/schemas/GroupStatsMap"
+        deck_card_ids:
+          type: array
+          items:
+            $ref: "#/components/schemas/CardId"
+        deck_cards:
+          type: array
+          description: Full deck cards merged with any facilitator-created custom cards from `master_state.custom_cards`.
+          items:
+            $ref: "#/components/schemas/Card"
+        player_links:
+          type: array
+          items:
+            $ref: "#/components/schemas/PlayerLink"
+        player_progress:
+          type: array
+          items:
+            $ref: "#/components/schemas/PlayerProgress"
+        master_state:
+          $ref: "#/components/schemas/MasterState"
+        timer_state:
+          $ref: "#/components/schemas/TimerState"
+        server_time:
+          type: number
+          example: 1765548000.25
+        lan_ip:
+          type: string
+          example: 192.168.1.42
+        port:
+          type: integer
+          example: 8080
+        allow_server_sync:
+          type: boolean
+          example: true
+        server_sync_supported:
+          type: boolean
+          example: true
+
+    DeleteGameRequest:
+      type: object
+      description: Facilitator credentials authorizing permanent GDPR Art. 17 erasure. Pass `master_token`, `password`, or `{}` with `X-Master-Token` header.
+      properties:
+        master_token:
+          type: string
+        password:
+          type: string
+          minLength: 1
+          maxLength: 128
+
+    DeleteGameResponse:
+      type: object
+      required: [status, game_id, message]
+      properties:
+        status:
+          type: string
+          enum: [deleted]
+          example: deleted
+        game_id:
+          type: string
+          example: game_a1B2c3D4e5F6g7H8i9J0kL
+        message:
+          type: string
+          example: Game session and all encrypted data permanently deleted.
+
+    PlayerWorkspaceResponse:
+      type: object
+      required:
+        - player_id
+        - player_name
+        - group_id
+        - group_name
+        - avatar
+        - player_index
+        - game_id
+        - game_name
+        - buckets
+        - triage_state
+        - card_ids
+        - cards
+        - deck_cards
+        - timer_state
+        - server_time
+        - allow_server_sync
+        - server_sync_supported
+        - created_at
+        - ttl_days
+        - expires_at
+      properties:
+        player_id:
+          type: string
+          example: p_g_1_1
+        player_name:
+          type: string
+          example: Alice
+        group_id:
+          type: string
+          example: g_1
+        group_name:
+          type: string
+          example: Platform Engineering
+        avatar:
+          $ref: "#/components/schemas/AvatarId"
+        player_index:
+          type: integer
+          minimum: 1
+          example: 1
+        game_id:
+          type: string
+          example: game_a1B2c3D4e5F6g7H8i9J0kL
+        game_name:
+          type: string
+          example: Q3 Cloud Cutover Workshop
+        buckets:
+          type: array
+          items:
+            $ref: "#/components/schemas/BucketDefinition"
+        triage_state:
+          $ref: "#/components/schemas/PlayerTriageState"
+        triaged_count:
+          type: integer
+          minimum: 0
+          maximum: 1000
+          description: Present once the player has synced at least one E2EE triage snapshot.
+        handled_count:
+          type: integer
+          minimum: 0
+          maximum: 1000
+          description: Present once the player has synced at least one E2EE triage snapshot.
+        notes_count:
+          type: integer
+          minimum: 0
+          maximum: 1000
+          description: Present once the player has synced at least one E2EE triage snapshot.
+        card_ids:
+          type: array
+          items:
+            $ref: "#/components/schemas/CardId"
+        cards:
+          type: array
+          description: Threat cards dealt specifically to this participant.
+          items:
+            $ref: "#/components/schemas/Card"
+        deck_cards:
+          type: array
+          description: Full workshop deck (core, preset, or decrypted custom deck) used for card lookup and reference browsing.
+          items:
+            $ref: "#/components/schemas/Card"
+        timer_state:
+          $ref: "#/components/schemas/TimerState"
+        server_time:
+          type: number
+          example: 1765548000.25
+        allow_server_sync:
+          type: boolean
+          example: true
+        server_sync_supported:
+          type: boolean
+          example: true
+        created_at:
+          type: number
+          example: 1765547000
+        ttl_days:
+          type: integer
+          example: 7
+        expires_at:
+          type: integer
+          example: 1766151800
+
+    PlayerTriageE2EERequest:
+      type: object
+      required: [e2ee, aad_bound, iv, ciphertext]
+      description: |
+        Mandatory client-side AES-256-GCM encrypted triage payload. Plaintext payloads or missing `aad_bound: true` are rejected with HTTP 400.
+        See `DecryptedPlayerTriagePlaintext` for the structure of the encrypted plaintext JSON.
+      properties:
+        e2ee:
+          type: boolean
+          const: true
+        aad_bound:
+          type: boolean
+          const: true
+        iv:
+          type: string
+          maxLength: 100
+          description: Strict Base64-encoded 12-byte AES-GCM IV.
+          example: AAAAAAAAAAAAAAAA
+        ciphertext:
+          type: string
+          maxLength: 65536
+          description: Strict Base64-encoded AES-256-GCM ciphertext with 16-byte authentication tag (minimum 16 decoded bytes).
+          example: U2FsdGVkX19DbGllbnRTaWRlRTJFRUNpcGhlcnRleHRXaXRoVGFn
+        triaged_count:
+          type: integer
+          minimum: 0
+          maximum: 1000
+          default: 0
+          description: Unencrypted progress count of triaged cards displayed on the facilitator dashboard.
+          example: 4
+        handled_count:
+          type: integer
+          minimum: 0
+          maximum: 1000
+          default: 0
+          description: Unencrypted progress count of handled cards displayed on the facilitator dashboard.
+          example: 2
+        notes_count:
+          type: integer
+          minimum: 0
+          maximum: 1000
+          default: 0
+          description: Unencrypted progress count of cards with notes displayed on the facilitator dashboard.
+          example: 3
+
+    PlayerTriageSaveResponse:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [saved]
+          example: saved
+
+    PlayerAvatarRequest:
+      type: object
+      required: [avatar]
+      properties:
+        avatar:
+          $ref: "#/components/schemas/AvatarId"
+          description: Case-insensitive avatar ID (trimmed and lowercased server-side).
+          example: phoenix
+
+    PlayerAvatarResponse:
+      type: object
+      required: [success, avatar]
+      properties:
+        success:
+          type: boolean
+          const: true
+          example: true
+        avatar:
+          $ref: "#/components/schemas/AvatarId"
+          example: phoenix
+
+paths:
+  /api/health:
+    get:
+      tags: [System & Catalog]
+      summary: Service health check
+      description: Returns server liveness, active storage backend, loaded core card count, version, and global sync flags. Exempt from static rate limiting.
+      responses:
+        "200":
+          description: Service health and configuration summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+              examples:
+                localHealthy:
+                  summary: Local filesystem mode
+                  value:
+                    status: healthy
+                    storage: local
+                    cards_loaded: 108
+                    version: 1.0.0
+                    allow_server_sync: true
+                    default_server_sync: false
+                cloudRunZeroKnowledge:
+                  summary: Cloud Run + GCS with server sync globally disabled
+                  value:
+                    status: healthy
+                    storage: gcs
+                    cards_loaded: 108
+                    version: 1.0.0
+                    allow_server_sync: false
+                    default_server_sync: false
+    head:
+      tags: [System & Catalog]
+      summary: Service health check (headers only)
+      responses:
+        "200":
+          description: Healthy service (empty body)
+    options:
+      tags: [System & Catalog]
+      summary: CORS preflight
+      responses:
+        "204":
+          $ref: "#/components/responses/CorsPreflight204"
+
+  /api/config:
+    get:
+      tags: [System & Catalog]
+      summary: Public runtime configuration and UI metadata
+      description: |
+        Returns public instance settings, asset cache-busting version, supported languages, avatar catalog,
+        default triage buckets, core categories, visual category styling, facilitator discussion prompts,
+        sandbox demo data, and enabled preset summaries — all filtered to `SUPPORTED_LANGUAGES`.
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Public configuration payload
+          headers:
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              $ref: "#/components/headers/CacheControl"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConfigResponse"
+              example:
+                asset_version: 8a3f9c21b0
+                allow_server_sync: true
+                default_server_sync: false
+                game_ttl_days: 7
+                supported_languages: ["en", "la"]
+                default_language: en
+                total_cards: 108
+                avatars:
+                  - id: fenrir
+                    name: { en: Fenrir, la: Fenrir }
+                    mythology: { en: Norse Wolf Deity, la: Deus Lupi Nordicus }
+                    title: { en: Breaker of Chains, la: Ruptor Vinculorum }
+                    description:
+                      en: Shatters legacy constraints and exposes hidden dependencies before they snap under cutover pressure.
+                      la: Vincula systematum veterum frangit et dependentias occultas detegit.
+                    symbol: "🐺"
+                    colors: ["#38bdf8", "#6366f1"]
+                default_buckets:
+                  - id: testing
+                    name: { en: Requires Testing, la: Probandum Est }
+                    color: "#0072B2"
+                  - id: code_changes
+                    name: { en: Requires Code Changes, la: Mutationes Codicis }
+                    color: "#D55E00"
+                standard_categories:
+                  - id: Migration & Cutover Chaos
+                    name: { en: Migration & Cutover Chaos, la: Migratio et Chaos Transitus }
+                  - id: Security, Identity & IAM
+                    name: { en: Security, Identity & IAM, la: Securitas, Identitas et IAM }
+                category_meta:
+                  Migration & Cutover Chaos:
+                    symbol: "◆"
+                    color: "#0072B2"
+                    border: "#00507D"
+                    bg: "rgba(0, 114, 178, 0.15)"
+                    textDark: "#38bdf8"
+                    textLight: "#00507d"
+                facilitator_prompts:
+                  ai governance & ip:
+                    prompts:
+                      en:
+                        - Has AI training data provenance and intellectual property licensing been audited against copyright exposure?
+                      la:
+                        - Num origo datorum institutionis AI et iura proprietatis intellectualis probata sunt?
+                    framework:
+                      en: "EU AI Act Art. 50 (Transparency) · NIST AI RMF 1.0 (Govern & Map) · ISO/IEC 42001:2023"
+                      la: "EU AI Act Art. 50 (Transparentia) · NIST AI RMF 1.0 · ISO/IEC 42001:2023"
+                sandbox_demo:
+                  fallback_cards:
+                    - id: 1
+                      title: { en: Compromised Credentials, la: Testimonialia Surrepta }
+                      description: { en: API keys or tokens leaked to public repository., la: Claves API aut tesserae in fontem publicum effluxerunt. }
+                      category: Security, Identity & IAM
+                      category_name: { en: Security, Identity & IAM, la: Securitas, Identitas et IAM }
+                      image_url: /card_assets/images/card_001.webp
+                  buckets:
+                    - id: bucket_not_applicable
+                      name: { en: Not Applicable, la: Non Pertinet }
+                      color: "#475569"
+                presets:
+                  - id: core
+                    name: { en: Cutover Core, la: Cutover Core }
+                    description: { en: 108-card general-purpose example deck for cloud migration, architecture, and SaaS workshops. Not tied to any specific regulation or standard — intended as a customizable starting baseline., la: Fasciculus exemplaris generalis 108 chartarum ad migrationem nubis, architecturam et officinas SaaS. }
+                    card_count: 108
+                    badge: { en: Starter Example, la: Exemplar }
+                    categories: 10
+                    available_languages: ["en"]
+                    missing_languages: ["la"]
+                    is_compatible: true
+        "304":
+          $ref: "#/components/responses/NotModified304"
+        "429":
+          $ref: "#/components/responses/TooManyRequests429"
+    head:
+      tags: [System & Catalog]
+      summary: Public configuration headers
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Configuration headers (empty body)
+        "304":
+          $ref: "#/components/responses/NotModified304"
+        "429":
+          $ref: "#/components/responses/TooManyRequests429"
+    options:
+      tags: [System & Catalog]
+      summary: CORS preflight
+      responses:
+        "204":
+          $ref: "#/components/responses/CorsPreflight204"
+
+  /api/cards:
+    get:
+      tags: [System & Catalog]
+      summary: Fetch core threat card catalog and categories
+      description: Returns the core card deck filtered to `SUPPORTED_LANGUAGES`, along with category metadata and language compatibility summary. Cached publicly for 24 hours (`max-age=86400`).
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Core deck cards and category metadata
+          headers:
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              description: Public 24-hour cache directive
+              schema:
+                type: string
+              example: public, max-age=86400
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardsCatalogResponse"
+              example:
+                total_cards: 108
+                categories:
+                  - id: Migration & Cutover Chaos
+                    name: { en: Migration & Cutover Chaos }
+                  - id: Security, Identity & IAM
+                    name: { en: Security, Identity & IAM }
+                cards:
+                  - id: 1
+                    category: Migration & Cutover Chaos
+                    category_name: { en: Migration & Cutover Chaos }
+                    title: { en: The Parallel Run Split-Brain }
+                    description: { en: Running both the legacy system and the new SaaS simultaneously splits incoming updates, leaving teams confused. }
+                    image_prompt: A minimalist flat vector icon showing two split data pipes leading to different directions
+                    image_url: /card_assets/images/card_001.webp
+                available_languages: ["en"]
+                missing_languages: []
+                is_compatible: true
+        "304":
+          $ref: "#/components/responses/NotModified304"
+        "429":
+          $ref: "#/components/responses/TooManyRequests429"
+    head:
+      tags: [System & Catalog]
+      summary: Core catalog headers
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Catalog headers (empty body)
+        "304":
+          $ref: "#/components/responses/NotModified304"
+        "429":
+          $ref: "#/components/responses/TooManyRequests429"
+    options:
+      tags: [System & Catalog]
+      summary: CORS preflight
+      responses:
+        "204":
+          $ref: "#/components/responses/CorsPreflight204"
+
+  /api/decks/presets:
+    get:
+      tags: [System & Catalog]
+      summary: List enabled built-in preset decks
+      description: Returns metadata for all enabled built-in presets (filtered by `ENABLED_PRESETS` and `SUPPORTED_LANGUAGES`). Cached publicly for 24 hours.
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Enabled preset metadata list
+          headers:
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              schema:
+                type: string
+              example: public, max-age=86400
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PresetListResponse"
+              example:
+                presets:
+                  - id: core
+                    name: { en: Cutover Core, la: Cutover Core }
+                    description: { en: 108-card general-purpose example deck for cloud migration, architecture, and SaaS workshops. Not tied to any specific regulation or standard — intended as a customizable starting baseline., la: Fasciculus exemplaris generalis 108 chartarum ad migrationem nubis, architecturam et officinas SaaS. }
+                    card_count: 108
+                    badge: { en: Starter Example, la: Exemplar }
+                    categories: 10
+                    available_languages: ["en"]
+                    missing_languages: ["la"]
+                    is_compatible: true
+                  - id: owasp_llm
+                    name: { en: OWASP LLM & Agentic AI Security, la: OWASP LLM et Securitas AI Agentica }
+                    description: { en: 54-card AI & autonomous agent threat deck., la: Fasciculus 54 chartarum pro AI et agentibus autonomis. }
+                    card_count: 54
+                    badge: { en: AI & Agents, la: AI & Agentes }
+                    categories: 6
+                    default_categories:
+                      - id: Prompt, Context & Guardrail Attacks
+                        name: { en: Prompt, Context & Guardrail Attacks, la: Impetus Mandatorum, Contextus et Praesidiorum }
+                    available_languages: ["en", "la"]
+                    missing_languages: []
+                    is_compatible: true
+        "304":
+          $ref: "#/components/responses/NotModified304"
+        "429":
+          $ref: "#/components/responses/TooManyRequests429"
+    head:
+      tags: [System & Catalog]
+      summary: Preset list headers
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Preset list headers (empty body)
+        "304":
+          $ref: "#/components/responses/NotModified304"
+        "429":
+          $ref: "#/components/responses/TooManyRequests429"
+    options:
+      tags: [System & Catalog]
+      summary: CORS preflight
+      responses:
+        "204":
+          $ref: "#/components/responses/CorsPreflight204"
+
+  /api/decks/presets/{preset_id}:
+    get:
+      tags: [System & Catalog]
+      summary: Fetch cards for a specific built-in preset deck
+      description: Returns the language-filtered cards and compatibility metadata for an enabled built-in preset. Returns `404 preset_not_found` if the preset ID does not exist or is disabled by `ENABLED_PRESETS`.
+      parameters:
+        - $ref: "#/components/parameters/PresetIdPath"
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Preset deck cards and language summary
+          headers:
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              schema:
+                type: string
+              example: public, max-age=86400
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PresetDeckResponse"
+              example:
+                preset_id: owasp_llm
+                total_cards: 54
+                cards:
+                  - id: 1001
+                    category: Prompt, Context & Guardrail Attacks
+                    category_name:
+                      en: Prompt, Context & Guardrail Attacks
+                      la: Impetus Mandatorum, Contextus et Praesidiorum
+                    title:
+                      en: "LLM01: Direct Prompt Injection & Guardrail Jailbreak"
+                      la: "LLM01: Iniectio Mandatorum Directa et Ruptura Praesidiorum"
+                    description:
+                      en: An attacker crafts direct adversarial prompts that override system policies and safety guardrails.
+                      la: Oppugnator mandata directa malitiosa componit quae regulas systematis et praesidia securitatis superant.
+                    image_url: /card_assets/images/preset_owasp_llm.webp
+                available_languages: ["en", "la"]
+                missing_languages: []
+                is_compatible: true
+        "304":
+          $ref: "#/components/responses/NotModified304"
+        "404":
+          description: Preset deck not found or disabled by `ENABLED_PRESETS`
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Preset deck not found.
+                error_code: preset_not_found
+        "429":
+          $ref: "#/components/responses/TooManyRequests429"
+    head:
+      tags: [System & Catalog]
+      summary: Preset deck headers
+      parameters:
+        - $ref: "#/components/parameters/PresetIdPath"
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Preset deck headers (empty body)
+        "304":
+          $ref: "#/components/responses/NotModified304"
+        "404":
+          $ref: "#/components/responses/NotFound404"
+        "429":
+          $ref: "#/components/responses/TooManyRequests429"
+    options:
+      tags: [System & Catalog]
+      summary: CORS preflight
+      parameters:
+        - $ref: "#/components/parameters/PresetIdPath"
+      responses:
+        "204":
+          $ref: "#/components/responses/CorsPreflight204"
+
+  /api/games:
+    post:
+      tags: [Facilitator]
+      summary: Create a new workshop session and deal cards
+      description: |
+        Creates an encrypted workshop session, deals cards fairly without duplicates across all groups and participants,
+        assigns mythological avatars, creates per-player encrypted envelopes, and returns the `master_token` and invite `player_links`.
+
+        Supports three deck modes:
+        1. **Core Deck**: Omit `preset_id`/`custom_cards` or set `preset_id: "core"`.
+        2. **Built-in Preset Deck**: Set `preset_id` to `owasp_top10`, `owasp_llm`, `dora`, or `nis2`.
+        3. **Custom Deck (JSON / CSV import)**: Supply `custom_cards` (up to 500 cards with integer or string IDs and localized or flat string fields).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateGameRequest"
+            examples:
+              coreDeckWorkshop:
+                summary: Core deck workshop with E2EE cloud sync and forced cards
+                value:
+                  name: Q3 Cloud Cutover Workshop
+                  facilitator_name: Lead Facilitator
+                  password: CorrectHorseBatteryStaple!
+                  deck_size: 24
+                  duration_seconds: 1200
+                  preset_id: core
+                  allow_server_sync: true
+                  categories:
+                    - Migration & Cutover Chaos
+                    - Security, Identity & IAM
+                    - Operations & 24/7 Resilience
+                  buckets:
+                    - id: testing
+                      name: { en: Requires Testing, la: Probandum Est }
+                      color: "#0072B2"
+                    - id: code_changes
+                      name: { en: Requires Code Changes, la: Mutationes Codicis }
+                      color: "#D55E00"
+                    - id: not_applicable
+                      name: { en: Not Applicable / Resolved, la: Non Pertinet / Compositum }
+                      color: "#CC79A7"
+                  groups:
+                    - id: g_1
+                      name: Platform Engineering
+                      categories:
+                        - Migration & Cutover Chaos
+                        - Operations & 24/7 Resilience
+                      players:
+                        - { name: Alice }
+                        - { name: Bob }
+                      forced_card_ids: [1, 2]
+                    - id: g_2
+                      name: Security Architecture
+                      categories:
+                        - Security, Identity & IAM
+                      players:
+                        - Carol
+                        - Dave
+              presetDeckZeroKnowledge:
+                summary: OWASP LLM preset in Zero-Knowledge local-only mode
+                value:
+                  name: Agentic AI Threat Review
+                  password: StrongWorkshopPassword42!
+                  preset_id: owasp_llm
+                  deck_size: 18
+                  allow_server_sync: false
+                  groups:
+                    - name: AI Engineering
+                      categories:
+                        - Prompt, Context & Guardrail Attacks
+                        - Agentic Execution, Tools & Output Safety
+                      players:
+                        - Alice
+                        - Bob
+                        - Carol
+              customDeckWorkshop:
+                summary: Custom deck with alphanumeric IDs and custom bucket symbols
+                value:
+                  name: Payments Compliance Tabletop
+                  facilitator_name: Security Architect
+                  password: CustomDeckSecretPassword99!
+                  deck_size: 4
+                  allow_server_sync: true
+                  buckets:
+                    - id: blocker
+                      name: Release Blocker
+                      color: "#D55E00"
+                      symbol: "▲"
+                    - id: accepted
+                      name: Accepted Risk
+                      color: "#009E73"
+                      symbol: "●"
+                  custom_cards:
+                    - id: PAY-01
+                      category: Payments
+                      category_name: { en: Payments, la: Solutiones }
+                      title: { en: Replayable Webhook Settlement, la: Iteratio Webhook Solutionis }
+                      description: { en: Missing idempotency key allows duplicate settlement triggers., la: Clavis idempotentiae deest et duplicatas solutiones permittit. }
+                      image_url: /card_assets/images/card_back.webp
+                      severity: high
+                    - id: PAY-02
+                      category: Payments
+                      title: Unverified Merchant Callback Signature
+                      description: Unsigned webhook payloads accepted without HMAC verification.
+                  groups:
+                    - name: Checkout Team
+                      categories: [Payments]
+                      players: [Alice, Bob]
+                      forced_card_ids: [PAY-01]
+      responses:
+        "201":
+          description: Workshop session created with master token, invite links, and initial progress
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateGameResponse"
+              example:
+                game_id: game_a1B2c3D4e5F6g7H8i9J0kL
+                game_name: Q3 Cloud Cutover Workshop
+                master_token: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+                total_dealt: 4
+                group_stats:
+                  g_1:
+                    Migration & Cutover Chaos: 2
+                  g_2:
+                    Security, Identity & IAM: 2
+                player_links:
+                  - player_id: p_g_1_1
+                    player_name: Alice
+                    group_name: Platform Engineering
+                    avatar: fenrir
+                    player_index: 1
+                    token: 0123456789abcdef0123456789abcdef
+                    url: /#player:game_a1B2c3D4e5F6g7H8i9J0kL:0123456789abcdef0123456789abcdef
+                player_progress:
+                  - token: 0123456789abcdef0123456789abcdef
+                    player_id: p_g_1_1
+                    player_name: Alice
+                    group_name: Platform Engineering
+                    avatar: fenrir
+                    total_cards: 2
+                    triaged_count: 0
+                    handled_count: 0
+                    notes_count: 0
+                    cards:
+                      - id: 1
+                        category: Migration & Cutover Chaos
+                        category_name: { en: Migration & Cutover Chaos }
+                        title: { en: The Parallel Run Split-Brain }
+                        description: { en: Running both the legacy system and the new SaaS simultaneously splits incoming updates, leaving teams confused. }
+                        image_url: /card_assets/images/card_001.webp
+                    triage_state: {}
+                allow_server_sync: true
+                server_sync_supported: true
+                lan_ip: 192.168.1.42
+                port: 8080
+        "400":
+          description: Validation error, dealer error, or preset/deck incompatibility
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                weakPassword:
+                  summary: Password shorter than 8 characters
+                  value:
+                    error: Password must be at least 8 characters long.
+                    error_code: bad_request
+                invalidPresetId:
+                  summary: Non-string preset_id
+                  value:
+                    error: preset_id must be a string.
+                    error_code: invalid_preset_id
+                presetDisabled:
+                  summary: Preset disabled via ENABLED_PRESETS
+                  value:
+                    error: Selected preset deck is not enabled.
+                    error_code: preset_disabled
+                unknownPresetId:
+                  summary: Unknown preset_id value
+                  value:
+                    error: Unknown preset_id.
+                    error_code: unknown_preset_id
+                incompatibleDeckLanguage:
+                  summary: Deck contains none of the server's SUPPORTED_LANGUAGES
+                  value:
+                    error: Custom deck does not contain any configured supported language.
+                    error_code: deck_no_supported_languages
+                dealerError:
+                  summary: No cards matched the selected group categories
+                  value:
+                    error: No matching cards found for the selected categories.
+                    error_code: bad_request
+        "403":
+          $ref: "#/components/responses/Forbidden403"
+        "408":
+          $ref: "#/components/responses/RequestTimeout408"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge413"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType415"
+        "429":
+          $ref: "#/components/responses/TooManyRequests429"
+        "500":
+          $ref: "#/components/responses/InternalError500"
+        "503":
+          $ref: "#/components/responses/StorageUnavailable503"
+    options:
+      tags: [Facilitator]
+      summary: CORS preflight
+      responses:
+        "204":
+          $ref: "#/components/responses/CorsPreflight204"
+
+  /api/games/{game_id}:
+    get:
+      tags: [Facilitator]
+      summary: Fetch live facilitator dashboard state
+      description: |
+        Decrypts and returns the full workshop dashboard state using `X-Master-Token`, including live timer state,
+        facilitator `master_state`, merged `deck_cards`, and per-player progress (containing opaque `E2EETriageEnvelope` objects that the facilitator browser decrypts locally).
+        Supports `ETag` / `If-None-Match` (`304 Not Modified`) for lightweight background polling.
+      security:
+        - MasterTokenHeader: []
+      parameters:
+        - $ref: "#/components/parameters/GameIdPath"
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Decrypted facilitator dashboard payload
+          headers:
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              $ref: "#/components/headers/CacheControl"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FacilitatorDashboardResponse"
+              example:
+                game_id: game_a1B2c3D4e5F6g7H8i9J0kL
+                game_name: Q3 Cloud Cutover Workshop
+                master_token: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+                facilitator_name: Lead Facilitator
+                created_at: 1765547000
+                ttl_days: 7
+                expires_at: 1766151800
+                deck_size: 24
+                categories: [Migration & Cutover Chaos, Security, Identity & IAM]
+                total_dealt: 4
+                buckets:
+                  - id: testing
+                    name: { en: Requires Testing, la: Probandum Est }
+                    color: "#0072B2"
+                groups:
+                  - id: g_1
+                    name: Platform Engineering
+                    categories: [Migration & Cutover Chaos]
+                    players:
+                      - id: p_g_1_1
+                        name: Alice
+                        token: 0123456789abcdef0123456789abcdef
+                        avatar: phoenix
+                        player_index: 1
+                    forced_card_ids: [1]
+                group_stats:
+                  g_1:
+                    Migration & Cutover Chaos: 2
+                deck_card_ids: [1, 2]
+                deck_cards:
+                  - id: 1
+                    category: Migration & Cutover Chaos
+                    category_name: { en: Migration & Cutover Chaos }
+                    title: { en: The Parallel Run Split-Brain }
+                    description: { en: Running both the legacy system and the new SaaS simultaneously splits incoming updates. }
+                    image_url: /card_assets/images/card_001.webp
+                player_links:
+                  - player_id: p_g_1_1
+                    player_name: Alice
+                    group_name: Platform Engineering
+                    avatar: phoenix
+                    player_index: 1
+                    token: 0123456789abcdef0123456789abcdef
+                    url: /#player:game_a1B2c3D4e5F6g7H8i9J0kL:0123456789abcdef0123456789abcdef
+                player_progress:
+                  - token: 0123456789abcdef0123456789abcdef
+                    player_id: p_g_1_1
+                    player_name: Alice
+                    group_name: Platform Engineering
+                    avatar: phoenix
+                    total_cards: 2
+                    triaged_count: 1
+                    handled_count: 1
+                    notes_count: 1
+                    cards:
+                      - id: 1
+                        category: Migration & Cutover Chaos
+                        category_name: { en: Migration & Cutover Chaos }
+                        title: { en: The Parallel Run Split-Brain }
+                        description: { en: Running both the legacy system and the new SaaS simultaneously splits incoming updates. }
+                        image_url: /card_assets/images/card_001.webp
+                    triage_state:
+                      e2ee: true
+                      aad_bound: true
+                      iv: AAAAAAAAAAAAAAAA
+                      ciphertext: U2FsdGVkX19DbGllbnRTaWRlRTJFRUNpcGhlcnRleHRXaXRoVGFn
+                master_state:
+                  handled:
+                    "1": true
+                  notes:
+                    "1":
+                      - id: note_1765548120
+                        text: Freeze legacy writes during final cutover window.
+                        author: Lead Facilitator
+                        timestamp: 1765548120000
+                        priority: P1
+                        owner: Platform Team
+                  custom_cards: []
+                  facilitator_name: Lead Facilitator
+                timer_state:
+                  duration_seconds: 1200
+                  remaining_seconds: 845
+                  is_running: true
+                  updated_at: 1765548000.25
+                server_time: 1765548000.25
+                lan_ip: 192.168.1.42
+                port: 8080
+                allow_server_sync: true
+                server_sync_supported: true
+        "304":
+          $ref: "#/components/responses/NotModified304"
+        "400":
+          $ref: "#/components/responses/BadRequest400"
+        "401":
+          $ref: "#/components/responses/Unauthorized401"
+        "404":
+          $ref: "#/components/responses/NotFound404"
+        "429":
+          $ref: "#/components/responses/TooManyRequests429"
+        "500":
+          $ref: "#/components/responses/InternalError500"
+        "503":
+          $ref: "#/components/responses/StorageUnavailable503"
+    head:
+      tags: [Facilitator]
+      summary: Facilitator dashboard headers
+      security:
+        - MasterTokenHeader: []
+      parameters:
+        - $ref: "#/components/parameters/GameIdPath"
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Dashboard headers (empty body)
+        "304":
+          $ref: "#/components/responses/NotModified304"
+        "401":
+          $ref: "#/components/responses/Unauthorized401"
+        "404":
+          $ref: "#/components/responses/NotFound404"
+    options:
+      tags: [Facilitator]
+      summary: CORS preflight
+      parameters:
+        - $ref: "#/components/parameters/GameIdPath"
+      responses:
+        "204":
+          $ref: "#/components/responses/CorsPreflight204"
+
+  /api/games/{game_id}/unlock:
+    post:
+      tags: [Facilitator]
+      summary: Unlock facilitator dashboard with password or master token
+      description: |
+        Authenticates the facilitator using either the workshop `password` (PBKDF2-HMAC-SHA256) or `master_token` (in body or `X-Master-Token` header)
+        and returns the full `FacilitatorDashboardResponse` (including `master_token` for subsequent lightweight polling via `GET /api/games/{game_id}`).
+      security:
+        - {}
+        - MasterTokenHeader: []
+      parameters:
+        - $ref: "#/components/parameters/GameIdPath"
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UnlockRequest"
+            examples:
+              withPassword:
+                summary: Unlock using facilitator password (standard login modal)
+                value:
+                  password: CorrectHorseBatteryStaple!
+              withMasterTokenBody:
+                summary: Unlock using 256-bit master_token in request body
+                value:
+                  master_token: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+              withMasterTokenHeader:
+                summary: Unlock using X-Master-Token header with empty JSON object
+                value: {}
+      responses:
+        "200":
+          description: Decrypted facilitator dashboard payload
+          headers:
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              $ref: "#/components/headers/CacheControl"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FacilitatorDashboardResponse"
+        "304":
+          $ref: "#/components/responses/NotModified304"
+        "400":
+          $ref: "#/components/responses/BadRequest400"
+        "401":
+          $ref: "#/components/responses/Unauthorized401"
+        "403":
+          $ref: "#/components/responses/Forbidden403"
+        "404":
+          $ref: "#/components/responses/NotFound404"
+        "408":
+          $ref: "#/components/responses/RequestTimeout408"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge413"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType415"
+        "429":
+          $ref: "#/components/responses/TooManyRequests429"
+        "500":
+          $ref: "#/components/responses/InternalError500"
+        "503":
+          $ref: "#/components/responses/StorageUnavailable503"
+    options:
+      tags: [Facilitator]
+      summary: CORS preflight
+      parameters:
+        - $ref: "#/components/parameters/GameIdPath"
+      responses:
+        "204":
+          $ref: "#/components/responses/CorsPreflight204"
+
+  /api/games/{game_id}/master-state:
+    post:
+      tags: [Facilitator]
+      summary: Save facilitator handled flags, notes, and custom cards
+      description: |
+        Atomically encrypts and persists the facilitator's `master_state` (`handled`, `notes`, `custom_cards`, `facilitator_name`)
+        using optimistic concurrency locking (retries on GCS generation conflict before returning `409`).
+        Requires `allow_server_sync: true` on both the instance and the session.
+      security:
+        - MasterTokenHeader: []
+        - {}
+      parameters:
+        - $ref: "#/components/parameters/GameIdPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MasterStateSaveRequest"
+            examples:
+              tokenAuthFullState:
+                summary: Full facilitator sync with master_token, prioritized notes, and live custom card
+                value:
+                  master_token: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+                  master_state:
+                    facilitator_name: Lead Facilitator
+                    handled:
+                      "1": true
+                      "501": false
+                    notes:
+                      "1":
+                        - id: fn_1765548120
+                          text: Enforce write-freeze checklist 24 hours before DNS cutover.
+                          author: Lead Facilitator
+                          timestamp: 1765548120000
+                          priority: P1
+                          owner: Platform Team
+                    custom_cards:
+                      - id: 501
+                        title:
+                          en: Legacy Webhook Secret Rotation Missed
+                          la: Rotatio Secreti Webhook Omissa
+                        description:
+                          en: Secondary partner webhook still accepts deprecated shared secret after cutover.
+                          la: Webhook socii secundarii secretum vetustum post transitum accipit.
+                        category: Ecosystem & Integrations
+                        image_url: /card_assets/images/card_back.webp
+                        is_custom: true
+                        created_by: Lead Facilitator
+              passwordAuthNotesOnly:
+                summary: Password-authenticated handled & note update
+                value:
+                  password: CorrectHorseBatteryStaple!
+                  facilitator_name: Security Architect
+                  master_state:
+                    handled:
+                      "12": true
+                    notes:
+                      "12":
+                        - id: fn_2
+                          text: Verify IdP fallback break-glass procedure during game day.
+                          author: Security Architect
+                          timestamp: 1765548300000
+                          priority: P2
+                    custom_cards: []
+              clearMasterState:
+                summary: Reset facilitator state to empty (X-Master-Token header)
+                value:
+                  master_state:
+                    handled: {}
+                    notes: {}
+                    custom_cards: []
+      responses:
+        "200":
+          description: Sanitized master state persisted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MasterStateSaveResponse"
+              example:
+                status: saved
+                master_state:
+                  handled:
+                    "1": true
+                    "501": false
+                  notes:
+                    "1":
+                      - id: fn_1765548120
+                        text: Enforce write-freeze checklist 24 hours before DNS cutover.
+                        author: Lead Facilitator
+                        timestamp: 1765548120000
+                        priority: P1
+                        owner: Platform Team
+                  custom_cards:
+                    - id: 501
+                      title:
+                        en: Legacy Webhook Secret Rotation Missed
+                        la: Rotatio Secreti Webhook Omissa
+                      description:
+                        en: Secondary partner webhook still accepts deprecated shared secret after cutover.
+                        la: Webhook socii secundarii secretum vetustum post transitum accipit.
+                      category: Ecosystem & Integrations
+                      custom: true
+                      is_custom: true
+                      created_by: Lead Facilitator
+                      image_url: /card_assets/images/card_back.webp
+                  facilitator_name: Lead Facilitator
+        "400":
+          $ref: "#/components/responses/BadRequest400"
+        "401":
+          $ref: "#/components/responses/Unauthorized401"
+        "403":
+          $ref: "#/components/responses/Forbidden403"
+        "404":
+          $ref: "#/components/responses/NotFound404"
+        "408":
+          $ref: "#/components/responses/RequestTimeout408"
+        "409":
+          $ref: "#/components/responses/Conflict409"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge413"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType415"
+        "429":
+          $ref: "#/components/responses/TooManyRequests429"
+        "500":
+          $ref: "#/components/responses/InternalError500"
+        "503":
+          $ref: "#/components/responses/StorageUnavailable503"
+    options:
+      tags: [Facilitator]
+      summary: CORS preflight
+      parameters:
+        - $ref: "#/components/parameters/GameIdPath"
+      responses:
+        "204":
+          $ref: "#/components/responses/CorsPreflight204"
+
+  /api/games/{game_id}/delete:
+    post:
+      tags: [Facilitator]
+      summary: Permanently delete game session (GDPR Art. 17)
+      description: |
+        Immediately and irreversibly deletes the game record and all encrypted envelopes from storage (`local` or `gcs`)
+        and records the ID in the negative unknown-game cache. Authenticate via `X-Master-Token` header, `master_token` in body, or `password` in body.
+      security:
+        - MasterTokenHeader: []
+        - {}
+      parameters:
+        - $ref: "#/components/parameters/GameIdPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DeleteGameRequest"
+            examples:
+              deleteWithMasterToken:
+                summary: Erase using master_token in body (and X-Master-Token header)
+                value:
+                  master_token: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+              deleteWithPassword:
+                summary: Erase using facilitator master password
+                value:
+                  password: CorrectHorseBatteryStaple!
+              deleteWithHeaderOnly:
+                summary: Erase using X-Master-Token header with empty JSON object
+                value: {}
+      responses:
+        "200":
+          description: Game permanently deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteGameResponse"
+              example:
+                status: deleted
+                game_id: game_a1B2c3D4e5F6g7H8i9J0kL
+                message: Game session and all encrypted data permanently deleted.
+        "400":
+          $ref: "#/components/responses/BadRequest400"
+        "401":
+          $ref: "#/components/responses/Unauthorized401"
+        "403":
+          $ref: "#/components/responses/Forbidden403"
+        "404":
+          $ref: "#/components/responses/NotFound404"
+        "408":
+          $ref: "#/components/responses/RequestTimeout408"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge413"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType415"
+        "429":
+          $ref: "#/components/responses/TooManyRequests429"
+        "500":
+          $ref: "#/components/responses/InternalError500"
+        "503":
+          $ref: "#/components/responses/StorageUnavailable503"
+    options:
+      tags: [Facilitator]
+      summary: CORS preflight
+      parameters:
+        - $ref: "#/components/parameters/GameIdPath"
+      responses:
+        "204":
+          $ref: "#/components/responses/CorsPreflight204"
+
+  /api/games/{game_id}/timer:
+    get:
+      tags: [Timer]
+      summary: Poll live workshop countdown timer
+      description: |
+        Returns the server-calculated live countdown state and `server_time` so all participant laptops stay synchronized across LAN/cloud networks.
+        No authentication header is required. Supports `ETag` / `If-None-Match` (`304 Not Modified`).
+      parameters:
+        - $ref: "#/components/parameters/GameIdPath"
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Live timer state and server epoch timestamp
+          headers:
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              $ref: "#/components/headers/CacheControl"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TimerResponse"
+              examples:
+                runningTimer:
+                  summary: Active countdown in progress
+                  value:
+                    game_id: game_a1B2c3D4e5F6g7H8i9J0kL
+                    timer_state:
+                      duration_seconds: 900
+                      remaining_seconds: 542
+                      is_running: true
+                      updated_at: 1765548000.25
+                    server_time: 1765548000.25
+                pausedTimer:
+                  summary: Paused timer awaiting facilitator start
+                  value:
+                    game_id: game_a1B2c3D4e5F6g7H8i9J0kL
+                    timer_state:
+                      duration_seconds: 900
+                      remaining_seconds: 900
+                      is_running: false
+                      updated_at: 1765547000.0
+                    server_time: 1765548000.25
+        "304":
+          $ref: "#/components/responses/NotModified304"
+        "400":
+          $ref: "#/components/responses/BadRequest400"
+        "404":
+          $ref: "#/components/responses/NotFound404"
+        "429":
+          $ref: "#/components/responses/TooManyRequests429"
+        "503":
+          $ref: "#/components/responses/StorageUnavailable503"
+    head:
+      tags: [Timer]
+      summary: Live timer headers
+      parameters:
+        - $ref: "#/components/parameters/GameIdPath"
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Timer headers (empty body)
+        "304":
+          $ref: "#/components/responses/NotModified304"
+        "404":
+          $ref: "#/components/responses/NotFound404"
+    post:
+      tags: [Timer]
+      summary: Update workshop countdown timer (facilitator only)
+      description: |
+        Sets `remaining_seconds`, `duration_seconds`, and `is_running` on the workshop timer.
+        Works regardless of `allow_server_sync` so timers remain synchronized even in Zero-Knowledge triage mode.
+        Authenticate via `X-Master-Token` header, `master_token` in body, or `password` in body.
+      security:
+        - MasterTokenHeader: []
+        - {}
+      parameters:
+        - $ref: "#/components/parameters/GameIdPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TimerUpdateRequest"
+            examples:
+              startTimer:
+                summary: Start 15-minute round timer
+                value:
+                  remaining_seconds: 900
+                  duration_seconds: 900
+                  is_running: true
+                  master_token: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+              pauseTimer:
+                summary: Pause countdown at 09:02 remaining
+                value:
+                  remaining_seconds: 542
+                  duration_seconds: 900
+                  is_running: false
+                  master_token: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+              setCustomDuration:
+                summary: Reset and change duration to 30 minutes
+                value:
+                  remaining_seconds: 1800
+                  duration_seconds: 1800
+                  is_running: false
+                  master_token: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+              updateWithPassword:
+                summary: Start timer using facilitator password authentication
+                value:
+                  remaining_seconds: 600
+                  duration_seconds: 600
+                  is_running: true
+                  password: CorrectHorseBatteryStaple!
+      responses:
+        "200":
+          description: Updated timer state persisted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TimerUpdateResponse"
+              example:
+                status: ok
+                timer_state:
+                  duration_seconds: 900
+                  remaining_seconds: 900
+                  is_running: true
+                  updated_at: 1765548015.42
+                server_time: 1765548015.42
+        "400":
+          $ref: "#/components/responses/BadRequest400"
+        "401":
+          $ref: "#/components/responses/Unauthorized401"
+        "403":
+          $ref: "#/components/responses/Forbidden403"
+        "404":
+          $ref: "#/components/responses/NotFound404"
+        "408":
+          $ref: "#/components/responses/RequestTimeout408"
+        "409":
+          $ref: "#/components/responses/Conflict409"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge413"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType415"
+        "429":
+          $ref: "#/components/responses/TooManyRequests429"
+        "500":
+          $ref: "#/components/responses/InternalError500"
+        "503":
+          $ref: "#/components/responses/StorageUnavailable503"
+    options:
+      tags: [Timer]
+      summary: CORS preflight
+      parameters:
+        - $ref: "#/components/parameters/GameIdPath"
+      responses:
+        "204":
+          $ref: "#/components/responses/CorsPreflight204"
+
+  /api/games/{game_id}/player:
+    get:
+      tags: [Player]
+      summary: Load player workspace package
+      description: |
+        Decrypts the participant's envelope using `X-Player-Token` and returns their dealt cards, full workshop deck reference,
+        triage buckets, current avatar, live timer state, sync configuration, and stored `triage_state` (`{}` or `E2EETriageEnvelope`).
+      security:
+        - PlayerTokenHeader: []
+      parameters:
+        - $ref: "#/components/parameters/GameIdPath"
+      responses:
+        "200":
+          description: Decrypted player workspace package
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlayerWorkspaceResponse"
+              examples:
+                initialCoreSession:
+                  summary: Fresh participant joining a core-deck workshop
+                  value:
+                    player_id: p_g_1_1
+                    player_name: Alice
+                    group_id: g_1
+                    group_name: Platform Engineering
+                    avatar: fenrir
+                    player_index: 1
+                    game_id: game_a1B2c3D4e5F6g7H8i9J0kL
+                    game_name: Q3 Cloud Cutover Workshop
+                    buckets:
+                      - id: testing
+                        name: { en: Requires Testing, la: Probandum Est }
+                        color: "#0072B2"
+                      - id: code_changes
+                        name: { en: Requires Code Changes, la: Mutationes Codicis }
+                        color: "#D55E00"
+                    triage_state: {}
+                    card_ids: [1, 2]
+                    cards:
+                      - id: 1
+                        category: Migration & Cutover Chaos
+                        category_name: { en: Migration & Cutover Chaos }
+                        title: { en: The Parallel Run Split-Brain }
+                        description: { en: Running both the legacy system and the new SaaS simultaneously splits incoming updates. }
+                        image_url: /card_assets/images/card_001.webp
+                    deck_cards:
+                      - id: 1
+                        category: Migration & Cutover Chaos
+                        category_name: { en: Migration & Cutover Chaos }
+                        title: { en: The Parallel Run Split-Brain }
+                        description: { en: Running both the legacy system and the new SaaS simultaneously splits incoming updates. }
+                        image_url: /card_assets/images/card_001.webp
+                    timer_state:
+                      duration_seconds: 900
+                      remaining_seconds: 900
+                      is_running: false
+                      updated_at: 1765547000.0
+                    server_time: 1765548000.25
+                    allow_server_sync: true
+                    server_sync_supported: true
+                    created_at: 1765547000
+                    ttl_days: 7
+                    expires_at: 1766151800
+                syncedCustomDeckSession:
+                  summary: Returning participant with synced E2EE triage state on a custom deck
+                  value:
+                    player_id: p_g_1_1
+                    player_name: Alice
+                    group_id: g_1
+                    group_name: Checkout Team
+                    avatar: phoenix
+                    player_index: 1
+                    game_id: game_a1B2c3D4e5F6g7H8i9J0kL
+                    game_name: Payments Compliance Tabletop
+                    buckets:
+                      - id: blocker
+                        name: Release Blocker
+                        color: "#D55E00"
+                        symbol: "▲"
+                    triage_state:
+                      e2ee: true
+                      aad_bound: true
+                      iv: AAAAAAAAAAAAAAAA
+                      ciphertext: U2FsdGVkX19DbGllbnRTaWRlRTJFRUNpcGhlcnRleHRXaXRoVGFn
+                    triaged_count: 1
+                    handled_count: 1
+                    notes_count: 1
+                    card_ids: [PAY-01]
+                    cards:
+                      - id: PAY-01
+                        category: Payments
+                        title: Replayable Webhook Settlement
+                        description: Missing idempotency key allows duplicate settlement triggers.
+                        image_url: /card_assets/images/card_back.webp
+                        custom: true
+                        is_custom: true
+                    deck_cards:
+                      - id: PAY-01
+                        category: Payments
+                        title: Replayable Webhook Settlement
+                        description: Missing idempotency key allows duplicate settlement triggers.
+                        image_url: /card_assets/images/card_back.webp
+                        custom: true
+                        is_custom: true
+                    timer_state:
+                      duration_seconds: 900
+                      remaining_seconds: 420
+                      is_running: true
+                      updated_at: 1765548000.25
+                    server_time: 1765548000.25
+                    allow_server_sync: true
+                    server_sync_supported: true
+                    created_at: 1765547000
+                    ttl_days: 7
+                    expires_at: 1766151800
+        "400":
+          $ref: "#/components/responses/BadRequest400"
+        "401":
+          $ref: "#/components/responses/Unauthorized401"
+        "404":
+          $ref: "#/components/responses/NotFound404"
+        "429":
+          $ref: "#/components/responses/TooManyRequests429"
+        "500":
+          $ref: "#/components/responses/InternalError500"
+        "503":
+          $ref: "#/components/responses/StorageUnavailable503"
+    head:
+      tags: [Player]
+      summary: Player workspace headers
+      security:
+        - PlayerTokenHeader: []
+      parameters:
+        - $ref: "#/components/parameters/GameIdPath"
+      responses:
+        "200":
+          description: Player workspace headers (empty body)
+        "401":
+          $ref: "#/components/responses/Unauthorized401"
+        "404":
+          $ref: "#/components/responses/NotFound404"
+    options:
+      tags: [Player]
+      summary: CORS preflight
+      parameters:
+        - $ref: "#/components/parameters/GameIdPath"
+      responses:
+        "204":
+          $ref: "#/components/responses/CorsPreflight204"
+
+  /api/games/{game_id}/player/triage:
+    post:
+      tags: [Player]
+      summary: Save E2EE-encrypted player triage state
+      description: |
+        Persists a participant's client-side AES-256-GCM encrypted triage snapshot (`placements`, `orders`, `handled`, `notes`, `custom_cards`)
+        together with unencrypted progress counters (`triaged_count`, `handled_count`, `notes_count`) for the facilitator KPI strip.
+        Strictly requires `e2ee: true` and `aad_bound: true`, valid Base64 12-byte `iv`, and valid Base64 `ciphertext` (16+ decoded bytes, max 65,536 chars).
+        Rejected with `403 server_sync_disabled` when server sync is disabled for the instance or session.
+      security:
+        - PlayerTokenHeader: []
+      parameters:
+        - $ref: "#/components/parameters/GameIdPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlayerTriageE2EERequest"
+            examples:
+              encryptedSyncWithCounters:
+                summary: Standard E2EE triage sync payload sent by browser client
+                value:
+                  e2ee: true
+                  aad_bound: true
+                  iv: AAAAAAAAAAAAAAAA
+                  ciphertext: U2FsdGVkX19DbGllbnRTaWRlRTJFRUNpcGhlcnRleHRXaXRoVGFn
+                  triaged_count: 4
+                  handled_count: 2
+                  notes_count: 3
+              minimalEncryptedSync:
+                summary: Minimal E2EE sync payload (counters default to 0)
+                value:
+                  e2ee: true
+                  aad_bound: true
+                  iv: AAAAAAAAAAAAAAAA
+                  ciphertext: U2FsdGVkX19DbGllbnRTaWRlRTJFRUNpcGhlcnRleHRXaXRoVGFn
+      responses:
+        "200":
+          description: E2EE triage envelope saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlayerTriageSaveResponse"
+              example:
+                status: saved
+        "400":
+          description: Invalid game ID, non-E2EE payload, missing AAD flag, or invalid Base64/IV length
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                missingE2ee:
+                  summary: Plaintext triage upload rejected
+                  value:
+                    error: "E2EE encrypted triage payload (e2ee: true) is required for cloud sync."
+                    error_code: bad_request
+                missingAad:
+                  summary: Unbound E2EE payload rejected
+                  value:
+                    error: "E2EE AAD binding (aad_bound: true) is required for cloud sync."
+                    error_code: bad_request
+                badEncoding:
+                  summary: Invalid Base64 encoding or IV length != 12 bytes
+                  value:
+                    error: Invalid E2EE payload encoding or IV length.
+                    error_code: bad_request
+        "401":
+          $ref: "#/components/responses/Unauthorized401"
+        "403":
+          $ref: "#/components/responses/Forbidden403"
+        "404":
+          $ref: "#/components/responses/NotFound404"
+        "408":
+          $ref: "#/components/responses/RequestTimeout408"
+        "409":
+          $ref: "#/components/responses/Conflict409"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge413"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType415"
+        "429":
+          $ref: "#/components/responses/TooManyRequests429"
+        "500":
+          $ref: "#/components/responses/InternalError500"
+        "503":
+          $ref: "#/components/responses/StorageUnavailable503"
+    options:
+      tags: [Player]
+      summary: CORS preflight
+      parameters:
+        - $ref: "#/components/parameters/GameIdPath"
+      responses:
+        "204":
+          $ref: "#/components/responses/CorsPreflight204"
+
+  /api/games/{game_id}/player/avatar:
+    post:
+      tags: [Player]
+      summary: Update player mythological avatar selection
+      description: "Persists a participant's chosen avatar ID on their encrypted player envelope. Requires `allow_server_sync: true`."
+      security:
+        - PlayerTokenHeader: []
+      parameters:
+        - $ref: "#/components/parameters/GameIdPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlayerAvatarRequest"
+            example:
+              avatar: phoenix
+      responses:
+        "200":
+          description: Avatar updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlayerAvatarResponse"
+              example:
+                success: true
+                avatar: phoenix
+        "400":
+          description: Invalid game ID or unrecognized avatar ID
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Invalid avatar ID.
+                error_code: invalid_avatar_id
+        "401":
+          $ref: "#/components/responses/Unauthorized401"
+        "403":
+          $ref: "#/components/responses/Forbidden403"
+        "404":
+          $ref: "#/components/responses/NotFound404"
+        "408":
+          $ref: "#/components/responses/RequestTimeout408"
+        "409":
+          $ref: "#/components/responses/Conflict409"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge413"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType415"
+        "429":
+          $ref: "#/components/responses/TooManyRequests429"
+        "500":
+          $ref: "#/components/responses/InternalError500"
+        "503":
+          $ref: "#/components/responses/StorageUnavailable503"
+    options:
+      tags: [Player]
+      summary: CORS preflight
+      parameters:
+        - $ref: "#/components/parameters/GameIdPath"
+      responses:
+        "204":
+          $ref: "#/components/responses/CorsPreflight204"
+
+  /:
+    get:
+      tags: [Static & Metadata]
+      summary: Serve Cutover Single-Page Application (SPA) shell
+      description: |
+        Returns `app/static/index.html` with injected `?v=<asset_version>` cache-busting attributes on `/static/*` asset links.
+        Any non-`/api/` path that does not match a static asset or metadata route also falls back to this SPA document.
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: HTML5 Single-Page Application document
+          headers:
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              schema:
+                type: string
+              example: no-cache, no-store, must-revalidate
+          content:
+            text/html:
+              schema:
+                type: string
+        "304":
+          $ref: "#/components/responses/NotModified304"
+        "429":
+          $ref: "#/components/responses/TooManyRequests429"
+    head:
+      tags: [Static & Metadata]
+      summary: SPA shell headers
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: SPA HTML headers (empty body)
+        "304":
+          $ref: "#/components/responses/NotModified304"
+
+  /static/{asset_path}:
+    get:
+      tags: [Static & Metadata]
+      summary: Serve static web assets and UI translation bundles
+      description: |
+        Delivers static files under `app/static/` including JavaScript modules (`/static/js/*.js`), stylesheets (`/static/css/*.css`),
+        UI locale dictionaries (`/static/i18n/{lang}.json`), SVG icons (`/static/icons.svg`), and avatar images (`/static/avatars/{avatar_id}.webp`).
+        Enforces path-traversal, dotfile, and null-byte rejection (`404`). Pass `?v=<asset_version>` to enable 7-day immutable caching.
+      parameters:
+        - name: asset_path
+          in: path
+          required: true
+          description: Relative path beneath `app/static/`.
+          schema:
+            type: string
+          examples:
+            localeBundle:
+              summary: English UI translation dictionary
+              value: i18n/en.json
+            appScript:
+              summary: Main application script
+              value: js/app.js
+            avatarWebp:
+              summary: Mythological avatar WebP
+              value: avatars/fenrir.webp
+        - $ref: "#/components/parameters/AssetVersionQuery"
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Static asset bytes (or UI translation JSON dictionary for `i18n/{lang}.json`)
+          headers:
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              schema:
+                type: string
+              example: public, max-age=604800, immutable
+          content:
+            application/json:
+              schema:
+                type: object
+                description: Flat map of UI translation keys to localized strings (`i18n/{lang}.json`).
+                additionalProperties:
+                  type: string
+              example:
+                app_title: Cutover
+                wizard_title: Create New Workshop
+            application/javascript:
+              schema:
+                type: string
+            text/css:
+              schema:
+                type: string
+            image/svg+xml:
+              schema:
+                type: string
+            image/webp:
+              schema:
+                type: string
+                format: binary
+        "304":
+          $ref: "#/components/responses/NotModified304"
+        "404":
+          $ref: "#/components/responses/NotFound404"
+        "429":
+          $ref: "#/components/responses/TooManyRequests429"
+    head:
+      tags: [Static & Metadata]
+      summary: Static asset headers
+      parameters:
+        - name: asset_path
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/AssetVersionQuery"
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Static asset headers (empty body)
+        "304":
+          $ref: "#/components/responses/NotModified304"
+        "404":
+          $ref: "#/components/responses/NotFound404"
+
+  /card_assets/{asset_path}:
+    get:
+      tags: [Static & Metadata]
+      summary: Serve threat card artwork images
+      description: |
+        Delivers `.webp` and `.png` card illustrations under `card_assets/` with 7-day immutable caching (`max-age=604800, immutable`).
+        All other file extensions and traversal attempts return `404`.
+      parameters:
+        - name: asset_path
+          in: path
+          required: true
+          description: Relative `.webp` or `.png` path beneath `card_assets/`.
+          schema:
+            type: string
+          example: images/card_001.webp
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Card illustration binary image
+          headers:
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              schema:
+                type: string
+              example: public, max-age=604800, immutable
+          content:
+            image/webp:
+              schema:
+                type: string
+                format: binary
+            image/png:
+              schema:
+                type: string
+                format: binary
+        "304":
+          $ref: "#/components/responses/NotModified304"
+        "404":
+          $ref: "#/components/responses/NotFound404"
+        "429":
+          $ref: "#/components/responses/TooManyRequests429"
+    head:
+      tags: [Static & Metadata]
+      summary: Card artwork headers
+      parameters:
+        - name: asset_path
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Card image headers (empty body)
+        "304":
+          $ref: "#/components/responses/NotModified304"
+        "404":
+          $ref: "#/components/responses/NotFound404"
+
+  /favicon.svg:
+    get:
+      tags: [Static & Metadata]
+      summary: Serve vector favicon (also aliased at `/favicon.ico`)
+      description: Returns the application SVG favicon with 30-day immutable caching (`max-age=2592000, immutable`). Also served identically at `/favicon.ico`.
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: SVG favicon
+          content:
+            image/svg+xml:
+              schema:
+                type: string
+        "304":
+          $ref: "#/components/responses/NotModified304"
+    head:
+      tags: [Static & Metadata]
+      summary: Favicon headers
+      responses:
+        "200":
+          description: Favicon headers (empty body)
+
+  /favicon.ico:
+    get:
+      tags: [Static & Metadata]
+      summary: Favicon alias for legacy browser requests
+      description: Alias for `/favicon.svg`, serving `image/svg+xml` with 30-day immutable caching.
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: SVG favicon
+          content:
+            image/svg+xml:
+              schema:
+                type: string
+        "304":
+          $ref: "#/components/responses/NotModified304"
+    head:
+      tags: [Static & Metadata]
+      summary: Favicon alias headers
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Favicon headers (empty body)
+        "304":
+          $ref: "#/components/responses/NotModified304"
+
+  /robots.txt:
+    get:
+      tags: [Static & Metadata]
+      summary: Search engine crawler policy
+      description: "Returns `robots.txt` (`Disallow: /`) with 24-hour caching. Also aliased at `/robot.txt`."
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Plain-text crawler policy
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: |
+                User-agent: *
+                Disallow: /
+        "304":
+          $ref: "#/components/responses/NotModified304"
+    head:
+      tags: [Static & Metadata]
+      summary: Crawler policy headers
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Crawler policy headers (empty body)
+        "304":
+          $ref: "#/components/responses/NotModified304"
+
+  /robot.txt:
+    get:
+      tags: [Static & Metadata]
+      summary: Crawler policy alias for `/robots.txt`
+      description: Alias serving the identical `robots.txt` crawler policy with 24-hour caching.
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Plain-text crawler policy
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: |
+                User-agent: *
+                Disallow: /
+        "304":
+          $ref: "#/components/responses/NotModified304"
+    head:
+      tags: [Static & Metadata]
+      summary: Crawler policy alias headers
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Crawler policy headers (empty body)
+        "304":
+          $ref: "#/components/responses/NotModified304"
+
+  /.well-known/security.txt:
+    get:
+      tags: [Static & Metadata]
+      summary: RFC 9116 security disclosure policy
+      description: Returns the RFC 9116 vulnerability disclosure policy with 24-hour caching. Also aliased at `/security.txt`.
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: RFC 9116 plain-text security policy
+          content:
+            text/plain:
+              schema:
+                type: string
+        "304":
+          $ref: "#/components/responses/NotModified304"
+    head:
+      tags: [Static & Metadata]
+      summary: Security policy headers
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Security policy headers (empty body)
+        "304":
+          $ref: "#/components/responses/NotModified304"
+
+  /security.txt:
+    get:
+      tags: [Static & Metadata]
+      summary: Security disclosure policy alias for `/.well-known/security.txt`
+      description: Legacy root alias serving the identical RFC 9116 security disclosure policy with 24-hour caching.
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: RFC 9116 plain-text security policy
+          content:
+            text/plain:
+              schema:
+                type: string
+        "304":
+          $ref: "#/components/responses/NotModified304"
+    head:
+      tags: [Static & Metadata]
+      summary: Security policy alias headers
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatchHeader"
+      responses:
+        "200":
+          description: Security policy headers (empty body)
+        "304":
+          $ref: "#/components/responses/NotModified304"

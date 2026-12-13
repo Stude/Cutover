@@ -1,0 +1,2 @@
+# CI-only security tooling (monitored by Dependabot)
+checkov==3.4.14

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "core",
+    "name": {
+      "fi": "Cutover Core",
+      "en": "Cutover Core",
+      "la": "Cutover Core"
+    },
+    "description": {
+      "fi": "108 kortin yleiskäyttöinen esimerkkipakka pilvimigraatioon, arkkitehtuuriin ja SaaS-työpajoihin. Ei perustu tiettyyn sääntelykehykseen — tarkoitettu joustavaksi lähtöpohjaksi.",
+      "en": "108-card general-purpose example deck for cloud migration, architecture, and SaaS workshops. Not tied to any specific regulation or standard — intended as a customizable starting baseline.",
+      "la": "Fasciculus exemplaris generalis 108 chartarum ad migrationem nubis, architecturam et officinas SaaS. Nulli regulae singulari alligatus — ut fundamentum adaptandum destinatus."
+    },
+    "card_count": 108,
+    "badge": {
+      "fi": "Esimerkkipohja",
+      "en": "Starter Example",
+      "la": "Exemplar"
+    },
+    "categories": 10
+  },
+  {
+    "id": "owasp_top10",
+    "filename": "owasp_top10.json",
+    "name": {
+      "fi": "OWASP Top 10:2025 Web & App Security",
+      "en": "OWASP Top 10:2025 Web & App Security",
+      "la": "OWASP Top 10:2025 Securitas Interretialis"
+    },
+    "description": {
+      "fi": "60 kortin sovellusturvallisuuspakka OWASP Top 10:2025 -luokkiin (A01–A10): pääsynhallinta, SSRF, toimitusketju, salaus, injektiot ja poikkeustilanteet.",
+      "en": "60-card web & application security deck aligned with OWASP Top 10:2025 (A01–A10): access control, SSRF, supply chain, crypto, injection, and exceptional conditions.",
+      "la": "Fasciculus 60 chartarum secundum OWASP Top 10:2025 (A01–A10): moderatio aditus, SSRF, catena suppeditationis, cryptographia, iniectiones et casus excepti."
+    },
+    "card_count": 60,
+    "badge": {
+      "fi": "AppSec / OWASP",
+      "en": "AppSec / OWASP",
+      "la": "AppSec / OWASP"
+    },
+    "categories": 10
+  },
+  {
+    "id": "owasp_llm",
+    "filename": "owasp_llm_top10.json",
+    "name": {
+      "fi": "OWASP LLM & Agentic AI Security",
+      "en": "OWASP LLM & Agentic AI Security",
+      "la": "OWASP LLM et Securitas AI Agentica"
+    },
+    "description": {
+      "fi": "54 kortin tekoäly- ja agenttiturvapakka (OWASP LLM 2026 & Agentic ASI01–ASI10): kehoteinjektiot, RAG/MCP-uhat, agenttivaltuudet ja EU AI Act.",
+      "en": "54-card AI & autonomous agent threat deck (OWASP LLM 2026 & Agentic ASI01–ASI10): prompt injection, RAG/MCP risks, excessive agency, and EU AI Act.",
+      "la": "Fasciculus 54 chartarum pro AI et agentibus autonomis (OWASP LLM 2026 & ASI01–ASI10): iniectiones mandatorum, pericula RAG/MCP, potestas nimia et EU AI Act."
+    },
+    "card_count": 54,
+    "badge": {
+      "fi": "Tekoäly & Agentit",
+      "en": "AI & Agents",
+      "la": "AI & Agentes"
+    },
+    "categories": 6
+  },
+  {
+    "id": "dora",
+    "filename": "dora_resilience.json",
+    "name": {
+      "fi": "DORA Financial Sector Resilience",
+      "en": "DORA Financial Sector Resilience",
+      "la": "DORA Firmitas Operationalis Pecuniaria"
+    },
+    "description": {
+      "fi": "54 kortin finanssialan häiriönsietokykypakka (DORA 5 pilaria + RTS/ITS): ICT-hallinto, jatkuvuus, 4h/72h-raportointi, TLPT/TIBER-EU, toimittajariskit ja uhkatiedon vaihto.",
+      "en": "54-card financial operational resilience deck (all 5 DORA pillars + RTS/ITS): ICT governance, continuity, 4h/72h reporting, TLPT/TIBER-EU, third-party risk, and threat sharing.",
+      "la": "Fasciculus 54 chartarum de lege DORA (V columnae + RTS/ITS): gubernatio ICT, continuitas, relatio 4h/72h, probatio TLPT, pericula tertiarum partium et communicatio minarum."
+    },
+    "card_count": 54,
+    "badge": {
+      "fi": "Finanssi / DORA",
+      "en": "Finance / DORA",
+      "la": "Res Pecuniaria / DORA"
+    },
+    "categories": 6
+  },
+  {
+    "id": "nis2",
+    "filename": "nis2_infrastructure.json",
+    "name": {
+      "fi": "NIS2 Critical Infrastructure",
+      "en": "NIS2 Critical Infrastructure",
+      "la": "NIS2 Infrastructura Critica"
+    },
+    "description": {
+      "fi": "54 kortin EU-kyberturvapakka (NIS2 + asetus 2024/2690): hallinto ja johdon vastuu, omaisuus- ja elinkaarihallinta, toimitusketju, OT/IT-puolustus, 24h/72h-ilmoitukset ja jatkuvuus.",
+      "en": "54-card EU cybersecurity deck (NIS2 + Reg. 2024/2690): governance & executive liability, asset & lifecycle security, supply chain, OT/IT defense, 24h/72h reporting, and continuity.",
+      "la": "Fasciculus 54 chartarum de Directivo NIS2 et Reg. 2024/2690: gubernatio rectorum, cyclus vitae, catena suppeditationis, defensio OT/IT, relatio 24h/72h et continuitas."
+    },
+    "card_count": 54,
+    "badge": {
+      "fi": "Sääntely / NIS2",
+      "en": "Regulation / NIS2",
+      "la": "Regulatio / NIS2"
+    },
+    "categories": 6
+  }
+]

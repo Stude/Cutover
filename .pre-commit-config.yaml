@@ -1,0 +1,65 @@
+# ==============================================================================
+# Cutover: The SaaS Migration Threat Game - Pre-Commit Configuration
+# Pinned to 40-character commit SHAs with semantic tag comments for supply-chain security
+# ==============================================================================
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 2c9f875913ee60ca25ce70243dc24d5b64155984  # v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-added-large-files
+        args: ['--maxkb=1000']
+      - id: detect-private-key
+
+  - repo: https://github.com/pycqa/flake8
+    rev: c3093c049cbcc93006d649ab0e0ddaa0373ab11b  # 7.1.1
+    hooks:
+      - id: flake8
+        args: ['--max-line-length=120', '--exclude=.venv,venv,__pycache__']
+
+  - repo: https://github.com/PyCQA/bandit
+    rev: 06e01a88b83dd45763ff4b584eb2e3bc0ea30748  # 1.7.9
+    hooks:
+      - id: bandit
+        files: ^(app|scripts)/
+        args: ['-ll']
+
+  - repo: local
+    hooks:
+      - id: tofu-fmt
+        name: OpenTofu Format Check
+        entry: tofu fmt -check -diff infra/
+        language: system
+        files: ^infra/.*\.tf$
+        pass_filenames: false
+
+      - id: tofu-trivy
+        name: Trivy IaC & Container Config Scan
+        entry: trivy config --severity HIGH,CRITICAL --exit-code 1 .
+        language: system
+        files: ^(infra/.*\.tf|Dockerfile)$
+        pass_filenames: false
+
+      - id: tofu-checkov
+        name: Checkov Terraform Security Scan
+        entry: checkov -d infra --framework terraform --quiet --compact
+        language: system
+        files: ^infra/.*\.tf$
+        pass_filenames: false
+
+      - id: validate-i18n
+        name: Validate Translations & i18n Parity
+        entry: python3 -B scripts/validate_i18n.py
+        language: system
+        files: ^(app/static/i18n/.*\.json|app/static/index\.html|app/static/js/.*\.js|app/data/.*|cards\.csv|scripts/validate_i18n\.py)$
+        pass_filenames: false
+
+      - id: unittest-suite
+        name: Unit Tests Suite
+        entry: python3 -B -m unittest discover -s tests -v
+        language: system
+        pass_filenames: false
+        always_run: true

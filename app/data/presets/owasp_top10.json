@@ -1,0 +1,1022 @@
+[
+  {
+    "id": 4001,
+    "category": "A01:2025 Broken Access Control",
+    "category_name": {
+      "fi": "A01:2025 Puutteellinen pääsynhallinta",
+      "en": "A01:2025 Broken Access Control"
+    },
+    "title": {
+      "fi": "Objektitason valtuutuksen ohitus (IDOR / BOLA)",
+      "en": "Broken Object-Level Authorization (IDOR / BOLA)"
+    },
+    "description": {
+      "fi": "Rajapinta ei tarkista, kuuluuko pyydetty tietue (esim. lasku- tai asiakas-ID) kirjautuneelle käyttäjälle, jolloin tunnisteita muuttamalla voidaan lukea tai muokata muiden dataa.",
+      "en": "API endpoints fail to verify record ownership on requested object IDs, allowing authenticated users to read, modify, or delete other users' invoices or profiles by tampering with identifiers."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4002,
+    "category": "A01:2025 Broken Access Control",
+    "category_name": {
+      "fi": "A01:2025 Puutteellinen pääsynhallinta",
+      "en": "A01:2025 Broken Access Control"
+    },
+    "title": {
+      "fi": "Funktiotason pääsynhallinnan puute (BFLA)",
+      "en": "Broken Function-Level Authorization (BFLA)"
+    },
+    "description": {
+      "fi": "Ylläpitäjille tarkoitetut API-rajapinnat on piilotettu vain käyttöliittymästä ilman palvelinpuolen roolitarkistusta, jolloin tavallinen käyttäjä voi kutsua suoraan hallintatoimintoja.",
+      "en": "Administrative endpoints are hidden only in the frontend UI without server-side role enforcement, allowing regular users to invoke privileged management actions via direct API calls."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4003,
+    "category": "A01:2025 Broken Access Control",
+    "category_name": {
+      "fi": "A01:2025 Puutteellinen pääsynhallinta",
+      "en": "A01:2025 Broken Access Control"
+    },
+    "title": {
+      "fi": "Moniasiakaseristyksen murtuminen (Cross-Tenant)",
+      "en": "Multi-Tenant Isolation Boundary Collapse"
+    },
+    "description": {
+      "fi": "Tietokantakysely, välimuistiavain tai raporttiajo unohtaa pakollisen asiakasympäristötunnisteen (tenant_id) rajauksen, jolloin toisen asiakasorganisaation luottamuksellinen data vuotaa yli rajojen.",
+      "en": "A query, cache key, or background export omits mandatory tenant_id scoping, leaking confidential records across customer organizations in a shared multi-tenant platform."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4004,
+    "category": "A01:2025 Broken Access Control",
+    "category_name": {
+      "fi": "A01:2025 Puutteellinen pääsynhallinta",
+      "en": "A01:2025 Broken Access Control"
+    },
+    "title": {
+      "fi": "Palvelinpuolen pyyntöväärennös (SSRF) pilven metadataan",
+      "en": "Server-Side Request Forgery (SSRF) to Internal Services"
+    },
+    "description": {
+      "fi": "Sovellus hakee käyttäjän antamia URL-osoitteita (esim. webhookit, PDF-tuonti) ilman tiukkaa kohdeosoitteiden sallintalistaa (allowlist), jolloin hyökkääjä pääsee käsiksi sisäverkkoon ja pilven IAM-metadatapalveluun.",
+      "en": "The backend fetches user-supplied URLs for webhooks or previews without strict egress allowlisting, letting attackers pivot into internal networks and steal cloud instance metadata credentials."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4005,
+    "category": "A01:2025 Broken Access Control",
+    "category_name": {
+      "fi": "A01:2025 Puutteellinen pääsynhallinta",
+      "en": "A01:2025 Broken Access Control"
+    },
+    "title": {
+      "fi": "Liian salliva CORS ja puuttuva CSRF-suojaus",
+      "en": "Permissive CORS Reflection & Missing CSRF Defense"
+    },
+    "description": {
+      "fi": "Palvelin palauttaa mielivaltaisen Origin-otsakkeen sellaisenaan evästeiden (credentials) kanssa tai ei tarkista CSRF-suojausta, jolloin haitallinen verkkosivu voi lukea luottamuksellisia vastauksia tai suorittaa tilaa muuttavia toimintoja uhrin istunnossa.",
+      "en": "The server reflects arbitrary Origin headers with credentials enabled or omits anti-CSRF checks, allowing malicious third-party sites to read private responses or trigger state changes in a victim's session."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4006,
+    "category": "A01:2025 Broken Access Control",
+    "category_name": {
+      "fi": "A01:2025 Puutteellinen pääsynhallinta",
+      "en": "A01:2025 Broken Access Control"
+    },
+    "title": {
+      "fi": "Mass Assignment ja käyttöoikeuksien korotus",
+      "en": "Mass Assignment & Privilege Escalation"
+    },
+    "description": {
+      "fi": "Rajapinta sitoo saapuvan JSON-pyynnön kentät suoraan sisäiseen tietomalliin ilman sallittujen kenttien listaa, jolloin hyökkääjä voi lisätä itselleen ylläpitäjäroolin tai muuttaa tilin tilaa.",
+      "en": "Endpoints bind raw JSON payloads directly to internal domain models without field allowlists, enabling attackers to inject restricted attributes such as role, is_admin, or account tier."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4007,
+    "category": "A02:2025 Security Misconfiguration",
+    "category_name": {
+      "fi": "A02:2025 Tietoturvan virheellinen konfigurointi",
+      "en": "A02:2025 Security Misconfiguration"
+    },
+    "title": {
+      "fi": "Julkisesti avoin pilvitallennustila tai tietokanta",
+      "en": "Publicly Exposed Cloud Storage Bucket or Database"
+    },
+    "description": {
+      "fi": "Virheellinen tallennussäilön (S3/GCS/Blob) pääsykäytäntö tai julkiseen verkkoon kytketty tietokantaportti altistaa varmuuskopiot, liitteet ja asiakasrekisterit suoraan internetistä ladattaviksi.",
+      "en": "Misconfigured cloud bucket ACLs or internet-exposed database ports leave backups, customer uploads, and internal records openly readable or writable from the public internet."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4008,
+    "category": "A02:2025 Security Misconfiguration",
+    "category_name": {
+      "fi": "A02:2025 Tietoturvan virheellinen konfigurointi",
+      "en": "A02:2025 Security Misconfiguration"
+    },
+    "title": {
+      "fi": "Tuotantoon jäänyt debug-tila ja oletustunnukset",
+      "en": "Production Debug Mode & Unchanged Default Credentials"
+    },
+    "description": {
+      "fi": "Sovelluskehys pyörii tuotannossa kehitystilassa tai kolmannen osapuolen komponentti käyttää oletussalasanaa, tarjoten hyökkääjälle interaktiivisen virheenjäljityskonsolin ja ympäristömuuttujat.",
+      "en": "Frameworks run in debug mode in production or ship with unchanged vendor default passwords, exposing interactive debuggers, environment secrets, and instant administrative takeover."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4009,
+    "category": "A02:2025 Security Misconfiguration",
+    "category_name": {
+      "fi": "A02:2025 Tietoturvan virheellinen konfigurointi",
+      "en": "A02:2025 Security Misconfiguration"
+    },
+    "title": {
+      "fi": "Puutteelliset HTTP-tietoturvaotsakkeet ja evästeasetukset",
+      "en": "Missing HTTP Security Headers & Insecure Cookie Flags"
+    },
+    "description": {
+      "fi": "Tiukka CSP, HSTS, X-Frame-Options sekä evästeiden HttpOnly-, Secure- ja SameSite-määritteet puuttuvat, mikä helpottaa merkittävästi XSS-hyökkäysten ketjuttamista, clickjackingia ja istunnon varastamista.",
+      "en": "Missing strict CSP, HSTS, anti-clickjacking headers, and HttpOnly/Secure/SameSite cookie flags remove defense-in-depth browser protections against XSS exploitation and session theft."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4010,
+    "category": "A02:2025 Security Misconfiguration",
+    "category_name": {
+      "fi": "A02:2025 Tietoturvan virheellinen konfigurointi",
+      "en": "A02:2025 Security Misconfiguration"
+    },
+    "title": {
+      "fi": "Liian laajat pilvi-IAM-roolit ja konttien ajaminen root-oikeuksilla",
+      "en": "Over-Permissive Cloud IAM & Root Container Execution"
+    },
+    "description": {
+      "fi": "Sovelluskontti suoritetaan root-käyttäjänä ja pilven palvelutilille on myönnetty wildcard-oikeudet (*), jolloin yksittäisen sovellushaavoittuvuuden kautta koko pilviympäristö vaarantuu.",
+      "en": "Containers run as root with unnecessary Linux capabilities and wildcard cloud IAM roles, turning a single application bug into full cloud account compromise and lateral movement."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4011,
+    "category": "A02:2025 Security Misconfiguration",
+    "category_name": {
+      "fi": "A02:2025 Tietoturvan virheellinen konfigurointi",
+      "en": "A02:2025 Security Misconfiguration"
+    },
+    "title": {
+      "fi": "Julkisesti näkyvät hallintapaneelit ja API-skeemat",
+      "en": "Exposed Admin Consoles, GraphQL Introspection & Specs"
+    },
+    "description": {
+      "fi": "Sisäiset hallintakonsolit, metriikkarajapinnat (/metrics, /actuator), Swagger-dokumentaatio tai GraphQL-introspektio ovat auki julkiseen verkkoon, mikä paljastaa hyökkäyspinnan ja piilotetut rajapinnat.",
+      "en": "Internal diagnostics, actuator/metrics endpoints, Swagger docs, or GraphQL introspection remain publicly accessible, giving adversaries a complete blueprint of privileged routes and mutations."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4012,
+    "category": "A02:2025 Security Misconfiguration",
+    "category_name": {
+      "fi": "A02:2025 Tietoturvan virheellinen konfigurointi",
+      "en": "A02:2025 Security Misconfiguration"
+    },
+    "title": {
+      "fi": "Infrastruktuurin konfiguraation poikkeaminen (IaC Drift)",
+      "en": "Infrastructure Configuration Drift & Cross-Env Leakage"
+    },
+    "description": {
+      "fi": "Käsin tehdyt hätäkorjaukset palomuureihin ja pilviasetuksiin poikkeavat versionhallitusta IaC-määrittelystä, jättäen väliaikaiset testiportit ja poikkeussäännöt pysyvästi auki tuotannossa.",
+      "en": "Manual console hotfixes diverge from version-controlled IaC templates, leaving temporary firewall openings, relaxed WAF rules, or staging credentials active in production."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4013,
+    "category": "A03:2025 Software Supply Chain Failures",
+    "category_name": {
+      "fi": "A03:2025 Ohjelmistotoimitusketjun puutteet",
+      "en": "A03:2025 Software Supply Chain Failures"
+    },
+    "title": {
+      "fi": "Tunnetusti haavoittuvat riippuvuudet ja SBOM:in puute",
+      "en": "Unpatched Transitive CVEs & Missing SBOM Visibility"
+    },
+    "description": {
+      "fi": "Sovelluksella ei ole ajantasaista ohjelmistokomponenttiluetteloa (SBOM) eikä automaattista SCA-seurantaa, joten kriittisesti haavoittuvat transitiiviset kirjastot jäävät tuotantoon kuukausiksi.",
+      "en": "Without an automated Software Bill of Materials (SBOM) and continuous SCA scanning, critical CVEs in direct and deep transitive libraries remain deployed and exploitable in production."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4014,
+    "category": "A03:2025 Software Supply Chain Failures",
+    "category_name": {
+      "fi": "A03:2025 Ohjelmistotoimitusketjun puutteet",
+      "en": "A03:2025 Software Supply Chain Failures"
+    },
+    "title": {
+      "fi": "Dependency Confusion ja typosquatting-pakettien saastutus",
+      "en": "Dependency Confusion & Typosquatting Package Poisoning"
+    },
+    "description": {
+      "fi": "Paketinhallinta hakee sisäisen kirjaston nimisen paketin julkisesta rekisteristä (PyPI/npm) tai kehittäjä asentaa kirjoitusvirheellisen paketin, jolloin asennusskripti suorittaa haittakoodia.",
+      "en": "Build pipelines resolve internal package names against public registries or developers install typosquatted packages, executing malicious post-install scripts during CI or local builds."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4015,
+    "category": "A03:2025 Software Supply Chain Failures",
+    "category_name": {
+      "fi": "A03:2025 Ohjelmistotoimitusketjun puutteet",
+      "en": "A03:2025 Software Supply Chain Failures"
+    },
+    "title": {
+      "fi": "CI/CD-putken ja lukitsemattomien työnkulkutoimintojen kaappaus",
+      "en": "CI/CD Pipeline Compromise & Unpinned Workflow Actions"
+    },
+    "description": {
+      "fi": "Julkaisuputki viittaa ulkoisiin GitHub Actions - tai build-lisäosiin muuttuvilla versiotunnisteilla (esim. @v2) ilman lukitsemista täyteen SHA-tiivisteeseen, jolloin kaapattu toiminto varastaa julkaisusalaisuudet.",
+      "en": "CI workflows reference third-party actions via mutable version tags instead of immutable commit SHAs, letting a compromised upstream action exfiltrate signing keys and deployment secrets."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4016,
+    "category": "A03:2025 Software Supply Chain Failures",
+    "category_name": {
+      "fi": "A03:2025 Ohjelmistotoimitusketjun puutteet",
+      "en": "A03:2025 Software Supply Chain Failures"
+    },
+    "title": {
+      "fi": "Varmistamattomat ja tiivisteeseen lukitsemattomat konttikuvat",
+      "en": "Unverified & Unpinned Container Base Images"
+    },
+    "description": {
+      "fi": "Dockerfile-määrittelyt käyttävät peruslevykuvia :latest-tunnisteella ilman SHA-256-tiivistelukitusta tai allekirjoituksen tarkistusta, jolloin peukaloitu levykuva päätyy suoraan tuotantoklusteriin.",
+      "en": "Container builds pull mutable base image tags without SHA-256 digest pinning or Cosign signature verification, deploying tampered runtime layers directly into production clusters."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4017,
+    "category": "A03:2025 Software Supply Chain Failures",
+    "category_name": {
+      "fi": "A03:2025 Ohjelmistotoimitusketjun puutteet",
+      "en": "A03:2025 Software Supply Chain Failures"
+    },
+    "title": {
+      "fi": "Ulkoisen CDN-skriptin kaappaus ilman SRI-tarkistusta",
+      "en": "Third-Party CDN Script Hijacking Without SRI"
+    },
+    "description": {
+      "fi": "Sovellus lataa selaimessa ulkoisia JavaScript-kirjastoja tai analytiikkaskriptejä ilman Subresource Integrity (SRI) -tiivistettä, jolloin kaapattu CDN varastaa maksukortti- ja istuntotiedot (Magecart).",
+      "en": "Frontend pages load external JavaScript from third-party CDNs without Subresource Integrity (SRI) hashes, enabling Magecart-style skimmers to harvest credentials and payment data in browsers."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4018,
+    "category": "A03:2025 Software Supply Chain Failures",
+    "category_name": {
+      "fi": "A03:2025 Ohjelmistotoimitusketjun puutteet",
+      "en": "A03:2025 Software Supply Chain Failures"
+    },
+    "title": {
+      "fi": "Kaapatun riippuvuuspäivityksen välitön asennus ja puuttuva varoaika",
+      "en": "Zero-Day Dependency Takeover & Missing Release Cooldown"
+    },
+    "description": {
+      "fi": "Automaattiset päivitykset ottavat uudet kirjastoversiot käyttöön välittömästi julkaisun jälkeen ilman varoaikaa (cooldown) tai tiivistelukitusta, mikä altistaa sovelluksen kaapatuille avoimen lähdekoodin paketeille.",
+      "en": "Automated dependency updates ingest freshly published package versions with no cooldown window or hash-locked lockfiles, pulling hijacked open-source releases straight into builds."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4019,
+    "category": "A04:2025 Cryptographic Failures",
+    "category_name": {
+      "fi": "A04:2025 Salauksen ja kryptografian puutteet",
+      "en": "A04:2025 Cryptographic Failures"
+    },
+    "title": {
+      "fi": "Salaamaton liikenne, vanhentunut TLS tai ohitettu varmenne",
+      "en": "Cleartext Transport, Weak TLS & Disabled Cert Validation"
+    },
+    "description": {
+      "fi": "Sisäinen palvelujen välinen liikenne kulkee suojaamattomana, tukee vanhentunutta TLS 1.0/1.1 -versiota tai ohittaa varmennetarkistuksen, mahdollistaen liikenteen salakuuntelun ja muokkauksen (MitM).",
+      "en": "Internal or external traffic runs over plaintext HTTP, permits deprecated TLS ciphers, or disables certificate verification, allowing man-in-the-middle interception and session hijacking."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4020,
+    "category": "A04:2025 Cryptographic Failures",
+    "category_name": {
+      "fi": "A04:2025 Salauksen ja kryptografian puutteet",
+      "en": "A04:2025 Cryptographic Failures"
+    },
+    "title": {
+      "fi": "Heikko salasanojen hajautus ja salaamaton arkaluontoinen data",
+      "en": "Weak Password Hashing & Unencrypted Sensitive Data"
+    },
+    "description": {
+      "fi": "Salasanat on hajautettu nopeilla funktioilla (MD5/SHA-1) ilman muistia kuluttavaa KDF:ää (Argon2id/scrypt) tai henkilötiedot on tallennettu tietokantaan salaamattomina, mikä johtaa välittömään murtoon tietovuodossa.",
+      "en": "Passwords use fast unsalted hashes instead of Argon2id/scrypt/PBKDF2, or regulated PII and payment records sit unencrypted at rest, turning any database dump into mass account takeover."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4021,
+    "category": "A04:2025 Cryptographic Failures",
+    "category_name": {
+      "fi": "A04:2025 Salauksen ja kryptografian puutteet",
+      "en": "A04:2025 Cryptographic Failures"
+    },
+    "title": {
+      "fi": "Kovakoodatut salaisuudet ja salausavaimet lähdekoodissa",
+      "en": "Hardcoded Secrets & Encryption Keys in Source Control"
+    },
+    "description": {
+      "fi": "Tietokantasalasanat, JWT-allekirjoitusavaimet tai pilvipalvelujen pääsyavaimet on tallennettu Git-repositorioon tai selaimelle jaettavaan pakettiin, josta automatisoidut skannerit poimivat ne minuuteissa.",
+      "en": "API tokens, JWT signing secrets, or symmetric encryption keys are committed to Git repositories or bundled into client builds, enabling immediate exploitation upon exposure."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4022,
+    "category": "A04:2025 Cryptographic Failures",
+    "category_name": {
+      "fi": "A04:2025 Salauksen ja kryptografian puutteet",
+      "en": "A04:2025 Cryptographic Failures"
+    },
+    "title": {
+      "fi": "Ennustettava satunnaislukugenerointi (heikko PRNG)",
+      "en": "Predictable Non-Cryptographic Randomness (Weak PRNG)"
+    },
+    "description": {
+      "fi": "Istuntotunnisteet, salasanan palautuslinkit tai kertakäyttökoodit luodaan tavallisella Math.random()- tai aikaleimapohjaisella generaattorilla CSPRNG:n sijaan, jolloin hyökkääjä voi arvata voimassa olevat tokenit.",
+      "en": "Session IDs, password-reset links, or CSRF tokens rely on non-cryptographic PRNGs instead of an OS CSPRNG, allowing attackers to predict valid tokens and hijack accounts."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4023,
+    "category": "A04:2025 Cryptographic Failures",
+    "category_name": {
+      "fi": "A04:2025 Salauksen ja kryptografian puutteet",
+      "en": "A04:2025 Cryptographic Failures"
+    },
+    "title": {
+      "fi": "Viallinen salaustila, noncen uudelleenkäyttö ja puuttuva AEAD",
+      "en": "Broken Cipher Mode, Nonce Reuse & Unauthenticated Encryption"
+    },
+    "description": {
+      "fi": "Oma kryptografiatoteutus käyttää ECB-tilaa, kiinteää alustusvektoria (IV/nonce) AES-GCM:ssä tai salausta ilman eheystarkistusta (MAC/AAD), mikä mahdollistaa salakirjoituksen purkamisen ja peukaloinnin.",
+      "en": "Custom crypto relies on ECB mode, static or reused AES-GCM nonces, or unauthenticated CBC without MAC/AAD binding, enabling ciphertext forgery, padding oracles, or key recovery."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4024,
+    "category": "A04:2025 Cryptographic Failures",
+    "category_name": {
+      "fi": "A04:2025 Salauksen ja kryptografian puutteet",
+      "en": "A04:2025 Cryptographic Failures"
+    },
+    "title": {
+      "fi": "Puuttuva avainten kierrätys ja avainten eriyttämisen laiminlyönti",
+      "en": "Missing Key Rotation & Shared Master Key Blast Radius"
+    },
+    "description": {
+      "fi": "Sama pitkäikäinen salausavain suojaa kaikkien asiakkaiden ja ympäristöjen dataa ilman säännöllistä kierrätystä tai avainhierarkiaa, jolloin yhden avaimen vuoto vaarantaa koko historiallisen tietoaineiston.",
+      "en": "A single static encryption key is shared across tenants and environments with no automated rotation or key-envelope hierarchy, maximizing blast radius if compromised."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4025,
+    "category": "A05:2025 Injection",
+    "category_name": {
+      "fi": "A05:2025 Injektiohaavoittuvuudet",
+      "en": "A05:2025 Injection"
+    },
+    "title": {
+      "fi": "SQL- ja NoSQL-injektio parametroimattomissa kyselyissä",
+      "en": "SQL & NoSQL Injection via Unparameterized Queries"
+    },
+    "description": {
+      "fi": "Käyttäjän syöte liitetään merkkijonona suoraan SQL-lauseeseen tai NoSQL-kyselyobjektiin ilman parametrointia, jolloin hyökkääjä voi ohittaa todennuksen tai varastaa ja tuhota koko tietokannan.",
+      "en": "Untrusted user input is concatenated into raw SQL statements or passed directly as NoSQL query operators, allowing attackers to bypass authentication, dump tables, or alter records."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4026,
+    "category": "A05:2025 Injection",
+    "category_name": {
+      "fi": "A05:2025 Injektiohaavoittuvuudet",
+      "en": "A05:2025 Injection"
+    },
+    "title": {
+      "fi": "Käyttöjärjestelmän komentorivi-injektio (OS Command Injection)",
+      "en": "OS Command & Shell Argument Injection"
+    },
+    "description": {
+      "fi": "Sovellus käynnistää ulkoisia komentorivityökaluja (esim. tiedostomuunnin, verkkodiagnostiikka) komentotulkin (shell=True) kautta käyttäjän antamilla parametreilla, johtaen mielivaltaisen koodin suoritukseen.",
+      "en": "The application invokes system binaries or shells with unvalidated user arguments, allowing attackers to inject shell metacharacters and achieve remote code execution on the server."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4027,
+    "category": "A05:2025 Injection",
+    "category_name": {
+      "fi": "A05:2025 Injektiohaavoittuvuudet",
+      "en": "A05:2025 Injection"
+    },
+    "title": {
+      "fi": "Tallennettu, heijastettu tai DOM-pohjainen XSS",
+      "en": "Stored, Reflected & DOM-Based Cross-Site Scripting (XSS)"
+    },
+    "description": {
+      "fi": "Käyttäjän tuottama teksti tai URL-parametri sijoitetaan selaimen DOM-puuhun (esim. innerHTML) ilman kontekstikohtaista koodausta tai puhdistamista (sanitointi), jolloin haitallinen skripti kaappaa uhrin istunnon.",
+      "en": "Untrusted input is rendered into HTML or DOM sinks without context-aware encoding or strict sanitization, allowing attacker JavaScript to execute in victim browsers and exfiltrate session tokens."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4028,
+    "category": "A05:2025 Injection",
+    "category_name": {
+      "fi": "A05:2025 Injektiohaavoittuvuudet",
+      "en": "A05:2025 Injection"
+    },
+    "title": {
+      "fi": "Palvelinpuolen mallipohjainjektio (SSTI) ja koodin evaluointi",
+      "en": "Server-Side Template Injection (SSTI) & Dynamic Eval"
+    },
+    "description": {
+      "fi": "Käyttäjän syöttämä teksti (esim. mukautettu sähköposti- tai raporttipohja) syötetään suoraan mallipohjamoottoriin (Jinja2, FreeMarker) tai eval-funktioon, mikä avaa suoran tien palvelimen haltuunottoon.",
+      "en": "User-editable text in email or report templates is evaluated directly by a server-side template engine or dynamic expression parser, enabling sandbox escape and full server compromise."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4029,
+    "category": "A05:2025 Injection",
+    "category_name": {
+      "fi": "A05:2025 Injektiohaavoittuvuudet",
+      "en": "A05:2025 Injection"
+    },
+    "title": {
+      "fi": "XML External Entity (XXE), XPath- ja LDAP-injektio",
+      "en": "XML External Entity (XXE), XPath & LDAP Injection"
+    },
+    "description": {
+      "fi": "XML-jäsennin sallii ulkoiset DTD-entiteetit tai hakemistokyselyt kokoavat LDAP/XPath-suodattimia raa'asta syötteestä, jolloin hyökkääjä voi lukea paikallisia tiedostoja tai ohittaa hakemistotodennuksen.",
+      "en": "XML parsers permit external DTD entities or directory lookups interpolate raw user input into LDAP/XPath filters, enabling local file disclosure, denial of service, or directory auth bypass."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4030,
+    "category": "A05:2025 Injection",
+    "category_name": {
+      "fi": "A05:2025 Injektiohaavoittuvuudet",
+      "en": "A05:2025 Injection"
+    },
+    "title": {
+      "fi": "Polkuläpäisy (Path Traversal), Zip Slip ja CRLF-injektio",
+      "en": "Path Traversal, Zip Slip & HTTP Header/CRLF Injection"
+    },
+    "description": {
+      "fi": "Tiedostonimiä, pakattujen arkistojen polkuja tai HTTP-otsakkeita ei kanonisoida, jolloin hyökkääjä voi lukea mielivaltaisia palvelintiedostoja (../), ylikirjoittaa koodia tai myrkyttää HTTP-vastauksia.",
+      "en": "File paths, archive extraction entries, or HTTP response headers lack strict canonicalization, allowing directory traversal (../), Zip Slip arbitrary overwrites, or response splitting."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4031,
+    "category": "A06:2025 Insecure Design",
+    "category_name": {
+      "fi": "A06:2025 Turvaton suunnittelu ja arkkitehtuuri",
+      "en": "A06:2025 Insecure Design"
+    },
+    "title": {
+      "fi": "Uhkamallinnuksen ja turvallisuusvaatimusten puute suunnittelussa",
+      "en": "Missing Threat Modeling & Security Requirements by Design"
+    },
+    "description": {
+      "fi": "Uusi kriittinen ominaisuus tai integraatio toteutetaan ilman ennakollista uhkamallinnusta ja väärinkäyttötapausten (abuse cases) määrittelyä, jolloin rakenteelliset aukot paljastuvat vasta tuotannossa.",
+      "en": "Critical features and integrations are engineered without upfront threat modeling or abuse-case requirements, embedding structural security flaws that cannot be fixed by simple code patches."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4032,
+    "category": "A06:2025 Insecure Design",
+    "category_name": {
+      "fi": "A06:2025 Turvaton suunnittelu ja arkkitehtuuri",
+      "en": "A06:2025 Insecure Design"
+    },
+    "title": {
+      "fi": "Liiketoimintalogiikan ja hinta-/kiintiörajojen ohitus",
+      "en": "Business Logic Abuse & Pricing/Quota Bypass"
+    },
+    "description": {
+      "fi": "Sovellus ei validoi liiketoimintasääntöjä palvelimella (esim. negatiiviset kappalemäärät, alennuskoodien ketjutus, ilmaiskiintiöiden monistus), johtaen suoriin taloudellisiin tappioihin ilman teknistä murtoa.",
+      "en": "Missing server-side domain invariants allow attackers to submit negative quantities, stack single-use vouchers, or abuse refund and quota logic for direct financial loss."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4033,
+    "category": "A06:2025 Insecure Design",
+    "category_name": {
+      "fi": "A06:2025 Turvaton suunnittelu ja arkkitehtuuri",
+      "en": "A06:2025 Insecure Design"
+    },
+    "title": {
+      "fi": "Kriittisten liiketoimintavirtojen automatisoitu väärinkäyttö",
+      "en": "Unrestricted Automated Abuse of Sensitive Business Flows"
+    },
+    "description": {
+      "fi": "Kriittisistä toiminnoista (varaukset, lipunmyynti, SMS-lähetys, rekisteröinti) puuttuu käyttötapauskohtainen kutsurajoitus ja väärinkäytön esto, jolloin botit tyhjentävät varaston tai kasvattavat kulut taivaisiin.",
+      "en": "High-value flows such as checkout, bookings, SMS OTP dispatch, or account signup lack anti-automation controls, enabling bots to hoard inventory, scrape data, or trigger SMS-pumping bills."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4034,
+    "category": "A06:2025 Insecure Design",
+    "category_name": {
+      "fi": "A06:2025 Turvaton suunnittelu ja arkkitehtuuri",
+      "en": "A06:2025 Insecure Design"
+    },
+    "title": {
+      "fi": "Luottamusvyöhykkeiden ja verkkosegmentoinnin puute arkkitehtuurissa",
+      "en": "Flat Trust Architecture & Missing Defense-in-Depth Boundaries"
+    },
+    "description": {
+      "fi": "Julkisesti saavutettavat palvelut, taustaprosessit ja hallintarajapinnat jakavat saman luottamusvyöhykkeen ja tietokantatunnukset, jolloin yksi reuna-aukko avaa esteettömän pääsyn ydinjärjestelmiin.",
+      "en": "Public-facing frontends, internal workers, and admin services share flat network trust and database credentials, leaving zero containment boundary once an edge component is breached."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4035,
+    "category": "A06:2025 Insecure Design",
+    "category_name": {
+      "fi": "A06:2025 Turvaton suunnittelu ja arkkitehtuuri",
+      "en": "A06:2025 Insecure Design"
+    },
+    "title": {
+      "fi": "Monivaiheisen työnkulun ja tilakoneen vaiheiden ohitus",
+      "en": "Multi-Step Workflow & State Machine Step-Skipping"
+    },
+    "description": {
+      "fi": "Palvelin ei pakota hyväksymis-, maksu- tai vahvistusprosessin tilasiirtymiä oikeassa järjestyksessä, jolloin hyökkääjä voi kutsua suoraan viimeistä vaihetta ohittaen tarkistus- tai maksuvaiheen.",
+      "en": "Backend endpoints fail to enforce server-side workflow state transitions, letting adversaries jump directly to completion steps while bypassing verification, approval, or payment gates."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4036,
+    "category": "A06:2025 Insecure Design",
+    "category_name": {
+      "fi": "A06:2025 Turvaton suunnittelu ja arkkitehtuuri",
+      "en": "A06:2025 Insecure Design"
+    },
+    "title": {
+      "fi": "Liiallinen luottamus asiakaspuolen validointiin ja piilokenttiin",
+      "en": "Client-Side Trust Assumptions & Tamperable Hidden State"
+    },
+    "description": {
+      "fi": "Sovellus luottaa selaimen tai mobiilisovelluksen lähettämiin hintoihin, käyttäjätasoihin tai käyttöoikeusmääritteisiin ilman palvelinpuolen laskentaa, jolloin välityspalvelimella pyyntöjen muokkaus murtaa kontrollit.",
+      "en": "Critical values such as unit prices, user tiers, or authorization flags are trusted from hidden form fields or client-side checks, allowing trivial manipulation through an intercepting proxy."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4037,
+    "category": "A07:2025 Authentication Failures",
+    "category_name": {
+      "fi": "A07:2025 Todennuksen ja tunnistautumisen puutteet",
+      "en": "A07:2025 Authentication Failures"
+    },
+    "title": {
+      "fi": "Salasanalistahyökkäykset (Credential Stuffing) ja brute-force",
+      "en": "Credential Stuffing & Unthrottled Brute-Force Attacks"
+    },
+    "description": {
+      "fi": "Kirjautumisrajapinnasta puuttuu IP-/tilikohtainen kutsurajoitus, vuotaneiden salasanojen esto sekä poikkeamantunnistus, jolloin automatisoidut hyökkäykset kaappaavat kierrätettyjä salasanoja käyttäviä tilejä.",
+      "en": "Login endpoints lack rate limiting, breached-password screening, and anomaly throttling, enabling automated credential-stuffing campaigns to compromise reused customer credentials at scale."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4038,
+    "category": "A07:2025 Authentication Failures",
+    "category_name": {
+      "fi": "A07:2025 Todennuksen ja tunnistautumisen puutteet",
+      "en": "A07:2025 Authentication Failures"
+    },
+    "title": {
+      "fi": "Puuttuva kalastelunkestävä MFA ja MFA-ohituksen porsaanreiät",
+      "en": "Missing Phishing-Resistant MFA & MFA Bypass Loopholes"
+    },
+    "description": {
+      "fi": "Ylläpitäjä- ja asiakastilit nojaavat pelkkään salasanaan tai heikkoon push/SMS-MFA:han, tai vaihtoehtoinen kirjautumispolku (API, legacy-protokolla) ohittaa monivaiheisen todennuksen kokonaan.",
+      "en": "Privileged accounts lack phishing-resistant MFA (FIDO2/WebAuthn), remain vulnerable to MFA push fatigue, or expose legacy API paths that completely bypass second-factor verification."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4039,
+    "category": "A07:2025 Authentication Failures",
+    "category_name": {
+      "fi": "A07:2025 Todennuksen ja tunnistautumisen puutteet",
+      "en": "A07:2025 Authentication Failures"
+    },
+    "title": {
+      "fi": "Istunnonkaappaus, session fixation ja mitätöinnin puute",
+      "en": "Session Hijacking, Fixation & Missing Server-Side Revocation"
+    },
+    "description": {
+      "fi": "Istuntotunnistetta ei vaihdeta kirjautumisen yhteydessä, vanhat istunnot pysyvät voimassa salasanan vaihdon ja uloskirjautumisen jälkeen, tai tunniste kulkee suojaamattomasti URL-osoitteessa.",
+      "en": "Session IDs are not rotated on login, remain valid server-side after logout or password reset, or leak via URL query strings and logs, extending the window for session hijacking."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4040,
+    "category": "A07:2025 Authentication Failures",
+    "category_name": {
+      "fi": "A07:2025 Todennuksen ja tunnistautumisen puutteet",
+      "en": "A07:2025 Authentication Failures"
+    },
+    "title": {
+      "fi": "Turvaton salasanan palautus ja käyttäjätunnusten enumerointi",
+      "en": "Insecure Account Recovery & User Enumeration"
+    },
+    "description": {
+      "fi": "Salasanan palautus käyttää arvattavia turvakysymyksiä, pitkäikäisiä kertakäyttölinkkejä tai myrkytettävää Host-otsaketta, ja virheilmoitukset paljastavat suoraan järjestelmään rekisteröidyt sähköpostiosoitteet.",
+      "en": "Password recovery accepts weak security questions, long-lived reset tokens, or poisoned Host headers, while verbose login/reset messages leak valid user accounts for targeted attacks."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4041,
+    "category": "A07:2025 Authentication Failures",
+    "category_name": {
+      "fi": "A07:2025 Todennuksen ja tunnistautumisen puutteet",
+      "en": "A07:2025 Authentication Failures"
+    },
+    "title": {
+      "fi": "Haavoittuva OAuth 2.0 / OIDC / SSO -todennusvirta",
+      "en": "Broken OAuth 2.0 / OIDC / SSO Implementation"
+    },
+    "description": {
+      "fi": "Todennusvirta sallii väljän redirect_uri-uudelleenohjauksen, jättää state- tai PKCE-suojauksen tarkistamatta tai ei validoi JWT-tokenin allekirjoitusta, myöntäjää (iss) ja kohdepalvelua (aud).",
+      "en": "OAuth/OIDC flows permit loose redirect_uri matching, omit state/PKCE checks, or fail to validate JWT signature, issuer (iss), and audience (aud), allowing authorization code theft and token forgery."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4042,
+    "category": "A07:2025 Authentication Failures",
+    "category_name": {
+      "fi": "A07:2025 Todennuksen ja tunnistautumisen puutteet",
+      "en": "A07:2025 Authentication Failures"
+    },
+    "title": {
+      "fi": "Vanhentumattomat koneidentiteetit ja API-avaimet",
+      "en": "Non-Expiring Machine Identities & Long-Lived Tokens"
+    },
+    "description": {
+      "fi": "Palvelutunnukset, integraatioiden API-avaimet ja refresh-tokenit ovat voimassa rajattomasti ilman kiertoa tai käytön valvontaa, jolloin vuotanut avain tarjoaa pysyvän huomaamattoman takaoven.",
+      "en": "Service accounts, partner API keys, and refresh tokens never expire or rotate and lack usage monitoring, turning any leaked machine credential into persistent undetected access."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4043,
+    "category": "A08:2025 Software or Data Integrity Failures",
+    "category_name": {
+      "fi": "A08:2025 Ohjelmiston ja datan eheyden puutteet",
+      "en": "A08:2025 Software or Data Integrity Failures"
+    },
+    "title": {
+      "fi": "Epäluotettavan datan turvaton deserialisointi",
+      "en": "Insecure Deserialization of Untrusted Payloads"
+    },
+    "description": {
+      "fi": "Sovellus deserialisoi käyttäjältä tai ulkoiselta viestiväylältä saapuvia olioita natiiviformaateissa (esim. Python pickle, Java serialization, PHP unserialize) ilman eheystarkistusta, johtaen koodinsuoritukseen.",
+      "en": "Untrusted data from cookies, queues, or APIs is passed to unsafe native deserializers (pickle, Java/PHP serialization) without signature validation, enabling gadget-chain RCE or object tampering."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4044,
+    "category": "A08:2025 Software or Data Integrity Failures",
+    "category_name": {
+      "fi": "A08:2025 Ohjelmiston ja datan eheyden puutteet",
+      "en": "A08:2025 Software or Data Integrity Failures"
+    },
+    "title": {
+      "fi": "Allekirjoittamattomat ohjelmisto- ja laiteohjelmistopäivitykset",
+      "en": "Unsigned Software, Plugin & Firmware Updates"
+    },
+    "description": {
+      "fi": "Automaattinen päivitysmekanismi lataa ja asentaa koodipaketteja, lisäosia tai laiteohjelmistoja ilman kryptografisen allekirjoituksen tarkistusta, jolloin hyökkääjä voi levittää takaoven kaikille asiakkaille.",
+      "en": "Auto-update agents fetch and execute binaries, plugins, or firmware over the network without verifying cryptographic signatures, letting a compromised mirror push backdoors fleet-wide."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4045,
+    "category": "A08:2025 Software or Data Integrity Failures",
+    "category_name": {
+      "fi": "A08:2025 Ohjelmiston ja datan eheyden puutteet",
+      "en": "A08:2025 Software or Data Integrity Failures"
+    },
+    "title": {
+      "fi": "Julkaisuartefaktien eheyden ja alkuperän (SLSA) varmistamattomuus",
+      "en": "Unverified CI/CD Artifact Provenance & Deployment Integrity"
+    },
+    "description": {
+      "fi": "Tuotantoympäristö ottaa käyttöön käännösartefakteja ilman varmistusta siitä, että paketti on rakennettu hyväksytystä lähdekoodihaaran versiosta luotetussa build-ympäristössä ilman peukalointia.",
+      "en": "Deployment pipelines promote build artifacts without verifying provenance attestations or cryptographic digests, allowing tampered binaries to bypass code review and enter production."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4046,
+    "category": "A08:2025 Software or Data Integrity Failures",
+    "category_name": {
+      "fi": "A08:2025 Ohjelmiston ja datan eheyden puutteet",
+      "en": "A08:2025 Software or Data Integrity Failures"
+    },
+    "title": {
+      "fi": "Varmistamattomat webhook-allekirjoitukset ja peukaloitava asiakaspuolen tila",
+      "en": "Unverified Webhook Signatures & Tamperable Client State"
+    },
+    "description": {
+      "fi": "Saapuvien maksupalvelu- tai kumppani-webhookien HMAC-allekirjoitusta ja aikaleimaa ei varmisteta, jolloin ulkopuolinen voi lähettää väärennettyjä maksukuittauksia tai käynnistää luvattomia toimintoja.",
+      "en": "Incoming partner or payment webhooks skip HMAC signature and timestamp replay verification, enabling attackers to forge payment confirmations or inject unauthorized workflow events."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4047,
+    "category": "A08:2025 Software or Data Integrity Failures",
+    "category_name": {
+      "fi": "A08:2025 Ohjelmiston ja datan eheyden puutteet",
+      "en": "A08:2025 Software or Data Integrity Failures"
+    },
+    "title": {
+      "fi": "Kriittisen datan hiljainen peukalointi ilman eheysketjua",
+      "en": "Silent Data Tampering Without Integrity Checksums"
+    },
+    "description": {
+      "fi": "Talous-, loki- tai konfiguraatiotietueista puuttuvat eheystarkistukset ja muuttumaton (append-only) kirjausketju, jolloin sisäpiiriläinen tai haittaohjelma voi muuttaa historiadataa jälkiä jättämättä.",
+      "en": "Financial ledgers, critical configurations, or migration batches lack cryptographic checksums and append-only audit chains, allowing silent data corruption or insider tampering to go unnoticed."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4048,
+    "category": "A08:2025 Software or Data Integrity Failures",
+    "category_name": {
+      "fi": "A08:2025 Ohjelmiston ja datan eheyden puutteet",
+      "en": "A08:2025 Software or Data Integrity Failures"
+    },
+    "title": {
+      "fi": "Validoimaton ulkoinen datasyöte automaattisissa putkissa",
+      "en": "Unvalidated External Feeds in Automated Data Pipelines"
+    },
+    "description": {
+      "fi": "Ulkoisista rajapinnoista tai kumppaneilta tuotavat massa-aineistot (CSV/JSON/XML) viedään suoraan tuotantokantoihin tai analytiikkamalleihin ilman skeema- ja eheysvalidointia, myrkyttäen liiketoimintadatan.",
+      "en": "External partner feeds and batch imports are ingested directly into production databases or automated decision pipelines without schema and integrity validation, poisoning downstream business state."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4049,
+    "category": "A09:2025 Security Logging and Alerting Failures",
+    "category_name": {
+      "fi": "A09:2025 Lokituksen ja hälyttämisen puutteet",
+      "en": "A09:2025 Security Logging and Alerting Failures"
+    },
+    "title": {
+      "fi": "Kriittisten tietoturvatapahtumien lokittamattomuus",
+      "en": "Unlogged Security-Critical Events & Audit Blind Spots"
+    },
+    "description": {
+      "fi": "Epäonnistuneet kirjautumiset, käyttöoikeusmuutokset, kriittiset tietojen viennit ja pääsynhallinnan hylkäykset jäävät kirjaamatta, jolloin tietomurtoa ei havaita eikä sen laajuutta voida selvittää.",
+      "en": "Failed logins, role escalations, bulk data exports, and authorization denials are not recorded with actor context, leaving breaches undetected and post-incident scoping impossible."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4050,
+    "category": "A09:2025 Security Logging and Alerting Failures",
+    "category_name": {
+      "fi": "A09:2025 Lokituksen ja hälyttämisen puutteet",
+      "en": "A09:2025 Security Logging and Alerting Failures"
+    },
+    "title": {
+      "fi": "Puuttuva reaaliaikainen hälyttäminen (Alerting Gap)",
+      "en": "Missing Real-Time Security Alerting & Detection Rules"
+    },
+    "description": {
+      "fi": "Tapahtumat kertyvät lokitiedostoihin, mutta poikkeaville ilmiöille (massalataukset, toistuvat 401/403-virheet, uudet ylläpitotilit) ei ole määritelty reaaliaikaisia hälytyksiä eikä päivystyspolkua.",
+      "en": "Security events are written to passive logs with no automated alerting rules, anomaly thresholds, or on-call escalation for credential attacks, privilege spikes, or mass exfiltration."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4051,
+    "category": "A09:2025 Security Logging and Alerting Failures",
+    "category_name": {
+      "fi": "A09:2025 Lokituksen ja hälyttämisen puutteet",
+      "en": "A09:2025 Security Logging and Alerting Failures"
+    },
+    "title": {
+      "fi": "Loki-injektio ja suojaamattomien lokien peukalointi",
+      "en": "Log Injection (Log Forging) & Modifiable Audit Trails"
+    },
+    "description": {
+      "fi": "Käyttäjän syötteet kirjoitetaan lokeihin ilman rivinvaihtojen koodausta (CRLF-injektio) ja lokeja säilytetään vain paikallisella palvelimella, jolloin hyökkääjä voi väärentää tai pyyhkiä jälkensä.",
+      "en": "Raw user inputs allow CRLF log forging to corrupt SIEM parsers, while logs stored solely on local writable hosts can be wiped or altered by an attacker to conceal intrusion tracks."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4052,
+    "category": "A09:2025 Security Logging and Alerting Failures",
+    "category_name": {
+      "fi": "A09:2025 Lokituksen ja hälyttämisen puutteet",
+      "en": "A09:2025 Security Logging and Alerting Failures"
+    },
+    "title": {
+      "fi": "Salaisuuksien ja henkilötietojen vuotaminen lokeihin",
+      "en": "Sensitive Credentials & PII Leaking into Application Logs"
+    },
+    "description": {
+      "fi": "Authorization-otsakkeet, istuntotokenit, salasanat tai asiakkaiden henkilötiedot tallentuvat selväkielisinä sovellus- ja välityspalvelinlokeihin, laajentaen salaisuuksien näkyvyyden koko lokinhallintaketjuun.",
+      "en": "Bearer tokens, passwords, API keys, or regulated PII are logged verbatim into application and proxy logs, exposing secrets to broad engineering teams and third-party log aggregators."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4053,
+    "category": "A09:2025 Security Logging and Alerting Failures",
+    "category_name": {
+      "fi": "A09:2025 Lokituksen ja hälyttämisen puutteet",
+      "en": "A09:2025 Security Logging and Alerting Failures"
+    },
+    "title": {
+      "fi": "Siiloutunut lokitus ilman keskitettyä SIEM:iä ja korrelaatiota",
+      "en": "Siloed Uncorrelatable Logs & Unsynchronized Timestamps"
+    },
+    "description": {
+      "fi": "Mikropalvelujen, pilvialustan ja reunasuojausten lokit ovat hajallaan eri muodoissa ilman yhteistä pyyntötunnistetta (correlation ID) tai NTP-aikasynkronointia, estäen hyökkäysketjun jäljittämisen.",
+      "en": "Logs across microservices, cloud IAM, and edge proxies use inconsistent schemas without correlation IDs, central SIEM forwarding, or synced UTC clocks, preventing end-to-end attack reconstruction."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4054,
+    "category": "A09:2025 Security Logging and Alerting Failures",
+    "category_name": {
+      "fi": "A09:2025 Lokituksen ja hälyttämisen puutteet",
+      "en": "A09:2025 Security Logging and Alerting Failures"
+    },
+    "title": {
+      "fi": "Hälytysväsymys ja riittämätön lokien säilytysaika",
+      "en": "Alert Fatigue & Insufficient Forensic Log Retention"
+    },
+    "description": {
+      "fi": "Virittämättömät hälytykset hukuttavat valvomotiimin vääriin hälytyksiin (false positive), ja lyhyt 7 päivän lokisäilytys poistaa kriittisen todistusaineiston ennen hitaasti etenevän murron havaitsemista.",
+      "en": "Noisy uncalibrated alerts desensitize responders so real intrusions are ignored, while aggressive 7-day log rotation purges forensic evidence before covert compromises are discovered."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4055,
+    "category": "A10:2025 Mishandling of Exceptional Conditions",
+    "category_name": {
+      "fi": "A10:2025 Poikkeustilanteiden virheellinen käsittely",
+      "en": "A10:2025 Mishandling of Exceptional Conditions"
+    },
+    "title": {
+      "fi": "Fail-open-virheenkäsittely tietoturvakontrolleissa",
+      "en": "Fail-Open Error Handling Bypassing Security Controls"
+    },
+    "description": {
+      "fi": "Poikkeus, aikakatkaisu tai ulkoisen valtuutuspalvelun virhe ohjautuu catch-lohkoon, joka sallii pyynnön jatkumisen estämisen sijaan, jolloin hyökkääjä voi saada luvattoman pääsyn aiheuttamalla tarkoituksellisen virheen.",
+      "en": "When an auth provider, policy engine, or parser throws an exception or times out, error handlers default to allow rather than deny, letting attackers bypass security checks by inducing faults."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4056,
+    "category": "A10:2025 Mishandling of Exceptional Conditions",
+    "category_name": {
+      "fi": "A10:2025 Poikkeustilanteiden virheellinen käsittely",
+      "en": "A10:2025 Mishandling of Exceptional Conditions"
+    },
+    "title": {
+      "fi": "Kutsupinotietojen (Stack Trace) ja sisäisten virheiden vuotaminen",
+      "en": "Verbose Stack Traces & Internal Diagnostics Exposure"
+    },
+    "description": {
+      "fi": "Käsittelemättömät poikkeukset palauttavat loppukäyttäjälle täydelliset kutsupinotiedot (stack trace), SQL-lausekkeet, tiedostopolut ja kirjastoversiot, tarjoten hyökkääjälle tarkat tiedot jatkomurtojen suunnitteluun.",
+      "en": "Unhandled exceptions return raw stack traces, SQL fragments, internal file paths, and framework versions in HTTP responses, giving attackers actionable reconnaissance for targeted exploits."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4057,
+    "category": "A10:2025 Mishandling of Exceptional Conditions",
+    "category_name": {
+      "fi": "A10:2025 Poikkeustilanteiden virheellinen käsittely",
+      "en": "A10:2025 Mishandling of Exceptional Conditions"
+    },
+    "title": {
+      "fi": "Osittainen tilasiirtymä ja puuttuva peruutus (Rollback)",
+      "en": "Partial State Commits & Incomplete Rollback on Failure"
+    },
+    "description": {
+      "fi": "Monivaiheisen transaktion (esim. maksu + saldon päivitys + käyttöoikeuden myöntö) keskeytyminen poikkeukseen jättää järjestelmän ristiriitaiseen välitilaan, mahdollistaen rahan tai oikeuksien väärinkäytön.",
+      "en": "Mid-flight exceptions in multi-step operations commit partial state without atomic rollback, leaving accounts, balances, or entitlements permanently corrupted or exploitable."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4058,
+    "category": "A10:2025 Mishandling of Exceptional Conditions",
+    "category_name": {
+      "fi": "A10:2025 Poikkeustilanteiden virheellinen käsittely",
+      "en": "A10:2025 Mishandling of Exceptional Conditions"
+    },
+    "title": {
+      "fi": "Kilpailutilanteet (Race Conditions / TOCTOU) rinnakkaispyynnöissä",
+      "en": "Race Conditions & TOCTOU Flaws Under Concurrency"
+    },
+    "description": {
+      "fi": "Sovellus tarkistaa tilan ja suorittaa muutoksen ilman atomista lukitusta, jolloin samanaikaiset pyynnöt voivat lunastaa saman saldon, kupongin tai kertakäyttöoikeuden useita kertoja.",
+      "en": "Check-then-act logic lacks atomic locking or idempotency keys, allowing concurrent parallel requests to double-spend balances, redeem single-use tokens repeatedly, or bypass quotas."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4059,
+    "category": "A10:2025 Mishandling of Exceptional Conditions",
+    "category_name": {
+      "fi": "A10:2025 Poikkeustilanteiden virheellinen käsittely",
+      "en": "A10:2025 Mishandling of Exceptional Conditions"
+    },
+    "title": {
+      "fi": "Resurssivuodot ja yhteysvarannon (connection pool) ehtyminen virhepoluissa",
+      "en": "Resource Leaks & Connection Pool Exhaustion on Error Paths"
+    },
+    "description": {
+      "fi": "Tietokantayhteydet, tiedostokuvaajat tai lukot jäävät vapauttamatta poikkeustilanteissa, jolloin kohdennetut virheelliset syötteet tukkivat palvelun ja aiheuttavat palvelunestotilan (DoS).",
+      "en": "Database connections, file descriptors, memory buffers, or locks are not released in finally blocks during error handling, letting malformed requests rapidly exhaust pools and cause DoS."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  },
+  {
+    "id": 4060,
+    "category": "A10:2025 Mishandling of Exceptional Conditions",
+    "category_name": {
+      "fi": "A10:2025 Poikkeustilanteiden virheellinen käsittely",
+      "en": "A10:2025 Mishandling of Exceptional Conditions"
+    },
+    "title": {
+      "fi": "Hiljaisesti nielaistut poikkeukset ja hallitsematon retry-myrsky",
+      "en": "Silently Swallowed Security Exceptions & Retry Storms"
+    },
+    "description": {
+      "fi": "Tyhjät poikkeuskäsittelijät piilottavat kriittiset validointi- ja eheysvirheet, tai rajattomat uudelleenyritykset ilman eksponentiaalista viivettä ja katkaisinmekanismia (circuit breaker) kaatavat koko taustajärjestelmän.",
+      "en": "Empty catch blocks hide critical validation failures, while unbounded retries without backoff, jitter, or circuit breakers amplify transient timeouts into self-inflicted cascading outages."
+    },
+    "image_url": "/card_assets/images/preset_owasp_sec.webp"
+  }
+]

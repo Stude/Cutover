@@ -1,0 +1,282 @@
+[
+  {
+    "id": "fenrir",
+    "name": {
+      "fi": "Fenrir",
+      "en": "Fenrir",
+      "la": "Fenrir"
+    },
+    "mythology": {
+      "fi": "Skandinaavinen susijumala",
+      "en": "Norse Wolf Deity",
+      "la": "Deus Lupi Nordicus"
+    },
+    "title": {
+      "fi": "Kahleidenmurtaja",
+      "en": "Breaker of Chains",
+      "la": "Ruptor Vinculorum"
+    },
+    "description": {
+      "fi": "Murtaa perinnejärjestelmien kahleet ja paljastaa piilevät riippuvuudet ennen kuin ne pysäyttävät siirtymän.",
+      "en": "Shatters legacy constraints and exposes hidden dependencies before they snap under cutover pressure.",
+      "la": "Vincula systematum veterum frangit et dependentias occultas detegit antequam transitus deficiat."
+    },
+    "symbol": "🐺",
+    "colors": [
+      "#38bdf8",
+      "#6366f1"
+    ]
+  },
+  {
+    "id": "garuda",
+    "name": {
+      "fi": "Garuda",
+      "en": "Garuda",
+      "la": "Garuda"
+    },
+    "mythology": {
+      "fi": "Hindulainen aurinkokotka",
+      "en": "Hindu Solar Eagle",
+      "la": "Aquila Solaris Indica"
+    },
+    "title": {
+      "fi": "Auringon vartija",
+      "en": "Solar Sovereign",
+      "la": "Dominus Solaris"
+    },
+    "description": {
+      "fi": "Tarkastelee koko pilviympäristöä korkeuksista ja valaisee sokeat pisteet ennen kriisin syttymistä.",
+      "en": "Surveys the entire cloud horizon from above, illuminating blind spots before operational crises ignite.",
+      "la": "Totum horizontem nubium desuper speculatur et puncta caeca clara luce ante crisim illustrat."
+    },
+    "symbol": "🦅",
+    "colors": [
+      "#f59e0b",
+      "#fbbf24"
+    ]
+  },
+  {
+    "id": "anubis",
+    "name": {
+      "fi": "Anubis",
+      "en": "Anubis",
+      "la": "Anubis"
+    },
+    "mythology": {
+      "fi": "Egyptiläinen sakaalijumala",
+      "en": "Egyptian Jackal Deity",
+      "la": "Deus Canis Aegyptius"
+    },
+    "title": {
+      "fi": "Kynnysten punnitsija",
+      "en": "Guardian of Thresholds",
+      "la": "Custos Liminum"
+    },
+    "description": {
+      "fi": "Punnitsee jokaisen riskin lahjomattomalla vaa'alla ja päästää läpi vain tuotantovalmiit ratkaisut.",
+      "en": "Weighs every risk on unforgiving scales, permitting only proven controls to cross into production.",
+      "la": "Omne periculum iusta libra ponderat, solas cautiones probatas per limen transire sinens."
+    },
+    "symbol": "🐕",
+    "colors": [
+      "#eab308",
+      "#1e293b"
+    ]
+  },
+  {
+    "id": "qilin",
+    "name": {
+      "fi": "Qilin",
+      "en": "Qilin",
+      "la": "Qilin"
+    },
+    "mythology": {
+      "fi": "Itä-Aasian lohikäärmeyksisarvinen",
+      "en": "East Asian Dragon-Unicorn",
+      "la": "Draco Unicornis Orientalis"
+    },
+    "title": {
+      "fi": "Tasapainon tuoja",
+      "en": "Harbinger of Harmony",
+      "la": "Nuntius Concordiae"
+    },
+    "description": {
+      "fi": "Yhdistää vaatimustenmukaisuuden ja ketteryyden – ohjaa tiimin reitille, jossa sääntely ja vauhti ovat tasapainossa.",
+      "en": "Unites compliance with agility, guiding teams along auspicious paths where governance and velocity stay balanced.",
+      "la": "Obsequium legum cum agilitate coniungit, viam faustam monstrans ubi gubernatio et celeritas aequantur."
+    },
+    "symbol": "🦄",
+    "colors": [
+      "#10b981",
+      "#06b6d4"
+    ]
+  },
+  {
+    "id": "kitsune",
+    "name": {
+      "fi": "Kitsune",
+      "en": "Kitsune",
+      "la": "Kitsune"
+    },
+    "mythology": {
+      "fi": "Japanilainen taivaankettu",
+      "en": "Japanese Nine-Tailed Fox",
+      "la": "Vulpes Novem Caudarum"
+    },
+    "title": {
+      "fi": "Oivalluksen tulikettu",
+      "en": "Cunning Shapeshifter",
+      "la": "Versipellis Sagax"
+    },
+    "description": {
+      "fi": "Ajattelee kuin hyökkääjä ja näkee harhautusten läpi – paljastaa ovelat reunatapaukset ja ketjutetut uhat.",
+      "en": "Thinks like an adversary and sees through illusions, uncovering subtle edge cases and chained attack paths.",
+      "la": "Ut adversarius cogitat et fallacias perspicit, casus raros et vias oppugnationis connexas detegens."
+    },
+    "symbol": "🦊",
+    "colors": [
+      "#f43f5e",
+      "#ec4899"
+    ]
+  },
+  {
+    "id": "quetzalcoatl",
+    "name": {
+      "fi": "Quetzalcoatl",
+      "en": "Quetzalcoatl",
+      "la": "Quetzalcoatl"
+    },
+    "mythology": {
+      "fi": "Atsteekkien sulkakäärme",
+      "en": "Aztec Feathered Serpent",
+      "la": "Serpens Plumatus"
+    },
+    "title": {
+      "fi": "Tuulen ja viisauden tuoja",
+      "en": "Lord of Dawn & Wisdom",
+      "la": "Dominus Aurorae et Sapientiae"
+    },
+    "description": {
+      "fi": "Kytkee siilot yhteen ja tuo selkeyttä monimutkaisiin integraatioihin sekä rajapintojen yli kulkevaan tietoon.",
+      "en": "Bridges fragmented silos with architectural wisdom, bringing order to complex integrations and data flows.",
+      "la": "Partes divisas sapientia architecturae coniungit, ordinem integrationibus arduis et fluxibus datorum afferens."
+    },
+    "symbol": "🐉",
+    "colors": [
+      "#059669",
+      "#14b8a6"
+    ]
+  },
+  {
+    "id": "huginn",
+    "name": {
+      "fi": "Huginn",
+      "en": "Huginn",
+      "la": "Huginn"
+    },
+    "mythology": {
+      "fi": "Skandinaavinen ajatuksen korppi",
+      "en": "Norse Raven of Thought",
+      "la": "Corvus Cogitationis"
+    },
+    "title": {
+      "fi": "Arkkitehtuurin tarkkailija",
+      "en": "Watcher of Architecture",
+      "la": "Observator Architecturae"
+    },
+    "description": {
+      "fi": "Kokoaa hajallaan olevat havainnot teräväksi tilannekuvaksi ja tunnistaa järjestelmän heikot signaalit ensimmäisenä.",
+      "en": "Gathers scattered signals into sharp situational awareness, spotting faint systemic cracks before anyone else.",
+      "la": "Signa dispersa in claram visionem colligit et indicia debilia totius systematis ante ceteros agnoscit."
+    },
+    "symbol": "🪶",
+    "colors": [
+      "#8b5cf6",
+      "#3b82f6"
+    ]
+  },
+  {
+    "id": "phoenix",
+    "name": {
+      "fi": "Feeniks",
+      "en": "Phoenix",
+      "la": "Phoenix"
+    },
+    "mythology": {
+      "fi": "Myyttinen kuolematon tulilintu",
+      "en": "Immortal Mythic Firebird",
+      "la": "Avis Ignis Immortalis"
+    },
+    "title": {
+      "fi": "Tuhkasta nouseva",
+      "en": "Sovereign of Resilience",
+      "la": "Dominus Firmitatis"
+    },
+    "description": {
+      "fi": "Suunnittelee palautumisen ensin – muuttaa häiriöt ja pahimmat poikkeustilanteet testatuksi jatkuvuudeksi.",
+      "en": "Designs for recovery first, turning outages and worst-case failures into battle-tested continuity.",
+      "la": "Recuperationem primum parat, defectus et casus extremos in continuitatem operativam probatam convertens."
+    },
+    "symbol": "🔥",
+    "colors": [
+      "#ef4444",
+      "#f97316"
+    ]
+  },
+  {
+    "id": "baku",
+    "name": {
+      "fi": "Baku",
+      "en": "Baku",
+      "la": "Baku"
+    },
+    "mythology": {
+      "fi": "Japanilainen unensyöjäkimeeri",
+      "en": "Japanese Dream-Eating Chimera",
+      "la": "Chimaera Somniorum"
+    },
+    "title": {
+      "fi": "Painajaisten karkottaja",
+      "en": "Dispeller of Nightmares",
+      "la": "Depulsor Terrorum"
+    },
+    "description": {
+      "fi": "Nielaisee pahimmat migraatiopainajaiset hallituiksi toimenpiteiksi ja tuo rauhaa epävarmuuden keskelle.",
+      "en": "Consumes worst-case migration nightmares and transforms uncertainty into calm, actionable safeguards.",
+      "la": "Pessimos migrationis terrores devorat et incertitudinem in praesidia certa ac tranquilla mutat."
+    },
+    "symbol": "🐘",
+    "colors": [
+      "#6366f1",
+      "#a855f7"
+    ]
+  },
+  {
+    "id": "sobek",
+    "name": {
+      "fi": "Sobek",
+      "en": "Sobek",
+      "la": "Sobek"
+    },
+    "mythology": {
+      "fi": "Egyptiläinen Niilin krokotiilijumala",
+      "en": "Egyptian Nile Crocodile Deity",
+      "la": "Deus Crocodili Nili"
+    },
+    "title": {
+      "fi": "Syvien vesien hallitsija",
+      "en": "Sovereign of Deep Waters",
+      "la": "Rector Aquarum Profundarum"
+    },
+    "description": {
+      "fi": "Hallitsee pintaa syvemmällä virtaavat dataputket, käyttöoikeudet ja kriittisen infrastruktuurin varmalla otteella.",
+      "en": "Commands the deep currents beneath the surface—guarding data pipelines, identity boundaries, and core infrastructure.",
+      "la": "Flumina profunda sub superficie regit, vias datorum, limites identitatis et fundamenta critica tuens."
+    },
+    "symbol": "🐊",
+    "colors": [
+      "#0284c7",
+      "#0d9488"
+    ]
+  }
+]

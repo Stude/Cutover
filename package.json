@@ -1,0 +1,22 @@
+{
+  "name": "cutover",
+  "version": "1.0.0",
+  "description": "Open-source threat modeling and SaaS migration card game for cross-functional cybersecurity workshops.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "NODE_OPTIONS=--no-warnings vitest run",
+    "test:watch": "NODE_OPTIONS=--no-warnings vitest",
+    "test:coverage": "NODE_OPTIONS=--no-warnings vitest run --coverage",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "E2E_SLOW_MO=250 playwright test --headed --project=chromium",
+    "lint:js": "eslint --max-warnings 0 app/static/js/*.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
+    "jsdom": "^31.0.1",
+    "vitest": "^5.1.2"
+  }
+}

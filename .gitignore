@@ -1,0 +1,123 @@
+# ==============================================================================
+# Cutover: The SaaS Migration Threat Game - .gitignore
+# Prevents accidental commits of virtual environments, local secrets,
+# Google Cloud credentials, Terraform states, and ephemeral game sessions.
+# ==============================================================================
+
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.env/
+.venv/
+.venv*/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Testing, Linter & Coverage Artifacts
+.coverage
+.coverage.*
+nosetests.xml
+coverage.xml
+coverage/
+lcov.info
+sbom.cdx.json
+
+# Local memos & preview galleries
+AUDIT_*.md
+card_assets/preview.html
+card_assets/images/index.html
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.scannerwork/
+sonar-project.properties
+node_modules/
+test-results/
+playwright-report/
+
+# Local Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+*.cert
+*.crt
+secrets.json
+
+# Google Cloud Platform (GCP) Credentials & Configs
+# Prevents leaking service account keys or local auth state into Git
+.gcloud/
+*credentials*.json
+*service_account*.json
+*service-account*.json
+*sa-key*.json
+gcp-key*.json
+client_secret*.json
+
+# Ephemeral Game Runtime Data & Local TLS Certs
+/data/
+
+# Terraform / OpenTofu State & Variables
+.terraform/
+infra/.terraform/
+*.tfstate
+*.tfstate.*
+tfplan
+*.tfplan
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Operating System Artifacts
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE & Editor Configuration
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.bak
+*.tmp

@@ -1,0 +1,102 @@
+{
+  "fallback_cards": [
+    {
+      "id": 1,
+      "title": {
+        "fi": "Kaapatut pääsytiedot",
+        "en": "Compromised Credentials",
+        "la": "Testimonialia Surrepta"
+      },
+      "description": {
+        "fi": "API-avaimet tai tunnukset vuotaneet julkiseen lähteeseen.",
+        "en": "API keys or tokens leaked to public repository.",
+        "la": "Claves API aut tesserae in fontem publicum effluxerunt."
+      },
+      "category": "Security, Identity & IAM",
+      "category_name": {
+        "fi": "Tietoturva, identiteetit ja pääsynhallinta (IAM)",
+        "en": "Security, Identity & IAM",
+        "la": "Securitas, Identitas et IAM"
+      },
+      "image_url": "/card_assets/images/card_001.webp"
+    },
+    {
+      "id": 2,
+      "title": {
+        "fi": "Kehoteinjektio RAG-putkessa",
+        "en": "Prompt Injection via RAG",
+        "la": "Iniectio Mandati per RAG"
+      },
+      "description": {
+        "fi": "Hyökkääjä ujuttaa piilotettuja komentoja tietopankkiin.",
+        "en": "Adversary injects hidden instructions into retrieval pipeline.",
+        "la": "Adversarius instructiones occultas in receptaculum cognitionis inserit."
+      },
+      "category": "Deep AI & Autonomy",
+      "category_name": {
+        "fi": "Edistynyt tekoäly ja autonomia",
+        "en": "Deep AI & Autonomy",
+        "la": "AI Profunda et Autonomia"
+      },
+      "image_url": "/card_assets/images/card_002.webp"
+    },
+    {
+      "id": 3,
+      "title": {
+        "fi": "Kolmannen osapuolen katko",
+        "en": "Third-Party SaaS Outage",
+        "la": "Defectus Servitii SaaS Tertiae Partis"
+      },
+      "description": {
+        "fi": "Kriittinen SaaS-toimittaja kohtaa laajan käyttökatkon.",
+        "en": "Critical SaaS vendor experiences widespread downtime.",
+        "la": "Venditor SaaS criticus interruptionem latam patitur."
+      },
+      "category": "Operations & 24/7 Resilience",
+      "category_name": {
+        "fi": "Tuotanto ja 24/7-vikasietoisuus",
+        "en": "Operations & 24/7 Resilience",
+        "la": "Operationes et Firmitas 24/7"
+      },
+      "image_url": "/card_assets/images/card_003.webp"
+    }
+  ],
+  "buckets": [
+    {
+      "id": "bucket_not_applicable",
+      "name": {
+        "fi": "Ei koske meitä",
+        "en": "Not Applicable",
+        "la": "Non Pertinet"
+      },
+      "color": "#475569"
+    },
+    {
+      "id": "bucket_lower",
+      "name": {
+        "fi": "Matalampi riski",
+        "en": "Lower Severity",
+        "la": "Periculum Minus"
+      },
+      "color": "#0072B2"
+    },
+    {
+      "id": "bucket_higher",
+      "name": {
+        "fi": "Korkeampi riski",
+        "en": "Higher Severity",
+        "la": "Periculum Maius"
+      },
+      "color": "#E69F00"
+    },
+    {
+      "id": "bucket_critical",
+      "name": {
+        "fi": "Kriittinen uhka",
+        "en": "Critical Threat",
+        "la": "Periculum Criticum"
+      },
+      "color": "#D55E00"
+    }
+  ]
+}

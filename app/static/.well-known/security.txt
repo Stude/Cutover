@@ -1,0 +1,4 @@
+Contact: https://github.com/Stude/Cutover/security/advisories/new
+Expires: 2027-10-01T00:00:00.000Z
+Preferred-Languages: en, fi
+Policy: https://github.com/Stude/Cutover/blob/main/SECURITY.md

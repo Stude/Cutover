@@ -1,0 +1,920 @@
+[
+  {
+    "id": 2001,
+    "category": "DORA Third-Party ICT Risk & Contracts",
+    "category_name": {
+      "fi": "DORA Kolmannen osapuolen ICT-riskit ja sopimukset",
+      "en": "DORA Third-Party ICT Risk & Contracts"
+    },
+    "title": {
+      "fi": "Kriittisen pilvi- tai ydinjärjestelmätoimittajan keskittymäriski",
+      "en": "Critical ICT Provider Concentration Risk"
+    },
+    "description": {
+      "fi": "Finanssilaitoksen kriittiset tai tärkeät toiminnot (CIF) ovat täysin riippuvaisia yhdestä pilvipalveluntarjoajasta tai ydinjärjestelmätoimittajasta ilman realistista vararatkaisua, jolloin toimittajahäiriö lamauttaa koko toiminnan (Art. 28–29).",
+      "en": "Critical or important business functions depend entirely on a single dominant cloud or core-banking vendor without resilient fallbacks, turning any provider outage into a systemic disruption (Art. 28–29)."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2002,
+    "category": "DORA Third-Party ICT Risk & Contracts",
+    "category_name": {
+      "fi": "DORA Kolmannen osapuolen ICT-riskit ja sopimukset",
+      "en": "DORA Third-Party ICT Risk & Contracts"
+    },
+    "title": {
+      "fi": "Ketjutetun alihankinnan (4th-party) näkyvyys- ja valvontavaje",
+      "en": "Subcontracting Chain Visibility & Oversight Deficit"
+    },
+    "description": {
+      "fi": "Kriittisen ICT-toimittajan alihankintaketjua ei arvioida eikä valvota RTS (EU) 2025/532:n mukaisesti, jolloin kriittisiä toimintoja siirretään luvattomille alihankkijoille ilman tietoa datan sijainnista tai tarkastusoikeuksista.",
+      "en": "Deep fourth-party subcontracting chains supporting critical functions lack pre-approval and ongoing oversight under RTS (EU) 2025/532, obscuring data residency and breaking audit guarantees."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2003,
+    "category": "DORA Third-Party ICT Risk & Contracts",
+    "category_name": {
+      "fi": "DORA Kolmannen osapuolen ICT-riskit ja sopimukset",
+      "en": "DORA Third-Party ICT Risk & Contracts"
+    },
+    "title": {
+      "fi": "Epärealistinen irtautumisstrategia ja datan lukittuminen",
+      "en": "Unviable Exit Strategy & Operational Data Lock-In"
+    },
+    "description": {
+      "fi": "Kriittiselle ICT-palvelulle laadittu irtautumissuunnitelma on pelkkä paperiharjoitus eikä sitä ole testattu, joten vakavassa häiriössä tai irtisanomisessa tietokantoja ja ydinkuormia ei kyetä siirtämään kohtuullisessa siirtymäajassa (Art. 28(8)).",
+      "en": "Exit plans for critical ICT services remain untested paper documents, leaving the entity unable to migrate core workloads and transaction databases to an alternate provider within regulatory timelines (Art. 28(8))."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2004,
+    "category": "DORA Incident Management & Reporting",
+    "category_name": {
+      "fi": "DORA Häiriönhallinta ja raportointi",
+      "en": "DORA Incident Management & Reporting"
+    },
+    "title": {
+      "fi": "Merkittävän ICT-poikkeaman 4 h / 24 h ja 72 h ilmoitusmääräajan rikkominen",
+      "en": "Major ICT Incident Initial (4h/24h) & 72h Report Breach"
+    },
+    "description": {
+      "fi": "Manuaalisen eskalaation vuoksi valvontaviranomaiselle tehtävä alustava ilmoitus (4 h kuluessa luokittelusta, enintään 24 h havaitsemisesta) tai 72 tunnin väliraportti myöhästyy RTS (EU) 2025/301:n määräajoista.",
+      "en": "Slow escalation causes the entity to miss the 4-hour initial notification after classification (max 24 hours from detection) or the 72-hour intermediate report required under RTS (EU) 2025/301."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2005,
+    "category": "DORA Incident Management & Reporting",
+    "category_name": {
+      "fi": "DORA Häiriönhallinta ja raportointi",
+      "en": "DORA Incident Management & Reporting"
+    },
+    "title": {
+      "fi": "Toimittajan häiriöiden näkyvyyspuute ja viivästynyt telemetria",
+      "en": "Vendor Incident Blindspot & Delayed Telemetry"
+    },
+    "description": {
+      "fi": "Kolmannen osapuolen pilvi- tai SaaS-toimittaja ei raportoi omista tietoturva- tai saatavuushäiriöistään reaaliajassa, jolloin finanssilaitoksen lakisääteinen ilmoituskello kuluu umpeen ennen juurisyyn selviämistä.",
+      "en": "An external ICT provider fails to deliver timely incident alerts or diagnostic telemetry, exhausting the financial entity's statutory reporting clock while incident responders remain blind."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2006,
+    "category": "DORA Resilience Testing & TLPT",
+    "category_name": {
+      "fi": "DORA Resilienssin testaus ja TLPT",
+      "en": "DORA Resilience Testing & TLPT"
+    },
+    "title": {
+      "fi": "Uhkaperusteisen tunkeutumistestauksen (TLPT) laiminlyönti 3 vuoden syklissä",
+      "en": "Threat-Led Penetration Testing (TLPT) 3-Year Cycle Gap"
+    },
+    "description": {
+      "fi": "Nimetty finanssiyhteisö ei ole toteuttanut TIBER-EU-mallin ja RTS (EU) 2025/1190:n mukaista uhkaperusteista tunkeutumistestausta kriittisten toimintojen tuotantojärjestelmille vähintään kolmen vuoden välein (Art. 26).",
+      "en": "A designated financial entity fails to conduct TIBER-EU aligned Threat-Led Penetration Testing on live production systems supporting critical functions at least every three years under Art. 26 and RTS (EU) 2025/1190."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2007,
+    "category": "DORA Resilience Testing & TLPT",
+    "category_name": {
+      "fi": "DORA Resilienssin testaus ja TLPT",
+      "en": "DORA Resilience Testing & TLPT"
+    },
+    "title": {
+      "fi": "Varajärjestelmään siirtymisen (DR failover) testaamattomuus todellisella kuormalla",
+      "en": "Untested Disaster Recovery Failover Under Live Load"
+    },
+    "description": {
+      "fi": "Varakonesaliin tai toisiopilveen siirtymistä ei ole harjoiteltu realistisella tuotantokuormalla, jolloin kriisitilanteessa piilevät DNS-, varmenne- tai reititysviat kaatavat toipumisaikatavoitteen (RTO) (Art. 11, 25).",
+      "en": "Failover pipelines to secondary sites have never been tested under realistic transaction volume, causing hidden DNS, certificate, or dependency failures to breach Recovery Time Objectives during a crisis."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2008,
+    "category": "DORA ICT Governance & Risk Framework",
+    "category_name": {
+      "fi": "DORA ICT-hallinto ja riskienhallintakehys",
+      "en": "DORA ICT Governance & Risk Framework"
+    },
+    "title": {
+      "fi": "Hallituksen ICT-riskiosaamisen ja valvontavastuun vaje",
+      "en": "Management Body ICT Governance & Literacy Deficit"
+    },
+    "description": {
+      "fi": "Hallitus ei ylläpidä riittävää teknologista osaamista eikä hyväksy ja valvo aktiivisesti ICT-riskienhallintakehystä ja budjettia, rikkoen DORA:n 5 artiklan mukaista ylimmän hallintoelimen lopullista vastuuta.",
+      "en": "The management body lacks documented ICT risk literacy and fails to actively approve, oversee, and resource the ICT risk management framework as mandated under DORA Article 5."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2009,
+    "category": "DORA Third-Party ICT Risk & Contracts",
+    "category_name": {
+      "fi": "DORA Kolmannen osapuolen ICT-riskit ja sopimukset",
+      "en": "DORA Third-Party ICT Risk & Contracts"
+    },
+    "title": {
+      "fi": "Puutteellinen tai vanhentunut DORA-tietorekisteri (Register of Information)",
+      "en": "Incomplete or Outdated Register of Information (ITS 2024/2956)"
+    },
+    "description": {
+      "fi": "Organisaation pakollinen tietorekisteri ei vastaa ITS (EU) 2024/2956 -tietomallia tai siitä puuttuvat osastojen itse hankkimat SaaS-sopimukset ja alihankkijakytkennät, johtaen viranomaisen hylkäykseen.",
+      "en": "The mandatory Register of Information fails to match ITS (EU) 2024/2956 templates or omits departmental SaaS agreements and critical function mappings, failing supervisory data submissions."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2010,
+    "category": "DORA Protection, Continuity & Recovery",
+    "category_name": {
+      "fi": "DORA Suojaus, jatkuvuus ja palautuminen",
+      "en": "DORA Protection, Continuity & Recovery"
+    },
+    "title": {
+      "fi": "Varajärjestelmien replikointiviive ja RPO-tavoitteen ylittyminen",
+      "en": "Data Replication Lag & Statutory RPO Breach"
+    },
+    "description": {
+      "fi": "Tuotanto- ja varatietokannan välinen asynkroninen replikointi kerryttää ruuhkahuipuissa viivettä ilman hälytystä, jolloin pääjärjestelmän kaatuessa menetetään maksu- ja kauppatapahtumia yli RPO-rajan (Art. 12).",
+      "en": "Asynchronous replication between primary and secondary clusters accumulates unmonitored lag under peak load, causing permanent loss of settled transactions beyond Recovery Point Objectives on failover."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2011,
+    "category": "DORA Threat Intelligence & Information Sharing",
+    "category_name": {
+      "fi": "DORA Uhkatiedon vaihto ja yhteistyö",
+      "en": "DORA Threat Intelligence & Information Sharing"
+    },
+    "title": {
+      "fi": "Uhkatiedon vaihtoverkostojen ulkopuolelle jääminen ja siiloutuminen",
+      "en": "Information Sharing Isolation & Missed Sector Warnings"
+    },
+    "description": {
+      "fi": "Finanssilaitos ei osallistu luotettuihin alan kyberuhkatiedon vaihtoyhteisöihin (esim. FS-ISAC / kansallinen ISAC), jääden alttiiksi samalla toimialalla jo aktiivisesti havaituille hyökkäyskampanjoille (Art. 45).",
+      "en": "The entity abstains from trusted financial-sector threat intelligence communities (e.g. FS-ISAC), missing early indicators of compromise and TTPs already targeting peer institutions (Art. 45)."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2012,
+    "category": "DORA Third-Party ICT Risk & Contracts",
+    "category_name": {
+      "fi": "DORA Kolmannen osapuolen ICT-riskit ja sopimukset",
+      "en": "DORA Third-Party ICT Risk & Contracts"
+    },
+    "title": {
+      "fi": "Vanhentuneet ICT-sopimukset ilman pakollisia Art. 30 -lausekkeita",
+      "en": "Non-Compliant Legacy ICT Contracts Missing Art. 30 Clauses"
+    },
+    "description": {
+      "fi": "Pitkäaikaisista ICT-sopimuksista puuttuvat DORA Art. 30:n vaatimat ehdot palvelutasoista, datan käsittelysijainneista, poikkeama-avusta, tarkastusoikeuksista ja säännellyistä irtisanomisperusteista.",
+      "en": "Legacy vendor contracts have not been remediated to include mandatory DORA Article 30 provisions covering SLAs, data locations, incident assistance, audit rights, and regulatory termination clauses."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2013,
+    "category": "DORA ICT Governance & Risk Framework",
+    "category_name": {
+      "fi": "DORA ICT-hallinto ja riskienhallintakehys",
+      "en": "DORA ICT Governance & Risk Framework"
+    },
+    "title": {
+      "fi": "Päivittämätön ja katselmoimaton ICT-riskienhallintakehys",
+      "en": "Stale or Unreviewed ICT Risk Management Framework"
+    },
+    "description": {
+      "fi": "ICT-riskienhallintakehystä ei dokumentoida eikä katselmoida vuosittain eikä merkittävien poikkeamien tai arkkitehtuurimuutosten jälkeen, rikkoen Art. 6(5):n ja RTS (EU) 2024/1774:n vaatimuksia.",
+      "en": "The ICT risk management framework is not reviewed annually or updated after major incidents and architectural changes, drifting away from real operational exposure under Art. 6(5) and RTS (EU) 2024/1774."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2014,
+    "category": "DORA ICT Governance & Risk Framework",
+    "category_name": {
+      "fi": "DORA ICT-hallinto ja riskienhallintakehys",
+      "en": "DORA ICT Governance & Risk Framework"
+    },
+    "title": {
+      "fi": "Kriittisten tai tärkeiden toimintojen (CIF) ja ICT-omaisuuden kartoituksen aukot",
+      "en": "Unmapped Critical or Important Functions (CIF) & ICT Asset Inventory Gaps"
+    },
+    "description": {
+      "fi": "Organisaatio ei ole kartoittanut täsmällisesti, mitkä tietojärjestelmät, rajapinnat ja tietovarannot tukevat kriittisiä tai tärkeitä toimintoja (CIF), jolloin häiriövaikutusten ja prioriteettien arviointi epäonnistuu (Art. 8).",
+      "en": "Incomplete mapping between critical or important functions (CIF), supporting applications, data assets, and upstream dependencies prevents accurate impact triage and risk prioritization under Article 8."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2015,
+    "category": "DORA ICT Governance & Risk Framework",
+    "category_name": {
+      "fi": "DORA ICT-hallinto ja riskienhallintakehys",
+      "en": "DORA ICT Governance & Risk Framework"
+    },
+    "title": {
+      "fi": "Legacy-ICT-järjestelmien hallitsematon elinkaari- ja tukikatkosriski",
+      "en": "Legacy ICT System Lifecycle & End-of-Support Exposure"
+    },
+    "description": {
+      "fi": "Ydinliiketoimintaa ajetaan vanhentuneilla, valmistajan tuen piiristä poistuneilla (EOL) legacy-järjestelmillä ilman säännöllistä riskiarviota tai kompensoivia suojauksia, vastoin Art. 8(7):n legacy-vaatimusta.",
+      "en": "Core financial operations remain on end-of-life legacy platforms without periodic risk assessments, modernizing roadmaps, or compensating controls as explicitly required under DORA Article 8(7)."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2016,
+    "category": "DORA ICT Governance & Risk Framework",
+    "category_name": {
+      "fi": "DORA ICT-hallinto ja riskienhallintakehys",
+      "en": "DORA ICT Governance & Risk Framework"
+    },
+    "title": {
+      "fi": "Sisäisen ICT-auditoinnin ja riskivalvonnan riippumattomuusvaje",
+      "en": "Compromised Independence of ICT Risk & Internal Audit"
+    },
+    "description": {
+      "fi": "ICT-riskienhallinnan valvontatoiminto raportoi suoraan IT-kehitysjohdolle ilman kolmen puolustuslinjan eriyttämistä, tai sisäiseltä tarkastukselta puuttuu riittävä tekninen kyvykkyys tarkastaa kehystä (Art. 6(4–6)).",
+      "en": "ICT risk oversight reports directly under IT delivery without three-lines-of-defense separation, or internal audit lacks specialized technical skills to independently audit the ICT framework (Art. 6(4–6))."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2017,
+    "category": "DORA ICT Governance & Risk Framework",
+    "category_name": {
+      "fi": "DORA ICT-hallinto ja riskienhallintakehys",
+      "en": "DORA ICT Governance & Risk Framework"
+    },
+    "title": {
+      "fi": "Muutoksenhallinnan ohittaminen ja testaamattomat hätämuutokset",
+      "en": "Uncontrolled ICT Change Management & Emergency Bypass"
+    },
+    "description": {
+      "fi": "Tuotantojärjestelmiin viedään konfiguraatio- ja koodimuutoksia ilman dokumentoitua riskiarviota, tehtävien eriyttämistä ja peruutussuunnitelmaa, aiheuttaen itse aiheutettuja kriittisiä palvelukatkoja (RTS 2024/1774).",
+      "en": "Production code and infrastructure changes bypass risk assessment, segregation of duties, and rollback verification—especially during emergency patches—causing self-inflicted outages under RTS (EU) 2024/1774."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2018,
+    "category": "DORA ICT Governance & Risk Framework",
+    "category_name": {
+      "fi": "DORA ICT-hallinto ja riskienhallintakehys",
+      "en": "DORA ICT Governance & Risk Framework"
+    },
+    "title": {
+      "fi": "Riittämätön resilienssibudjetti ja avainhenkilöriippuvuus",
+      "en": "Underfunded Resilience Budget & Key-Person Dependency"
+    },
+    "description": {
+      "fi": "Kriittisten järjestelmien ylläpito, kybervalvonta ja palautumisosaaminen nojaavat muutamaan avainhenkilöön ilman riittävää budjettia, varahenkilöitä ja jatkuvaa koulutusta, heikentäen kriisivalmiutta (Art. 5(2)(g)).",
+      "en": "Critical system maintenance and recovery know-how depend on a handful of specialists with insufficient resilience budget and training, creating single points of failure during prolonged incidents (Art. 5(2)(g))."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2019,
+    "category": "DORA ICT Governance & Risk Framework",
+    "category_name": {
+      "fi": "DORA ICT-hallinto ja riskienhallintakehys",
+      "en": "DORA ICT Governance & Risk Framework"
+    },
+    "title": {
+      "fi": "Poikkeamista oppimisen ja jatkuvan kehittämisen (Art. 13) puuttuminen",
+      "en": "Missing Post-Incident Learning & Evolving Defense Cycle"
+    },
+    "description": {
+      "fi": "Häiriöiden ja resilienssitestien havainnot jäävät irrallisiksi raporteiksi eivätkä päivity riskirekisteriin, arkkitehtuuriin, koulutukseen ja valvontasääntöihin, jolloin samat juurisyyt toistuvat (Art. 13).",
+      "en": "Lessons from major incidents, near-misses, and resilience tests are filed away rather than fed back into risk frameworks, security controls, and staff training as required by Article 13."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2020,
+    "category": "DORA ICT Governance & Risk Framework",
+    "category_name": {
+      "fi": "DORA ICT-hallinto ja riskienhallintakehys",
+      "en": "DORA ICT Governance & Risk Framework"
+    },
+    "title": {
+      "fi": "Yksinkertaistetun ICT-riskikehyksen (Art. 16) virheellinen soveltaminen",
+      "en": "Misapplied Simplified ICT Risk Framework Scope"
+    },
+    "description": {
+      "fi": "Konserniyhtiö tai kasvava finanssitoimija soveltaa virheellisesti Art. 16:n kevennettyä kehystä täyden kehyksen sijaan tai laiminlyö kevennetyn kehyksen pakolliset vähimmäisvaatimukset (RTS 2024/1774).",
+      "en": "A growing entity or group subsidiary misclassifies itself under the Article 16 simplified ICT risk framework or fails to meet its baseline statutory controls under RTS (EU) 2024/1774."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2021,
+    "category": "DORA Protection, Continuity & Recovery",
+    "category_name": {
+      "fi": "DORA Suojaus, jatkuvuus ja palautuminen",
+      "en": "DORA Protection, Continuity & Recovery"
+    },
+    "title": {
+      "fi": "Pääsynhallinnan, PAM:n ja vahvan todennuksen (MFA) aukot",
+      "en": "Privileged Access (PAM) & Strong Authentication Gaps"
+    },
+    "description": {
+      "fi": "Pääkäyttäjätileillä, palvelutunnuksilla tai hätäpääsyillä (break-glass) ei ole vahvaa kalastelunkestävää todennusta, ajallisesti rajattuja oikeuksia (JIT) eikä säännöllistä oikeuskatselmointia (RTS 2024/1774 Art. 20–21).",
+      "en": "Administrative, service, and break-glass accounts lack phishing-resistant MFA, just-in-time elevation, and periodic entitlement reviews required by RTS (EU) 2024/1774 Articles 20–21."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2022,
+    "category": "DORA Protection, Continuity & Recovery",
+    "category_name": {
+      "fi": "DORA Suojaus, jatkuvuus ja palautuminen",
+      "en": "DORA Protection, Continuity & Recovery"
+    },
+    "title": {
+      "fi": "Salauspolitiikan, avainten elinkaaren ja varmenteiden hallintavirheet",
+      "en": "Cryptography Policy, Key Lifecycle & Certificate Failures"
+    },
+    "description": {
+      "fi": "Kriittisen maksu- tai asiakasdatan salaus käyttää vanhentuneita algoritmeja, tai automatisoimaton TLS-/allekirjoitusvarmenteiden vanheneminen katkaisee yllättäen ydinrajapinnat tuotannossa (RTS 2024/1774 Art. 6–7).",
+      "en": "Sensitive financial data relies on deprecated ciphers, or unmanaged TLS and signing certificate expirations abruptly sever core payment gateways and interbank APIs (RTS (EU) 2024/1774 Art. 6–7)."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2023,
+    "category": "DORA Protection, Continuity & Recovery",
+    "category_name": {
+      "fi": "DORA Suojaus, jatkuvuus ja palautuminen",
+      "en": "DORA Protection, Continuity & Recovery"
+    },
+    "title": {
+      "fi": "Puutteellinen verkkosegmentointi ja sivuttaisliike ydinjärjestelmiin",
+      "en": "Weak Network Segmentation & Lateral Movement to Core Systems"
+    },
+    "description": {
+      "fi": "Toimistoverkon, testiympäristön ja kriittisen maksuliikenne- tai ydinjärjestelmäverkon väliltä puuttuu tiukka mikrosegmentointi ja ulospäin suuntautuvan liikenteen suodatus, mikä mahdollistaa nopean sivuttaisliikkeen (RTS 2024/1774 Art. 13).",
+      "en": "Insufficient network segmentation and egress filtering between corporate endpoints, staging zones, and core payment infrastructure enable rapid lateral movement after a workstation breach (RTS 2024/1774 Art. 13)."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2024,
+    "category": "DORA Protection, Continuity & Recovery",
+    "category_name": {
+      "fi": "DORA Suojaus, jatkuvuus ja palautuminen",
+      "en": "DORA Protection, Continuity & Recovery"
+    },
+    "title": {
+      "fi": "Haavoittuvuuksien hallinnan ja kriittisten päivitysten viiveet",
+      "en": "Delayed Vulnerability Remediation & Patch Governance Gaps"
+    },
+    "description": {
+      "fi": "Internet-rajapintojen, laiteohjelmistojen ja kolmannen osapuolen kirjastojen kriittisiä haavoittuvuuksia (KEV/CVE) ei paikata sitovien SLA-aikojen puitteissa, jättäen julkiset palvelut alttiiksi automatisoiduille murroille (RTS 2024/1774 Art. 10).",
+      "en": "Critical vulnerabilities in edge appliances, firmware, and libraries miss binding patch SLAs without compensating mitigations, leaving internet-facing financial systems exposed to mass exploitation (RTS 2024/1774 Art. 10)."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2025,
+    "category": "DORA Protection, Continuity & Recovery",
+    "category_name": {
+      "fi": "DORA Suojaus, jatkuvuus ja palautuminen",
+      "en": "DORA Protection, Continuity & Recovery"
+    },
+    "title": {
+      "fi": "Varmuuskopioiden saastuminen ja puhtaan palautusympäristön puute",
+      "en": "Compromised Online Backups & Missing Clean-Room Recovery"
+    },
+    "description": {
+      "fi": "Varmuuskopiointijärjestelmä jakaa saman AD-/pilvitunnushallinnan tuotannon kanssa ilman loogisesti tai fyysisesti eristettyjä muuttumattomia kopioita, jolloin kiristysohjelma tuhoaa myös palautuspisteet (Art. 12).",
+      "en": "Backup control planes share identity infrastructure with production and lack logically isolated immutable copies or a clean-room restore environment, letting ransomware destroy recovery points (Art. 12)."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2026,
+    "category": "DORA Protection, Continuity & Recovery",
+    "category_name": {
+      "fi": "DORA Suojaus, jatkuvuus ja palautuminen",
+      "en": "DORA Protection, Continuity & Recovery"
+    },
+    "title": {
+      "fi": "Alimitoitettu varajärjestelmä ja jatkuvuussuunnitelman kapasiteettivaje",
+      "en": "Undersized Secondary Processing Capacity & BCP Shortfall"
+    },
+    "description": {
+      "fi": "Toissijainen konesali tai pilvialue ei riitä käsittelemään huippukuorman maksuliikennettä, markkinadataa tai asiakasmääriä, johtaen kriittisten toimintojen romahtamiseen heti varajärjestelmään siirryttäessä (Art. 11).",
+      "en": "Secondary processing facilities lack sufficient compute, license, or bandwidth capacity to sustain peak settlement and client traffic, causing cascading timeouts immediately after disaster failover (Art. 11)."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2027,
+    "category": "DORA Protection, Continuity & Recovery",
+    "category_name": {
+      "fi": "DORA Suojaus, jatkuvuus ja palautuminen",
+      "en": "DORA Protection, Continuity & Recovery"
+    },
+    "title": {
+      "fi": "Harjoittelematon kriisiviestintäsuunnitelma ja viestintäsekaannus",
+      "en": "Unrehearsed Crisis Communication Plans & Message Contradiction"
+    },
+    "description": {
+      "fi": "Vakavassa häiriössä puuttuvat ennalta määritellyt roolit, varakanavat ja hyväksytyt viestintäpohjat asiakkaille, vastapuolille, medialle ja henkilöstölle, syventäen luottamuskriisiä ja markkinahäiriötä (Art. 14).",
+      "en": "During a major disruption, missing designated spokespersons, out-of-band channels, and pre-approved disclosure templates trigger delayed or contradictory messages to clients, markets, and staff (Art. 14)."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2028,
+    "category": "DORA Protection, Continuity & Recovery",
+    "category_name": {
+      "fi": "DORA Suojaus, jatkuvuus ja palautuminen",
+      "en": "DORA Protection, Continuity & Recovery"
+    },
+    "title": {
+      "fi": "Fyysisen ja ympäristöturvallisuuden pettäminen kriittisissä tiloissa",
+      "en": "Physical & Environmental Control Failure in Critical Facilities"
+    },
+    "description": {
+      "fi": "Konesalin, HSM-tilan tai verkkosolmun kulunvalvonta, varavoima (UPS/generaattori), jäähdytys tai palonsammutus pettää testaamattomuuden vuoksi, pysäyttäen ydinjärjestelmät ilman kyberhyökkäystäkin (RTS 2024/1774 Art. 18).",
+      "en": "Access controls, redundant power, cooling, or fire suppression in data centers and HSM vaults fail due to neglected maintenance, halting core financial operations from physical hazards (RTS 2024/1774 Art. 18)."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2029,
+    "category": "DORA Incident Management & Reporting",
+    "category_name": {
+      "fi": "DORA Häiriönhallinta ja raportointi",
+      "en": "DORA Incident Management & Reporting"
+    },
+    "title": {
+      "fi": "Poikkeavan toiminnan havainnoinnin ja SOC/SIEM-valvonnan sokeat pisteet",
+      "en": "Anomalous Activity Detection & SIEM/SOC Coverage Blindspots"
+    },
+    "description": {
+      "fi": "Kriittisten pilvipalvelujen, identiteettihallinnan tai maksujärjestelmien tapahtumia ei syötetä 24/7-valvontaan eikä kynnysarvoja ole määritelty, jolloin hyökkääjä toimii verkossa viikkoja havaitsematta (Art. 10, 17).",
+      "en": "Core cloud control planes, identity providers, and payment engines lack 24/7 SIEM ingestion and tuned anomaly thresholds, allowing prolonged adversary dwell time before detection (Art. 10, 17)."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2030,
+    "category": "DORA Incident Management & Reporting",
+    "category_name": {
+      "fi": "DORA Häiriönhallinta ja raportointi",
+      "en": "DORA Incident Management & Reporting"
+    },
+    "title": {
+      "fi": "Olennaisuuskynnysten virheellinen soveltaminen poikkeamaluokittelussa",
+      "en": "Misapplied Materiality Thresholds in Incident Classification"
+    },
+    "description": {
+      "fi": "Poikkeamatiimi ei tunne RTS (EU) 2024/1772:n määrällisiä kynnysarvoja (asiakasmäärä, kesto, datatappio, maantieteellinen laajuus, talousvaikutus), jolloin merkittävä häiriö aliluokitellaan ja jätetään raportoimatta (Art. 18).",
+      "en": "Responders misapply quantitative and qualitative materiality criteria under RTS (EU) 2024/1772—such as affected clients, duration, data loss, or economic impact—causing under-classification and missed filings."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2031,
+    "category": "DORA Incident Management & Reporting",
+    "category_name": {
+      "fi": "DORA Häiriönhallinta ja raportointi",
+      "en": "DORA Incident Management & Reporting"
+    },
+    "title": {
+      "fi": "Asiakkaille ja vastapuolille tiedottamisen viivästyminen vakavassa häiriössä",
+      "en": "Delayed Client & Counterparty Notification on Financial Impact"
+    },
+    "description": {
+      "fi": "Asiakkaiden taloudellisiin etuihin vaikuttavasta merkittävästä ICT-poikkeamasta tai aktiivisesta kyberuhasta ei tiedoteta viipymättä suojautumisohjeineen, rikkoen Art. 19(3):n velvoitetta ja kasvattaen petosvahinkoja.",
+      "en": "Failure to notify affected clients promptly without undue delay when a major incident impacts their financial interests—including protective measures they can take—breaches Art. 19(3) and amplifies fraud losses."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2032,
+    "category": "DORA Incident Management & Reporting",
+    "category_name": {
+      "fi": "DORA Häiriönhallinta ja raportointi",
+      "en": "DORA Incident Management & Reporting"
+    },
+    "title": {
+      "fi": "Kuukauden loppuraportin myöhästyminen ja puutteellinen juurisyyanalyysi",
+      "en": "Missed 1-Month Final Report & Superficial Root-Cause Analysis"
+    },
+    "description": {
+      "fi": "Väliraportin jälkeen tutkinta hidastuu, jolloin viranomaiselle toimitettava loppuraportti ylittää 1 kuukauden määräajan tai jättää todelliset juurisyyt, kustannusvaikutukset ja korjaustoimet selvittämättä (RTS 2025/301).",
+      "en": "Post-incident investigation stalls after service restoration, causing the final report to breach the one-month deadline or omit root causes, actual financial losses, and binding remediation plans (RTS 2025/301)."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2033,
+    "category": "DORA Incident Management & Reporting",
+    "category_name": {
+      "fi": "DORA Häiriönhallinta ja raportointi",
+      "en": "DORA Incident Management & Reporting"
+    },
+    "title": {
+      "fi": "Maksuliikenteen operatiivisten ja tietoturvahäiriöiden raportointiaukko",
+      "en": "Unreported Operational or Security Payment-Related Incidents"
+    },
+    "description": {
+      "fi": "Maksupalvelujen häiriöt käsitellään erillään DORA-prosessista vanhoilla PSD2-käytännöillä, jolloin maksuliikenteen katkokset, väärennetyt siirrot tai korttihäiriöt jäävät raportoimatta oikeilla DORA-malleilla (Art. 19, 23).",
+      "en": "Payment-related operational and security incidents remain siloed under outdated PSD2 workflows instead of harmonized DORA Article 19/23 reporting templates, creating regulatory non-compliance."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2034,
+    "category": "DORA Incident Management & Reporting",
+    "category_name": {
+      "fi": "DORA Häiriönhallinta ja raportointi",
+      "en": "DORA Incident Management & Reporting"
+    },
+    "title": {
+      "fi": "Forensisen todistusaineiston katoaminen ja synkronoimattomat aikaleimat",
+      "en": "Forensic Evidence Loss & Unsynchronized Audit Timestamps"
+    },
+    "description": {
+      "fi": "Häiriön nopea uudelleenkäynnistys ylikirjoittaa haihtuvan muistin ja lokit ilman todistusaineiston talteenottoa, ja synkronoimattomat kellot estävät tapahtumaketjun luotettavan aikajanan rakentamisen (Art. 17).",
+      "en": "Hasty system reboots wipe volatile forensic artifacts and local logs without preservation, while drifting system clocks prevent accurate timeline reconstruction for investigators and regulators (Art. 17)."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2035,
+    "category": "DORA Incident Management & Reporting",
+    "category_name": {
+      "fi": "DORA Häiriönhallinta ja raportointi",
+      "en": "DORA Incident Management & Reporting"
+    },
+    "title": {
+      "fi": "Poikkeaman korjaustoimien seurannan pettäminen ja toistuvat häiriöt",
+      "en": "Unverified Incident Remediation & Recurring Root Causes"
+    },
+    "description": {
+      "fi": "Loppuraportissa viranomaiselle luvatut pysyvät tekniset korjaukset jäävät toteuttamatta tai todentamatta, jolloin sama haavoittuvuus tai arkkitehtuuripullonkaula laukaisee uuden merkittävän häiriön kuukausia myöhemmin.",
+      "en": "Permanent corrective actions committed in supervisory final reports lack ownership tracking and verification, allowing identical root causes to trigger repeat major ICT incidents."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2036,
+    "category": "DORA Resilience Testing & TLPT",
+    "category_name": {
+      "fi": "DORA Resilienssin testaus ja TLPT",
+      "en": "DORA Resilience Testing & TLPT"
+    },
+    "title": {
+      "fi": "Vuosittaisen perustestausohjelman puutteellinen kattavuus (Art. 24–25)",
+      "en": "Incomplete Annual Basic Resilience Testing Programme"
+    },
+    "description": {
+      "fi": "Testaus rajoittuu automaattiseen haavoittuvuusskannaukseen jättäen pois Art. 25:n edellyttämät avoimen lähdekoodin arviot, verkkoturva-arviot, lähdekoodikatselmoinnit, skenaario- ja suorituskykytestit kriittisiltä järjestelmiltä.",
+      "en": "Annual testing consists solely of automated vulnerability scans, omitting required Article 25 elements such as network security assessments, source-code reviews, scenario-based testing, and compatibility tests."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2037,
+    "category": "DORA Resilience Testing & TLPT",
+    "category_name": {
+      "fi": "DORA Resilienssin testaus ja TLPT",
+      "en": "DORA Resilience Testing & TLPT"
+    },
+    "title": {
+      "fi": "Tuotantoa vastaamattomat testiympäristöt peittävät todelliset riskit",
+      "en": "Non-Representative Test Environments Masking Production Flaws"
+    },
+    "description": {
+      "fi": "Resilienssi- ja tietoturvatestit ajetaan karsituissa testiympäristöissä, joista puuttuvat tuotannon WAF-säännöt, integraatiot, datamäärät ja IAM-konfiguraatiot, antaen vaarallisen väärän turvallisuudentunteen (Art. 24).",
+      "en": "Resilience tests run against stripped-down staging environments lacking production integrations, IAM rules, and data volumes, producing false assurance while critical production flaws stay hidden."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2038,
+    "category": "DORA Resilience Testing & TLPT",
+    "category_name": {
+      "fi": "DORA Resilienssin testaus ja TLPT",
+      "en": "DORA Resilience Testing & TLPT"
+    },
+    "title": {
+      "fi": "Kriittisten kolmansien osapuolten puuttuminen TLPT-laajuudesta",
+      "en": "Critical ICT Providers Excluded from TLPT & Pooled Testing"
+    },
+    "description": {
+      "fi": "Pilvi- tai SaaS-toimittaja kieltäytyy osallistumasta TLPT-testaukseen eikä sopimuksessa ole järjestetty yhteistestausta (pooled testing), jolloin merkittävin osa kriittisestä tuotantoketjusta jää testaamatta (Art. 26(3–4)).",
+      "en": "Third-party ICT providers block participation in Threat-Led Penetration Testing and lack pooled testing arrangements under Art. 26(3–4) and RTS (EU) 2025/1190, leaving core outsourced components untested."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2039,
+    "category": "DORA Resilience Testing & TLPT",
+    "category_name": {
+      "fi": "DORA Resilienssin testaus ja TLPT",
+      "en": "DORA Resilience Testing & TLPT"
+    },
+    "title": {
+      "fi": "Testaajien riippumattomuus- ja pätevyysvaatimusten (Art. 27) rikkominen",
+      "en": "TLPT Tester Independence & Qualification Non-Compliance"
+    },
+    "description": {
+      "fi": "Uhkatiedon tuottajalta (TIP) tai red team -testaajalta (RTP) puuttuvat Art. 27:n ja RTS (EU) 2025/1190:n edellyttämä riippumattomuus, kokemus, vakuutusturva tai ulkoisen testaajan kierrätys, mikä mitätöi testin viranomaistodistuksen.",
+      "en": "Engaged Threat Intelligence or Red Team providers fail Article 27 and RTS (EU) 2025/1190 independence, track-record, indemnity, or external rotation mandates, invalidating regulatory TLPT attestation."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2040,
+    "category": "DORA Resilience Testing & TLPT",
+    "category_name": {
+      "fi": "DORA Resilienssin testaus ja TLPT",
+      "en": "DORA Resilience Testing & TLPT"
+    },
+    "title": {
+      "fi": "Puutteellinen riskienhallinta live-tuotannon TLPT-harjoituksessa",
+      "en": "Inadequate Live-Production Safeguards During TLPT Execution"
+    },
+    "description": {
+      "fi": "Tuotantoympäristössä toteutettavalta red team -harjoitukselta puuttuvat tiukat kontrollitiimin säännöt (White Team), rajaukset ja keskeytyskriteerit, mikä voi aiheuttaa tahattoman palvelukatkon tai datakorruption (TIBER-EU).",
+      "en": "Live red-team exercises lack rigorous Control Team oversight, rules of engagement, and emergency abort criteria under TIBER-EU / RTS (EU) 2025/1190, risking accidental production outage or data corruption."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2041,
+    "category": "DORA Resilience Testing & TLPT",
+    "category_name": {
+      "fi": "DORA Resilienssin testaus ja TLPT",
+      "en": "DORA Resilience Testing & TLPT"
+    },
+    "title": {
+      "fi": "Testihavaintojen korjausseurannan ja priorisoinnin katkeaminen",
+      "en": "Unremediated Resilience Test Findings & Governance Breakdown"
+    },
+    "description": {
+      "fi": "Tunkeutumis- ja resilienssitestien kriittiset löydökset eivät johda määräaikaiseen korjaussuunnitelmaan, omistajan nimeämiseen ja uudelleentestaukseen, jolloin puutteet pysyvät avoimina seuraavaan tarkastukseen (Art. 24(5)).",
+      "en": "Critical findings from resilience tests and TLPT fail to trigger time-bound remediation plans, accountable owners, and retesting verification, leaving known gaps exposed across audit cycles (Art. 24(5))."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2042,
+    "category": "DORA Resilience Testing & TLPT",
+    "category_name": {
+      "fi": "DORA Resilienssin testaus ja TLPT",
+      "en": "DORA Resilience Testing & TLPT"
+    },
+    "title": {
+      "fi": "Varmuuskopioiden palautuseheyden testaamattomuus ja palautusajan ylitys",
+      "en": "Unverified Backup Restoration Integrity & Restore Time Overruns"
+    },
+    "description": {
+      "fi": "Varmuuskopioiden kirjoitus onnistuu lokien mukaan, mutta täydellistä palautusta puhtaaseen ympäristöön ei ole testattu säännöllisesti; kriisitilanteessa korruptoituneet kannat tai hidas palautus rikkovat palvelulupaukset (Art. 12(2)).",
+      "en": "Backup jobs report green logs but full bare-metal and database restorations are rarely tested, revealing corrupt snapshots, missing decryption keys, or multi-day restore times only during an emergency (Art. 12(2))."
+    },
+    "image_url": "/card_assets/images/preset_dora_resilience.webp"
+  },
+  {
+    "id": 2043,
+    "category": "DORA Third-Party ICT Risk & Contracts",
+    "category_name": {
+      "fi": "DORA Kolmannen osapuolen ICT-riskit ja sopimukset",
+      "en": "DORA Third-Party ICT Risk & Contracts"
+    },
+    "title": {
+      "fi": "Sopimusta edeltävän riskiarvion ja ennakkotarkastuksen (due diligence) ohittaminen",
+      "en": "Bypassed Pre-Contractual Due Diligence & Risk Assessment"
+    },
+    "description": {
+      "fi": "Liiketoimintayksikkö ottaa käyttöön kriittistä toimintoa tukevan ICT-toimittajan ilman Art. 28(4):n vaatimaa ennakollista tietoturva-, keskittymä-, alihankinta- ja irtautumisriskiarviota.",
+      "en": "Business units onboard a new ICT vendor supporting critical functions without performing mandatory Article 28(4) pre-contractual risk assessment covering security posture, concentration, and exit feasibility."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2044,
+    "category": "DORA Third-Party ICT Risk & Contracts",
+    "category_name": {
+      "fi": "DORA Kolmannen osapuolen ICT-riskit ja sopimukset",
+      "en": "DORA Third-Party ICT Risk & Contracts"
+    },
+    "title": {
+      "fi": "Rajoitetut tai toteuttamiskelvottomat auditointi- ja tarkastusoikeudet",
+      "en": "Unenforceable Audit, Inspection & Supervisory Access Rights"
+    },
+    "description": {
+      "fi": "Toimittaja rajoittaa tarkastusoikeudet pelkkiin pintapuolisiin sertifikaatteihin estäen tilaajan, ulkoisen tarkastajan tai finanssivalvojan esteettömän tarkastusoikeuden kriittisiin toimintoihin (Art. 30(3)(e)).",
+      "en": "Suppliers restrict assurance to high-level summary certificates while blocking unrestricted access, inspection, and audit rights for the financial entity and competent authorities mandated by Art. 30(3)(e)."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2045,
+    "category": "DORA Third-Party ICT Risk & Contracts",
+    "category_name": {
+      "fi": "DORA Kolmannen osapuolen ICT-riskit ja sopimukset",
+      "en": "DORA Third-Party ICT Risk & Contracts"
+    },
+    "title": {
+      "fi": "Puuttuvat lakisääteiset irtisanomisperusteet ja siirtymäkauden tuki",
+      "en": "Missing Contractual Termination Triggers & Transition Support"
+    },
+    "description": {
+      "fi": "Sopimus ei salli irtisanomista vakavan tietoturvarikkomuksen, valvojan määräyksen tai alihankintamuutoksen vuoksi eikä velvoita toimittajaa avustamaan hallitussa siirtymäjaksossa (Art. 28(7), 30(2)(h)).",
+      "en": "Contracts omit mandatory termination rights for material security breaches, supervisory directives, or unapproved subcontracting, and lack binding transition-assistance clauses upon exit (Art. 28(7), 30)."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2046,
+    "category": "DORA Third-Party ICT Risk & Contracts",
+    "category_name": {
+      "fi": "DORA Kolmannen osapuolen ICT-riskit ja sopimukset",
+      "en": "DORA Third-Party ICT Risk & Contracts"
+    },
+    "title": {
+      "fi": "EU:n ulkopuolisen ICT-toimittajan oikeudellinen ja suvereniteettiriski",
+      "en": "Third-Country ICT Provider Jurisdictional & Sovereignty Exposure"
+    },
+    "description": {
+      "fi": "Kriittinen ICT-palvelu tai sen ylläpito sijaitsee EU:n ulkopuolella ilman kattavaa arviota kolmannen maan lainsäädännöstä, pakotteista ja viranomaisten valvontamahdollisuuksista, altistaen palvelun äkillisille käyttökielloille.",
+      "en": "Critical ICT processing or support operates in third countries without evaluating foreign access laws, sanctions risk, or EU oversight enforceability, risking sudden service suspension or data sovereignty breaches."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2047,
+    "category": "DORA Third-Party ICT Risk & Contracts",
+    "category_name": {
+      "fi": "DORA Kolmannen osapuolen ICT-riskit ja sopimukset",
+      "en": "DORA Third-Party ICT Risk & Contracts"
+    },
+    "title": {
+      "fi": "Sopimuskauden aikaisen SLA- ja turvallisuustason valvonnan puute",
+      "en": "Unmonitored Ongoing Vendor SLA & Security Posture Drift"
+    },
+    "description": {
+      "fi": "Toimittaja arvioidaan vain sopimusta allekirjoitettaessa, mutta jatkuvaa suorituskyvyn, haavoittuvuushallinnan ja sertifikaattien seurantaa ei tehdä, jolloin toimittajan turvataso rapautuu huomaamatta (Art. 28, 30(2)(e)).",
+      "en": "Vendor security and SLA compliance are checked only at onboarding with no continuous monitoring of uptime, SOC 2/ISO renewals, or control drift throughout the contract lifecycle (Art. 28, 30)."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2048,
+    "category": "DORA Third-Party ICT Risk & Contracts",
+    "category_name": {
+      "fi": "DORA Kolmannen osapuolen ICT-riskit ja sopimukset",
+      "en": "DORA Third-Party ICT Risk & Contracts"
+    },
+    "title": {
+      "fi": "Kriittisen CTPP-toimittajan valvontasuositusten vaikutusten hallitsemattomuus",
+      "en": "Unmanaged Lead Overseer CTPP Oversight Directives"
+    },
+    "description": {
+      "fi": "EU:n päävalvoja (Lead Overseer) antaa kriittiselle kolmannen osapuolen ICT-toimittajalle (CTPP) suosituksia tai toimivaltainen viranomainen määrää käytön väliaikaisesti keskeytettäväksi (Art. 42(6)), eikä finanssiyhteisöllä ole valmiutta reagoida.",
+      "en": "An ESA Lead Overseer issues critical remediation recommendations — or a competent authority orders temporary service suspension under Art. 42(6) — catching the financial entity unprepared to adjust controls or execute contingency plans (Art. 31–42)."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2049,
+    "category": "DORA Third-Party ICT Risk & Contracts",
+    "category_name": {
+      "fi": "DORA Kolmannen osapuolen ICT-riskit ja sopimukset",
+      "en": "DORA Third-Party ICT Risk & Contracts"
+    },
+    "title": {
+      "fi": "Kriittisen ICT-toimittajan maksukyvyttömyys, yrityskauppa tai alasajo",
+      "en": "Critical Vendor Insolvency, Acquisition or Sudden Sunset"
+    },
+    "description": {
+      "fi": "Kriittinen FinTech- tai ydinjärjestelmätoimittaja ajautuu konkurssiin tai myydään yllättäen ilman lähdekoodin escrow-järjestelyä ja siirtymäsuojaa, katkaisten kriittiset päivitykset ja palvelun jatkuvuuden (Art. 28(7–8)).",
+      "en": "A specialized ICT vendor supporting critical functions becomes insolvent or is acquired without source-code escrow or continuity protections, abruptly ending security support and platform availability."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2050,
+    "category": "DORA Threat Intelligence & Information Sharing",
+    "category_name": {
+      "fi": "DORA Uhkatiedon vaihto ja yhteistyö",
+      "en": "DORA Threat Intelligence & Information Sharing"
+    },
+    "title": {
+      "fi": "Tietosuoja-, pankkisalaisuus- ja kilpailuoikeusriskit uhkatiedon vaihdossa",
+      "en": "GDPR, Bank Secrecy & Antitrust Pitfalls in Threat Sharing"
+    },
+    "description": {
+      "fi": "Uhkatietojen jakamisesta puuttuvat juridiset suojamekanismit ja datan sanitointi, jolloin jaetut indikaattorit sisältävät vahingossa asiakkaiden henkilötietoja, liikesalaisuuksia tai pankkisalaisuuden alaista tietoa (Art. 45(1)).",
+      "en": "Threat-sharing workflows lack legal vetting and PII scrubbing, inadvertently disclosing customer personal data, banking secrets, or competitively sensitive information in shared intelligence feeds (Art. 45(1))."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2051,
+    "category": "DORA Threat Intelligence & Information Sharing",
+    "category_name": {
+      "fi": "DORA Uhkatiedon vaihto ja yhteistyö",
+      "en": "DORA Threat Intelligence & Information Sharing"
+    },
+    "title": {
+      "fi": "Luottamuksellisuusluokittelun (TLP) ja jakamissääntöjen puute",
+      "en": "Missing TLP Classification & Threat-Sharing Governance Rules"
+    },
+    "description": {
+      "fi": "Uhkatiedon vaihtojärjestelyissä ei noudateta sovittua luottamuksellisuusluokittelua (Traffic Light Protocol, TLP) eikä pääsynhallintaa, jolloin luottamukselliset tiedot vuotavat ulkopuolisille ja murentavat yhteisön luottamuksen (Art. 45(2)).",
+      "en": "Intelligence-sharing arrangements lack enforceable Traffic Light Protocol (TLP) handling rules and participant vetting, causing confidential breach indicators to leak externally and eroding community trust (Art. 45(2))."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2052,
+    "category": "DORA Threat Intelligence & Information Sharing",
+    "category_name": {
+      "fi": "DORA Uhkatiedon vaihto ja yhteistyö",
+      "en": "DORA Threat Intelligence & Information Sharing"
+    },
+    "title": {
+      "fi": "Viranomaisilmoituksen laiminlyönti uhkatiedon vaihtojärjestelyistä",
+      "en": "Unnotified Participation or Exit in Information-Sharing Arrangements"
+    },
+    "description": {
+      "fi": "Finanssiyhteisö liittyy alan kyberuhkatiedon vaihtojärjestelyyn tai eroaa siitä ilmoittamatta asiasta toimivaltaiselle valvontaviranomaiselle DORA Art. 45(3):n edellyttämällä tavalla.",
+      "en": "The financial entity joins or terminates participation in a cyber threat intelligence sharing community without notifying its competent supervisory authority as mandated by DORA Article 45(3)."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2053,
+    "category": "DORA Threat Intelligence & Information Sharing",
+    "category_name": {
+      "fi": "DORA Uhkatiedon vaihto ja yhteistyö",
+      "en": "DORA Threat Intelligence & Information Sharing"
+    },
+    "title": {
+      "fi": "Vastaanotetun uhkatiedon kytkemättömyys SIEM-valvontaan ja TLPT:hen",
+      "en": "Actionable Threat Intelligence Disconnected from SIEM & TLPT"
+    },
+    "description": {
+      "fi": "ISAC-verkostosta saadut hyökkäysindikaattorit (IoC) ja TTP-kuvaukset jäävät lukemattomiksi sähköposteiksi ilman automaattista syöttöä SIEM/EDR-havainnointiin, uhkamallinnukseen ja TLPT-skenaarioihin (Art. 10, 26, 45).",
+      "en": "Shared IoCs, adversary TTPs, and vulnerability advisories sit unread in inboxes rather than feeding automated SIEM/EDR detections, defensive hardening, and TLPT threat scenarios (Art. 10, 26, 45)."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  },
+  {
+    "id": 2054,
+    "category": "DORA Threat Intelligence & Information Sharing",
+    "category_name": {
+      "fi": "DORA Uhkatiedon vaihto ja yhteistyö",
+      "en": "DORA Threat Intelligence & Information Sharing"
+    },
+    "title": {
+      "fi": "Merkittävien kyberuhkien vapaaehtoisen ilmoituskanavan hyödyntämättömyys",
+      "en": "Unused Voluntary Reporting for Significant Cyber Threats"
+    },
+    "description": {
+      "fi": "Organisaatio havaitsee aktiivisen, finanssialaan kohdistuvan merkittävän kyberuhan mutta jättää arvioimatta ja raportoimatta sen vapaaehtoisen Art. 19(2) -kanavan kautta viranomaiselle ja asiakkaille.",
+      "en": "The entity detects an active high-impact cyber threat targeting financial infrastructure yet lacks procedures to assess and submit voluntary Article 19(2) significant cyber threat notifications to authorities."
+    },
+    "image_url": "/card_assets/images/preset_dora_risk.webp"
+  }
+]

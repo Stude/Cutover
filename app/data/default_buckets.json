@@ -1,0 +1,47 @@
+[
+  {
+    "id": "testing",
+    "name": {
+      "fi": "Vaatii testausta",
+      "en": "Requires Testing",
+      "la": "Probandum Est"
+    },
+    "color": "#0072B2"
+  },
+  {
+    "id": "code_changes",
+    "name": {
+      "fi": "Vaatii koodimuutoksia",
+      "en": "Requires Code Changes",
+      "la": "Mutationes Codicis"
+    },
+    "color": "#D55E00"
+  },
+  {
+    "id": "investigation",
+    "name": {
+      "fi": "Vaatii selvitystä",
+      "en": "Requires Investigation",
+      "la": "Investigatio Necessaria"
+    },
+    "color": "#E69F00"
+  },
+  {
+    "id": "vendor_contract",
+    "name": {
+      "fi": "Vaatii sopimustarkastelua",
+      "en": "Requires Vendor/Contract Review",
+      "la": "Inspectio Venditoris / Pacti"
+    },
+    "color": "#009E73"
+  },
+  {
+    "id": "not_applicable",
+    "name": {
+      "fi": "Ei sovellu / Kunnossa",
+      "en": "Not Applicable / Resolved",
+      "la": "Non Pertinet / Compositum"
+    },
+    "color": "#CC79A7"
+  }
+]

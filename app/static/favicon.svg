@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 10 80 96" width="120" height="120" fill="none">
+  <defs>
+    <linearGradient id="shieldGrad3Fav" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <linearGradient id="shieldLeftGradFav" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <!-- Primary Solid Shield (Left Wing / Foundation) -->
+  <path d="M 60 18 L 88 30 C 88 62 76 86 60 98 C 44 86 32 62 32 30 Z" fill="url(#shieldLeftGradFav)" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Dynamic Shield Right Wing (Target Cloud State) -->
+  <path d="M 60 24 L 83 34 C 83 60 73 80 60 91 Z" fill="url(#shieldGrad3Fav)"/>
+  <!-- The Cutover Diagonal Laser Line -->
+  <line x1="36" y1="84" x2="84" y2="36" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Core Protection Node -->
+  <circle cx="60" cy="60" r="7" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+  <circle cx="60" cy="60" r="3" fill="#0284c7"/>
+</svg>

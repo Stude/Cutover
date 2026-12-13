@@ -1,0 +1,110 @@
+# ==============================================================================
+# Google Cloud Ignore (.gcloudignore)
+# Excludes local developer environments, version control, documentation,
+# tests, and ephemeral runtime data from being uploaded to Google Cloud Build.
+# ==============================================================================
+
+.git
+.gitattributes
+.gitignore
+.gcloudignore
+.DS_Store
+**/.DS_Store
+._*
+**/._*
+Thumbs.db
+**/Thumbs.db
+card_assets/preview.html
+card_assets/images/index.html
+.vscode/
+.idea/
+*.log
+*.swp
+*.bak
+*.tmp
+
+# Python virtual environments & caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.venv/
+.venv*/
+requirements-ci.txt
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+lcov.info
+htmlcov/
+
+# Local game sessions & ephemeral data
+/data/
+
+# Local secrets & credentials
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.cert
+*.crt
+*credentials*.json
+*service_account*.json
+*service-account*.json
+*sa-key*.json
+gcp-key*.json
+client_secret*.json
+secrets.json
+.gcloud/
+sbom.cdx.json
+sonar-project.properties
+.scannerwork/
+
+# Infrastructure as Code (not needed inside application container)
+infra/
+.terraform/
+**/.terraform/
+*.tfstate*
+**/*.tfstate*
+*.tfvars
+**/*.tfvars
+*.tfvars.json
+**/*.tfvars.json
+override.tf
+**/override.tf
+override.tf.json
+**/override.tf.json
+*_override.tf
+**/*_override.tf
+*_override.tf.json
+**/*_override.tf.json
+
+# Documentation, CI, tests, and authoring sources (not needed inside container)
+.github/
+.pre-commit-config.yaml
+.flake8
+Makefile
+pyproject.toml
+requirements-dev.txt
+cards.csv
+LICENSE
+*.md
+scripts/
+examples/
+tests/
+docs/
+
+# Node.js & JS testing/linting artifacts
+node_modules/
+coverage/
+playwright-report/
+test-results/
+package.json
+package-lock.json
+eslint.config.js
+vitest.config.js
+playwright.config.mjs
