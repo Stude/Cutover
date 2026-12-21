@@ -1,2 +1,2 @@
 -r requirements.txt
-google-cloud-storage==3.18.0
+google-cloud-storage==3.18.1

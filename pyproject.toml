@@ -34,7 +34,7 @@ Security = "https://github.com/Stude/Cutover/blob/main/SECURITY.md"
 
 [project.optional-dependencies]
 gcp = [
-    "google-cloud-storage==3.18.0",
+    "google-cloud-storage==3.18.1",
 ]
 dev = [
     "flake8==7.5.0",
